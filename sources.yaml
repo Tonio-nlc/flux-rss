@@ -17,7 +17,7 @@ sources:
 
 # 1. Géopolitique et conflits
 - {name: Reuters, site: https://www.reuters.com, feed: "https://news.google.com/rss/search?q=site:reuters.com/world+when:1d&hl=en-US&gl=US&ceid=US:en", theme: geopolitique, origin: Royaume-Uni, line: "Agence, factuel"}
-- {name: AP News, site: https://apnews.com, feed: "https://news.google.com/rss/search?q=site:apnews.com/world-news+when:1d&hl=en-US&gl=US&ceid=US:en", theme: geopolitique, origin: États-Unis, line: "Agence, factuel"}
+- {name: AP News, site: https://apnews.com, feed: "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en", theme: geopolitique, origin: États-Unis, line: "Agence, factuel"}
 - {name: Al Jazeera English, site: https://www.aljazeera.com, feed: https://www.aljazeera.com/xml/rss/all.xml, theme: geopolitique, origin: Qatar, line: "Sud global, financé par l'État qatari", state: true}
 - {name: South China Morning Post, site: https://www.scmp.com, feed: https://www.scmp.com/rss/91/feed, theme: geopolitique, origin: Hong Kong, line: "Centre, prudent envers Pékin"}
 - {name: Foreign Affairs, site: https://www.foreignaffairs.com, theme: geopolitique, origin: États-Unis, line: "Establishment (CFR)"}

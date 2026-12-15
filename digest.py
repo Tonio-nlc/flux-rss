@@ -119,6 +119,16 @@ def discover_feed(site):
     return None
 
 
+def google_news_url(site):
+    from urllib.parse import urlparse, quote
+    u = urlparse(site)
+    target = (u.netloc.replace("www.", "") + u.path).rstrip("/")
+    lang = "fr" if any(x in target for x in (".fr", "/fr")) else "en-US"
+    gl, ceid = ("FR", "FR:fr") if lang == "fr" else ("US", "US:en")
+    return (f"https://news.google.com/rss/search?q={quote('site:' + target)}+when:2d"
+            f"&hl={lang}&gl={gl}&ceid={ceid}")
+
+
 def entry_time(e):
     for key in ("published_parsed", "updated_parsed", "created_parsed"):
         t = e.get(key)
@@ -137,11 +147,15 @@ def collect_source(src, cache, cfg, since):
     name = src["name"]
     url = src.get("feed") or cache.get(name)
     feed = parse_feed(url) if url else None
-    if not feed and src.get("site"):
+    if not feed and src.get("site") and not (url or "").startswith("https://news.google.com"):
         found = discover_feed(src["site"])
         if found:
             url, feed = found, parse_feed(found)
-    if not feed:
+    if not feed and src.get("site"):
+        # Dernier recours : les articles du site indexés par Google Actualités
+        url = google_news_url(src["site"])
+        feed = parse_feed(url) or feedparser.parse(b"")   # vide = rien de neuf, pas une panne
+    if feed is None:
         return name, None, []
     items = []
     for e in feed.entries:
@@ -177,7 +191,7 @@ def collect(sources, cfg):
         if url is None:
             broken.append(name)
         else:
-            if not src.get("feed"):
+            if not src.get("feed") and "news.google.com" not in url:
                 cache[name] = url
             items.extend(its)
     save_cache(cache)
@@ -264,7 +278,7 @@ def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
     """role = 'tri' ou 'fiches'. Gère les quotas gratuits : attente, puis repli sur le modèle de tri."""
     provider = cfg.get("provider", "gemini")
     model = cfg["models"][provider][role]
-    for attempt in range(5):
+    for attempt in range(6):
         try:
             if provider == "anthropic":
                 return call_anthropic(model, system, prompt, max_tokens)
@@ -272,12 +286,15 @@ def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
         except RateLimited as e:
             print(f"! quota atteint sur {model} ({e}), pause 65 s…")
             time.sleep(65)
-            if attempt >= 2 and role == "fiches":
+            if attempt >= 1 and role == "fiches":
                 model, role = cfg["models"][provider]["tri"], "tri"
                 print(f"  → repli sur {model}")
         except Exception as e:
             print(f"! appel IA échoué ({e}), nouvel essai…")
-            time.sleep(15 * (attempt + 1))
+            time.sleep(20)
+            if attempt >= 1 and role == "fiches":
+                model, role = cfg["models"][provider]["tri"], "tri"
+                print(f"  → repli sur {model}")
     raise RuntimeError("L'API d'IA ne répond pas.")
 
 
@@ -297,7 +314,8 @@ importants, y compris ceux à une seule source s'ils sont vraiment significatifs
 intéressants (6 maximum par thème). Pour quotidien, privilégie les tests, conseils pratiques et produits \
 réellement nouveaux ; écarte les promotions, bons plans et rumeurs.
 4. Écarte : faits divers sans portée, sport, people, publicité, articles purement promotionnels.
-5. Note l'importance de 1 à 5 : 5 = événement majeur aux conséquences durables ; 1 = anecdotique.
+5. Sois exhaustif : vise 25 à 45 sujets au total, tous thèmes confondus. Un même sujet doit réunir TOUS les articles qui en parlent, quelle que soit la source.
+6. Note l'importance de 1 à 5 : 5 = événement majeur aux conséquences durables ; 1 = anecdotique.
 
 Réponds UNIQUEMENT en JSON :
 {"topics": [{"title": "titre court en français", "theme": "<thème>", "items": [ids], "importance": 1-5}]}"""
