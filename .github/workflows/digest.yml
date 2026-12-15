@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
 jobs:
   digest:
     runs-on: ubuntu-latest
@@ -32,4 +36,5 @@ jobs:
           git config user.email "digest-bot@users.noreply.github.com"
           git add digests state feed.xml
           git diff --cached --quiet || git commit -m "Digest $(date +%F)"
+          git pull --rebase -X theirs origin main || true
           git push

@@ -247,7 +247,7 @@ def call_gemini(model, system, prompt, max_tokens, json_mode):
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=300,
+    r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=150,
                       headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     if r.status_code == 429:
         raise RateLimited(r.text[:200])
@@ -270,6 +270,9 @@ def call_anthropic(model, system, prompt, max_tokens):
     return "".join(b.text for b in msg.content if b.type == "text")
 
 
+FALLBACK = {"on": False}
+
+
 class RateLimited(Exception):
     pass
 
@@ -277,6 +280,8 @@ class RateLimited(Exception):
 def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
     """role = 'tri' ou 'fiches'. Gère les quotas gratuits : attente, puis repli sur le modèle de tri."""
     provider = cfg.get("provider", "gemini")
+    if role == "fiches" and FALLBACK.get("on"):
+        role = "tri"
     model = cfg["models"][provider][role]
     for attempt in range(6):
         try:
@@ -288,13 +293,15 @@ def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
             time.sleep(65)
             if attempt >= 1 and role == "fiches":
                 model, role = cfg["models"][provider]["tri"], "tri"
-                print(f"  → repli sur {model}")
+                FALLBACK["on"] = True
+                print(f"  → repli sur {model} pour le reste du digest")
         except Exception as e:
             print(f"! appel IA échoué ({e}), nouvel essai…")
             time.sleep(20)
             if attempt >= 1 and role == "fiches":
                 model, role = cfg["models"][provider]["tri"], "tri"
-                print(f"  → repli sur {model}")
+                FALLBACK["on"] = True
+                print(f"  → repli sur {model} pour le reste du digest")
     raise RuntimeError("L'API d'IA ne répond pas.")
 
 
