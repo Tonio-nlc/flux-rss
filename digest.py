@@ -464,6 +464,49 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
         "septembre", "octobre", "novembre", "décembre"]
 
 
+FEED_FILE = ROOT / "feed.xml"
+FEED_STATE = ROOT / "state" / "feed_items.json"
+
+
+def update_feed(fiches_by_theme, broken, cfg):
+    """Publie les fiches comme un flux RSS (feed.xml) à lire dans Inoreader ou n'importe quel lecteur."""
+    from email.utils import format_datetime
+    old = json.loads(FEED_STATE.read_text(encoding="utf-8")) if FEED_STATE.exists() else []
+    now = dt.datetime.now(dt.timezone.utc)
+    today = dt.date.today().isoformat()
+    new, k = [], 0
+    for theme in THEME_LABELS:
+        for fiche in fiches_by_theme.get(theme, []):
+            first, _, rest = fiche.partition("\n")
+            title = first.lstrip("# ").strip()
+            link = re.search(r"\]\((https?://[^)]+)\)", rest)
+            new.append({"title": f"{THEME_LABELS[theme]} · {title}",
+                        "html": markdown.markdown(rest, extensions=["extra"]),
+                        "link": link.group(1) if link else "",
+                        "guid": f"{today}-{k}",
+                        "date": format_datetime(now - dt.timedelta(minutes=k))})
+            k += 1
+    if broken:
+        new.append({"title": "Maintenance · sources sans flux trouvé",
+                    "html": "<p>À corriger ou retirer dans sources.yaml : " + html.escape(", ".join(broken)) + "</p>",
+                    "link": "", "guid": f"{today}-maintenance",
+                    "date": format_datetime(now - dt.timedelta(minutes=k + 1))})
+    items = (new + [o for o in old if not o["guid"].startswith(today)])[:cfg.get("feed_max_items", 200)]
+    FEED_STATE.parent.mkdir(exist_ok=True)
+    FEED_STATE.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+    esc = lambda s: html.escape(s or "", quote=False)
+    xml_items = "".join(
+        f"<item><title>{esc(i['title'])}</title><link>{esc(i['link'])}</link>"
+        f"<guid isPermaLink=\"false\">{esc(i['guid'])}</guid><pubDate>{i['date']}</pubDate>"
+        f"<description><![CDATA[{i['html'].replace(']]>', ']]&gt;')}]]></description></item>\n"
+        for i in items)
+    FEED_FILE.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        "<title>Flux intelligent</title><link>https://github.com</link>"
+        "<description>Digest critique multi-sources</description><language>fr</language>\n"
+        + xml_items + "</channel></rss>\n", encoding="utf-8")
+
+
 def build_digest(fiches_by_theme, n_items, n_sources, broken):
     today = dt.date.today()
     date_fr = f"{today.day} {MOIS[today.month - 1]} {today.year}"
@@ -526,6 +569,7 @@ def main():
     date_fr, n, md_text = build_digest(fiches_by_theme, len(items), len(sources) - len(broken), broken)
     DIGEST_DIR.mkdir(exist_ok=True)
     (DIGEST_DIR / f"{dt.date.today().isoformat()}.md").write_text(md_text, encoding="utf-8")
+    update_feed(fiches_by_theme, broken, cfg)
     send_email(f"{cfg['email_subject_prefix']} du {date_fr} — {n} sujets", md_text)
 
 

@@ -5,7 +5,15 @@ Chaque matin, ce repo :
 1. lit les flux de toutes les sources de `sources.yaml` ;
 2. regroupe les articles par sujet, puis garde seulement les sujets couverts par des angles différents (pays et lignes éditoriales) ;
 3. écrit une fiche critique par sujet (faits établis, versions en présence, steelman, ce qui trancherait) ;
-4. t'envoie le digest par mail et l'archive dans `digests/`.
+4. publie les fiches dans `feed.xml`, un flux RSS que tu lis dans Inoreader, et les archive dans `digests/`.
+
+## Lire dans Inoreader
+
+Dans Inoreader, ajoute un abonnement avec cette adresse :
+
+`https://raw.githubusercontent.com/<ton-pseudo>/flux-rss/main/feed.xml`
+
+(Le repo doit être public pour qu'Inoreader puisse lire le flux. Tes clés restent privées dans les secrets.)
 
 ## Ajouter ou supprimer une source (depuis le téléphone)
 
@@ -29,5 +37,4 @@ Onglet **Actions** → « Digest quotidien » → **Run workflow**.
 Dans Settings → Secrets and variables → Actions :
 
 - `GEMINI_API_KEY` (clé gratuite sur aistudio.google.com)
-- `RESEND_API_KEY`
-- `DIGEST_EMAIL`
+- `RESEND_API_KEY` et `DIGEST_EMAIL` : facultatifs, seulement si tu veux aussi recevoir le digest par mail

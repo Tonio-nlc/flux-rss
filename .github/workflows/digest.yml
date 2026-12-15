@@ -30,6 +30,6 @@ jobs:
         run: |
           git config user.name "digest-bot"
           git config user.email "digest-bot@users.noreply.github.com"
-          git add digests state
+          git add digests state feed.xml
           git diff --cached --quiet || git commit -m "Digest $(date +%F)"
           git push
