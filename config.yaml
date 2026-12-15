@@ -1,0 +1,31 @@
+# Réglages du digest. Tout est modifiable.
+
+models:
+  tri: claude-haiku-5-5        # regroupe les articles en sujets (pas cher)
+  fiches: claude-sonnet-5-5    # écrit les fiches critiques
+
+window_hours: 26               # articles publiés depuis combien d'heures
+max_items_per_source: 12       # pour éviter qu'une source noie les autres
+
+# Nombre maximum de fiches par thème dans chaque digest
+quotas:
+  geopolitique: 3
+  economie: 2
+  chine: 1
+  russie: 2
+  tech: 1
+  science_histoire: 1
+  quotidien: 2
+  idees: 2
+  serendipite: 2
+
+# Thèmes où un sujet n'est retenu que s'il est couvert par plusieurs angles
+multi_source_themes: [geopolitique, economie, chine, russie]
+min_sources: 3      # au moins 3 sources différentes…
+min_origins: 2      # …d'au moins 2 pays d'origine…
+min_lines: 2        # …et d'au moins 2 lignes éditoriales
+
+max_articles_per_fiche: 5      # textes complets envoyés à l'IA par sujet
+max_words_per_article: 1200
+
+email_subject_prefix: "Digest"
