@@ -1,8 +1,18 @@
 # Réglages du digest. Tout est modifiable.
 
+# Fournisseur d'IA : gemini (palier gratuit) ou anthropic (payant, meilleure qualité)
+provider: gemini
+
 models:
-  tri: claude-haiku-5-5        # regroupe les articles en sujets (pas cher)
-  fiches: claude-sonnet-5-5    # écrit les fiches critiques
+  gemini:
+    tri: gemini-flash-lite-latest     # regroupe les articles en sujets (quota gratuit large)
+    fiches: gemini-flash-latest       # écrit les fiches (quota gratuit serré, d'où les paquets)
+  anthropic:
+    tri: claude-haiku-5-5
+    fiches: claude-sonnet-5-5
+
+fiches_per_call: 4          # fiches écrites par appel (moins d'appels = quota gratuit respecté)
+pause_between_calls: 15     # secondes entre deux appels (limite par minute du palier gratuit)
 
 window_hours: 26               # articles publiés depuis combien d'heures
 max_items_per_source: 12       # pour éviter qu'une source noie les autres
@@ -26,6 +36,6 @@ min_origins: 2      # …d'au moins 2 pays d'origine…
 min_lines: 2        # …et d'au moins 2 lignes éditoriales
 
 max_articles_per_fiche: 5      # textes complets envoyés à l'IA par sujet
-max_words_per_article: 1200
+max_words_per_article: 900
 
 email_subject_prefix: "Digest"

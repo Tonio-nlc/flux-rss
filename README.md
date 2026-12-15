@@ -18,7 +18,7 @@ Les sources dont le flux est introuvable sont listées en bas de chaque digest.
 
 ## Régler le digest
 
-Dans `config.yaml`, tu peux régler le nombre de fiches par thème (`quotas`), les règles anti-bulle (`min_sources`, `min_origins`, `min_lines`) et les modèles d'IA utilisés.
+Dans `config.yaml`, tu peux régler le nombre de fiches par thème (`quotas`), les règles anti-bulle (`min_sources`, `min_origins`, `min_lines`) et le fournisseur d'IA (`provider: gemini` gratuit, ou `anthropic` payant avec le secret `ANTHROPIC_API_KEY`).
 
 ## Lancer à la main
 
@@ -28,6 +28,6 @@ Onglet **Actions** → « Digest quotidien » → **Run workflow**.
 
 Dans Settings → Secrets and variables → Actions :
 
-- `ANTHROPIC_API_KEY`
+- `GEMINI_API_KEY` (clé gratuite sur aistudio.google.com)
 - `RESEND_API_KEY`
 - `DIGEST_EMAIL`

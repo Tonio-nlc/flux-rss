@@ -194,20 +194,91 @@ def collect(sources, cfg):
 
 # ───────────────────────── IA ─────────────────────────
 
-def claude(model, system, prompt, max_tokens):
+GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+_RESOLVED = {}
+
+
+def gemini_models():
+    r = requests.get(f"{GEMINI}/models?pageSize=200",
+                     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=30)
+    r.raise_for_status()
+    return [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+            if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+
+def resolve_model(name, role):
+    """Si le nom configuré n'existe plus, prend le modèle Flash (ou Flash-Lite) le plus récent."""
+    if name in _RESOLVED:
+        return _RESOLVED[name]
+    try:
+        names = gemini_models()
+    except Exception:
+        return name
+    if name in names:
+        _RESOLVED[name] = name
+        return name
+    want_lite = role == "tri"
+    cands = [n for n in names if "flash" in n and ("lite" in n) == want_lite
+             and not any(x in n for x in ("image", "tts", "audio", "live", "exp"))]
+    cands.sort(key=lambda n: [int(x) if x.isdigit() else 0 for x in re.findall(r"\d+", n)], reverse=True)
+    choice = cands[0] if cands else name
+    print(f"(modèle {name} introuvable, utilisation de {choice})")
+    _RESOLVED[name] = choice
+    return choice
+
+
+def call_gemini(model, system, prompt, max_tokens, json_mode):
+    body = {"systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
+    if json_mode:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=300,
+                      headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    if r.status_code == 429:
+        raise RateLimited(r.text[:200])
+    r.raise_for_status()
+    data = r.json()
+    meta = data.get("usageMetadata", {})
+    USAGE["input"] += meta.get("promptTokenCount", 0)
+    USAGE["output"] += meta.get("candidatesTokenCount", 0)
+    parts = data["candidates"][0].get("content", {}).get("parts", [])
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+
+
+def call_anthropic(model, system, prompt, max_tokens):
     import anthropic
-    client = anthropic.Anthropic()
-    for attempt in range(4):
+    msg = anthropic.Anthropic().messages.create(
+        model=model, max_tokens=max_tokens, system=system,
+        messages=[{"role": "user", "content": prompt}])
+    USAGE["input"] += msg.usage.input_tokens
+    USAGE["output"] += msg.usage.output_tokens
+    return "".join(b.text for b in msg.content if b.type == "text")
+
+
+class RateLimited(Exception):
+    pass
+
+
+def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
+    """role = 'tri' ou 'fiches'. Gère les quotas gratuits : attente, puis repli sur le modèle de tri."""
+    provider = cfg.get("provider", "gemini")
+    model = cfg["models"][provider][role]
+    for attempt in range(5):
         try:
-            msg = client.messages.create(model=model, max_tokens=max_tokens, system=system,
-                                         messages=[{"role": "user", "content": prompt}])
-            USAGE["input"] += msg.usage.input_tokens
-            USAGE["output"] += msg.usage.output_tokens
-            return "".join(b.text for b in msg.content if b.type == "text")
+            if provider == "anthropic":
+                return call_anthropic(model, system, prompt, max_tokens)
+            return call_gemini(resolve_model(model, role), system, prompt, max_tokens, json_mode)
+        except RateLimited as e:
+            print(f"! quota atteint sur {model} ({e}), pause 65 s…")
+            time.sleep(65)
+            if attempt >= 2 and role == "fiches":
+                model, role = cfg["models"][provider]["tri"], "tri"
+                print(f"  → repli sur {model}")
         except Exception as e:
             print(f"! appel IA échoué ({e}), nouvel essai…")
-            time.sleep(10 * (attempt + 1))
-    raise RuntimeError("L'API Claude ne répond pas.")
+            time.sleep(15 * (attempt + 1))
+    raise RuntimeError("L'API d'IA ne répond pas.")
 
 
 def parse_json(text):
@@ -236,7 +307,7 @@ def cluster(items, cfg):
     lines = [f'{it["id"]} | {it["theme"]} | {it["source"]} | {it["title"]} | {it["summary"][:160]}'
              for it in items]
     prompt = "Articles (id | thème de la source | source | titre | résumé) :\n" + "\n".join(lines)
-    out = claude(cfg["models"]["tri"], CLUSTER_SYSTEM, prompt, 12000)
+    out = ai(cfg, "tri", CLUSTER_SYSTEM, prompt, 16000, json_mode=True)
     topics = parse_json(out).get("topics", [])
     by_id = {it["id"]: it for it in items}
     clean_topics = []
@@ -295,7 +366,7 @@ ou « position officielle », jamais comme un fait établi.
 - Distingue toujours ce qui est établi (confirmé par plusieurs sources indépendantes) de ce qui est affirmé.
 - Pas de conclusion moralisatrice, pas d'avis personnel.
 
-FORMAT (Markdown, 180 à 300 mots, titres en gras, pas de titre de niveau #)
+FORMAT de chaque fiche (Markdown, 180 à 300 mots, intertitres en gras, aucun titre #)
 """
 
 FORMAT_MULTI = """**En bref** : 2 phrases.
@@ -321,7 +392,8 @@ sources concordantes l'ont testé ; sinon « À surveiller » ou « Promesse non
 **Pour qui** : à qui c'est vraiment utile."""
 
 
-def write_fiche(topic, cfg):
+def prepare(topic, cfg):
+    """Récupère les textes et construit la consigne d'une fiche."""
     arts = topic["articles"][:cfg["max_articles_per_fiche"]]
     with ThreadPoolExecutor(max_workers=5) as ex:
         texts = list(ex.map(lambda a: fetch_text(a["link"], cfg["max_words_per_article"]), arts))
@@ -342,14 +414,48 @@ def write_fiche(topic, cfg):
     if pairs:
         note = (f"\nNote : la ou les sources habituellement opposées ({', '.join(pairs)}) n'ont pas "
                 "traité ce sujet ; signale en une phrase que le contrepoint manque.")
-    prompt = (f"Sujet : {topic['title']}\n\nFormat attendu :\n{fmt}{note}\n\nSources :\n\n"
-              + "\n\n---\n\n".join(blocks))
-    text = claude(cfg["models"]["fiches"], FICHE_SYSTEM, prompt, 1500)
+    topic["_arts"] = arts
+    topic["_prompt"] = (f"Sujet : {topic['title']}\n\nFormat attendu :\n{fmt}{note}\n\nSources "
+                        "(numérotées pour CETTE fiche uniquement) :\n\n" + "\n\n---\n\n".join(blocks))
+
+
+def render(topic, text):
+    arts = topic["_arts"]
     refs = "\n".join(f"{i}. [{a['source']} — {a['title']}]({a['link']})" for i, a in enumerate(arts, 1))
     angle = ""
     if len(arts) > 1:
-        angle = f"*{topic['n_sources']} sources · {topic['n_origins']} pays · {topic['n_lines']} lignes éditoriales*\n\n"
+        angle = (f"*{topic['n_sources']} sources · {topic['n_origins']} pays · "
+                 f"{topic['n_lines']} lignes éditoriales*\n\n")
     return f"### {topic['title']}\n\n{angle}{text.strip()}\n\n<small>\n\n{refs}\n\n</small>\n"
+
+
+def write_fiches(topics, cfg):
+    """Écrit les fiches par paquets pour rester dans les quotas gratuits."""
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(lambda t: prepare(t, cfg), topics))
+    size = cfg.get("fiches_per_call", 4)
+    out = {}
+    for b in range(0, len(topics), size):
+        batch = topics[b:b + size]
+        prompt = (f"Écris {len(batch)} fiches indépendantes. Commence chaque fiche par une ligne "
+                  "exactement de la forme ===FICHE n=== (n = numéro du sujet), sans titre ensuite.\n\n"
+                  + "\n\n".join(f"########## SUJET {k} ##########\n{t['_prompt']}"
+                                  for k, t in enumerate(batch, 1)))
+        try:
+            text = ai(cfg, "fiches", FICHE_SYSTEM, prompt, 6000 * len(batch))
+        except Exception as e:
+            print(f"! paquet de fiches raté : {e}")
+            continue
+        chunks = re.split(r"^\s*=+\s*FICHE\s*(\d+)\s*=+\s*$", text, flags=re.M)
+        found = {int(chunks[i]): chunks[i + 1] for i in range(1, len(chunks) - 1, 2)}
+        for k, t in enumerate(batch, 1):
+            if found.get(k, "").strip():
+                out.setdefault(t["theme"], []).append(render(t, found[k]))
+            else:
+                print(f"! fiche manquante : {t['title']}")
+        if b + size < len(topics):
+            time.sleep(cfg.get("pause_between_calls", 15))
+    return out
 
 
 # ───────────────────────── sortie ─────────────────────────
@@ -416,12 +522,7 @@ def main():
     topics = cluster(items, cfg)
     chosen = select(topics, cfg)
     print(f"{len(topics)} sujets détectés, {len(chosen)} retenus")
-    fiches_by_theme = {}
-    for t in chosen:
-        try:
-            fiches_by_theme.setdefault(t["theme"], []).append(write_fiche(t, cfg))
-        except Exception as e:
-            print(f"! fiche ratée pour {t['title']} : {e}")
+    fiches_by_theme = write_fiches(chosen, cfg)
     date_fr, n, md_text = build_digest(fiches_by_theme, len(items), len(sources) - len(broken), broken)
     DIGEST_DIR.mkdir(exist_ok=True)
     (DIGEST_DIR / f"{dt.date.today().isoformat()}.md").write_text(md_text, encoding="utf-8")
