@@ -528,7 +528,7 @@ def update_feed(fiches_by_theme, broken, cfg, keep_today=False):
         for i in items)
     FEED_FILE.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-        "<title>Flux intelligent</title><link>https://github.com</link>"
+        "<title>Flux intelligent</title><link>https://tonio-nlc.github.io/flux-rss/</link>"
         "<description>Digest critique multi-sources</description><language>fr</language>\n"
         + xml_items + "</channel></rss>\n", encoding="utf-8")
 

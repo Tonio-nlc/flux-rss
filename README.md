@@ -11,7 +11,9 @@ Chaque matin, ce repo :
 
 Dans Inoreader, ajoute un abonnement avec cette adresse :
 
-`https://raw.githubusercontent.com/<ton-pseudo>/flux-rss/main/feed.xml`
+`https://tonio-nlc.github.io/flux-rss/feed.xml`
+
+(GitHub Pages doit être activé : Settings → Pages → Deploy from a branch → main → / (root) → Save.)
 
 (Le repo doit être public pour qu'Inoreader puisse lire le flux. Tes clés restent privées dans les secrets.)
 
