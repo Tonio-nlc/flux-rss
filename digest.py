@@ -4,6 +4,7 @@ Usage :
     python digest.py            # exécution normale (GitHub Actions)
     python digest.py --dry-run  # collecte seule, sans IA ni mail (pour tester les sources)
 """
+import hashlib
 import json
 import os
 import re
@@ -493,7 +494,7 @@ FEED_FILE = ROOT / "feed.xml"
 FEED_STATE = ROOT / "state" / "feed_items.json"
 
 
-def update_feed(fiches_by_theme, broken, cfg):
+def update_feed(fiches_by_theme, broken, cfg, keep_today=False):
     """Publie les fiches comme un flux RSS (feed.xml) à lire dans Inoreader ou n'importe quel lecteur."""
     from email.utils import format_datetime
     old = json.loads(FEED_STATE.read_text(encoding="utf-8")) if FEED_STATE.exists() else []
@@ -508,7 +509,7 @@ def update_feed(fiches_by_theme, broken, cfg):
             new.append({"title": f"{THEME_LABELS[theme]} · {title}",
                         "html": markdown.markdown(rest, extensions=["extra"]),
                         "link": link.group(1) if link else "",
-                        "guid": f"{today}-{k}",
+                        "guid": f"{today}-" + hashlib.sha1(title.encode()).hexdigest()[:12],
                         "date": format_datetime(now - dt.timedelta(minutes=k))})
             k += 1
     if broken:
@@ -516,7 +517,7 @@ def update_feed(fiches_by_theme, broken, cfg):
                     "html": "<p>À corriger ou retirer dans sources.yaml : " + html.escape(", ".join(broken)) + "</p>",
                     "link": "", "guid": f"{today}-maintenance",
                     "date": format_datetime(now - dt.timedelta(minutes=k + 1))})
-    items = (new + [o for o in old if not o["guid"].startswith(today)])[:cfg.get("feed_max_items", 200)]
+    items = (new + [o for o in old if keep_today or not o["guid"].startswith(today)])[:cfg.get("feed_max_items", 200)]
     FEED_STATE.parent.mkdir(exist_ok=True)
     FEED_STATE.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
     esc = lambda s: html.escape(s or "", quote=False)
@@ -571,6 +572,9 @@ def send_email(subject, md_text):
 
 
 def main():
+    if "--rebuild-feed" in sys.argv:      # régénère feed.xml depuis state/, sans collecte ni IA
+        update_feed({}, [], load_yaml("config.yaml"), keep_today=True)
+        return
     dry = "--dry-run" in sys.argv
     cfg = load_yaml("config.yaml")
     sources = load_sources()
