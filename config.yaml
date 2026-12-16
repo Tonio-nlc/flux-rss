@@ -11,8 +11,7 @@ models:
     tri: claude-haiku-5-5
     fiches: claude-sonnet-5-5
 
-fiches_per_call: 4          # fiches écrites par appel (moins d'appels = quota gratuit respecté)
-pause_between_calls: 15     # secondes entre deux appels (limite par minute du palier gratuit)
+pause_between_calls: 13     # secondes entre deux appels (limite par minute du palier gratuit)
 
 window_hours: 26               # articles publiés depuis combien d'heures
 max_items_per_source: 12       # pour éviter qu'une source noie les autres
@@ -20,22 +19,45 @@ max_items_per_source: 12       # pour éviter qu'une source noie les autres
 # Nombre maximum de fiches par thème dans chaque digest
 quotas:
   geopolitique: 3
-  economie: 2
+  economie: 1
   chine: 1
-  russie: 2
-  tech: 1
+  russie: 1
   science_histoire: 1
+  sante: 2
+  tech: 1
+  idees: 1
   quotidien: 2
-  idees: 2
   serendipite: 2
 
+# Profondeur des fiches par thème : long (700-1000 mots), moyen (400-600), le reste est court
+profondeur:
+  long: [geopolitique, economie, chine, russie, science_histoire, sante]
+  moyen: [tech, idees]
+
+# L'IA fait sa propre recherche web pour les fiches longues et moyennes (contexte, contre-arguments)
+recherche_web: true
+
+# Médias écartés : jamais utilisés par la recherche web ni affichés dans les sources
+medias_exclus: [lefigaro.fr, lesechos.fr, france24.com, lemonde.fr, timesofisrael.com]
+
+# Sert à choisir les sujets. Écris-le comme tu veux, en quelques lignes.
+# (Ce fichier est public : n'y mets rien de personnel.)
+profil_lecteur: |
+  Jeune adulte en France, étudiant en commerce international et en langues (anglais, russe, chinois).
+  Très intéressé par la géopolitique, l'économie mondiale, la Chine, la Russie et l'espace post-soviétique,
+  l'histoire ancienne (Proche-Orient, Bible et archéologie), la tech (IA, drones, électronique, radio),
+  la santé, le sport et la nutrition fondés sur les preuves, et l'investissement à long terme.
+  Veut comprendre les mécanismes et confronter les points de vue.
+  Pas intéressé par : faits divers, nécrologies, sport professionnel, people, actualité de consommation
+  sans effet concret pour lui (rappels de produits, litiges entre entreprises, évolutions de réseaux).
+
 # Thèmes où un sujet n'est retenu que s'il est couvert par plusieurs angles
-multi_source_themes: [geopolitique, economie, chine, russie]
+multi_source_themes: [geopolitique, economie, chine, russie]   # la santé et la science peuvent partir d'une source, la recherche web complète
 min_sources: 3      # au moins 3 sources différentes…
 min_origins: 2      # …d'au moins 2 pays d'origine…
 min_lines: 2        # …et d'au moins 2 lignes éditoriales
 
-max_articles_per_fiche: 5      # textes complets envoyés à l'IA par sujet
-max_words_per_article: 900
+max_articles_per_fiche: 8      # textes complets envoyés à l'IA par sujet (fiches longues)
+max_words_per_article: 1200
 
 email_subject_prefix: "Digest"

@@ -28,6 +28,11 @@ Les sources dont le flux est introuvable sont listées en bas de chaque digest.
 
 ## Régler le digest
 
+- `profil_lecteur` : décris en quelques lignes ce qui t'intéresse ou pas. L'IA s'en sert pour choisir les sujets.
+- `quotas` : nombre de fiches par thème.
+- `profondeur` : thèmes en fiches longues (700-1000 mots) ou moyennes (400-600). Les autres sont courtes.
+- `medias_exclus` : médias jamais utilisés.
+
 Dans `config.yaml`, tu peux régler le nombre de fiches par thème (`quotas`), les règles anti-bulle (`min_sources`, `min_origins`, `min_lines`) et le fournisseur d'IA (`provider: gemini` gratuit, ou `anthropic` payant avec le secret `ANTHROPIC_API_KEY`).
 
 ## Lancer à la main

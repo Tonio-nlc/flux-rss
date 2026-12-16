@@ -7,7 +7,7 @@
 #  METTRE EN PAUSE : ajoute  active: false
 #
 #  theme : geopolitique | economie | chine | russie | tech |
-#          science_histoire | quotidien | idees | serendipite
+#          science_histoire | sante | quotidien | idees | serendipite
 #  line  : ligne éditoriale (texte libre, sert à l'anti-bulle)
 #  state : true pour une voix d'État ou officielle
 #          (présentée comme « position officielle », jamais comme un fait)
@@ -28,6 +28,12 @@ sources:
 - {name: Le Monde diplomatique, site: https://www.monde-diplomatique.fr, feed: https://www.monde-diplomatique.fr/rss/, theme: geopolitique, origin: France, line: "Gauche"}
 - {name: IFRI, site: https://www.ifri.org/fr, theme: geopolitique, origin: France, line: "Académique"}
 - {name: International Crisis Group, site: https://www.crisisgroup.org, theme: geopolitique, origin: International, line: "Académique, terrain"}
+- {name: Chatham House, site: https://www.chathamhouse.org, theme: geopolitique, origin: Royaume-Uni, line: "Académique, atlantiste"}
+- {name: The National Interest, site: https://nationalinterest.org, theme: geopolitique, origin: États-Unis, line: "Réaliste, conservateur"}
+- {name: The Interpreter (Lowy Institute), site: https://www.lowyinstitute.org/the-interpreter, theme: geopolitique, origin: Australie, line: "Académique, Indo-Pacifique"}
+- {name: Observer Research Foundation, site: https://www.orfonline.org, theme: geopolitique, origin: Inde, line: "Regard indien, proche du pouvoir"}
+- {name: Asia Times, site: https://asiatimes.com, feed: https://asiatimes.com/feed/, theme: geopolitique, origin: Hong Kong, line: "Hétérodoxe"}
+- {name: The Africa Report, site: https://www.theafricareport.com, theme: geopolitique, origin: France / Afrique, line: "Regard africain, économique"}
 
 # 2. Économie et commerce international
 - {name: Financial Times, site: https://www.ft.com, feed: "https://www.ft.com/world?format=rss", theme: economie, origin: Royaume-Uni, line: "Centre libéral"}
@@ -74,6 +80,7 @@ sources:
 - {name: Russia Matters, site: https://www.russiamatters.org, theme: russie, origin: États-Unis, line: "Académique, réaliste", pair: ISW}
 - {name: bne IntelliNews, site: https://www.intellinews.com, theme: russie, origin: International, line: "Économique"}
 - {name: Eurasianet, site: https://eurasianet.org, feed: https://eurasianet.org/rss, theme: russie, origin: États-Unis, line: "Indépendant (Asie centrale, Caucase)"}
+- {name: Valdai Club, site: https://valdaiclub.com, theme: russie, origin: Russie, line: "Establishment russe, proche du Kremlin"}
 
 # 5. Tech et industrie
 - {name: Ars Technica, site: https://arstechnica.com, feed: https://feeds.arstechnica.com/arstechnica/index, theme: tech, origin: États-Unis, line: "Rigoureux, technique"}
@@ -101,6 +108,24 @@ sources:
 - {name: The Bible and Interpretation, site: https://bibleinterp.arizona.edu, theme: science_histoire, origin: États-Unis, line: "Plutôt critique", pair: Bible History Daily}
 - {name: Archaeology Magazine, site: https://www.archaeology.org, theme: science_histoire, origin: États-Unis, line: "Académique (AIA)"}
 
+# 6 bis. Santé
+- {name: Cochrane, site: https://www.cochrane.org, theme: sante, origin: International, line: "Méta-analyses indépendantes"}
+- {name: The BMJ, site: https://www.bmj.com, theme: sante, origin: Royaume-Uni, line: "Revue médicale, critique de l'industrie"}
+- {name: The Lancet, site: https://www.thelancet.com, theme: sante, origin: Royaume-Uni, line: "Revue médicale"}
+- {name: Nature Medicine, site: https://www.nature.com/nm, feed: https://www.nature.com/nm.rss, theme: sante, origin: Royaume-Uni, line: "Recherche"}
+- {name: STAT News, site: https://www.statnews.com, feed: https://www.statnews.com/feed/, theme: sante, origin: États-Unis, line: "Journalisme santé et biotech"}
+- {name: KFF Health News, site: https://kffhealthnews.org, theme: sante, origin: États-Unis, line: "Santé publique, enquête"}
+- {name: Prescrire, site: https://www.prescrire.org, theme: sante, origin: France, line: "Indépendant de l'industrie"}
+- {name: Inserm, site: https://www.inserm.fr, theme: sante, origin: France, line: "Recherche publique", state: true}
+- {name: HAS, site: https://www.has-sante.fr, theme: sante, origin: France, line: "Officiel", state: true}
+- {name: OMS, site: https://www.who.int, theme: sante, origin: International, line: "Officiel", state: true}
+- {name: Science-Based Medicine, site: https://sciencebasedmedicine.org, feed: https://sciencebasedmedicine.org/feed/, theme: sante, origin: États-Unis, line: "Sceptique"}
+- {name: Sensible Medicine, site: https://www.sensible-med.com, theme: sante, origin: États-Unis, line: "Médecins à contre-courant", pair: Ground Truths (Eric Topol)}
+- {name: Ground Truths (Eric Topol), site: https://erictopol.substack.com, feed: https://erictopol.substack.com/feed, theme: sante, origin: États-Unis, line: "Optimiste, médecine et tech", pair: Sensible Medicine}
+- {name: Your Local Epidemiologist, site: https://yourlocalepidemiologist.substack.com, feed: https://yourlocalepidemiologist.substack.com/feed, theme: sante, origin: États-Unis, line: "Santé publique, vulgarisation"}
+- {name: Examine, site: https://examine.com, theme: sante, origin: États-Unis, line: "Nutrition et compléments, fondé sur les preuves"}
+- {name: Stronger by Science, site: https://www.strongerbyscience.com, feed: https://www.strongerbyscience.com/feed/, theme: sante, origin: États-Unis, line: "Entraînement et nutrition, fondé sur les preuves"}
+
 # 7. Vie quotidienne : maison, tech, produits
 - {name: UFC-Que Choisir, site: https://www.quechoisir.org, theme: quotidien, origin: France, line: "Association, tests labo"}
 - {name: 60 Millions de consommateurs, site: https://www.60millions-mag.com, theme: quotidien, origin: France, line: "Public (INC), tests"}
@@ -113,6 +138,7 @@ sources:
 - {name: The Verge, site: https://www.theverge.com, feed: https://www.theverge.com/rss/index.xml, theme: quotidien, origin: États-Unis, line: "Grand public"}
 - {name: ADEME Agir, site: https://agirpourlatransition.ademe.fr/particuliers/, theme: quotidien, origin: France, line: "Officiel", state: true}
 - {name: Low-tech Lab, site: https://lowtechlab.org/fr, theme: quotidien, origin: France, line: "Associatif"}
+- {name: Service-Public.fr, site: https://www.service-public.fr, theme: quotidien, origin: France, line: "Officiel (droits, aides, démarches)", state: true}
 
 # 8. Idées et réflexion
 - {name: Aeon, site: https://aeon.co, feed: https://aeon.co/feed.rss, theme: idees, origin: Royaume-Uni / Australie, line: "Académique"}
@@ -137,3 +163,7 @@ sources:
 - {name: Atlas Obscura, site: https://www.atlasobscura.com, theme: serendipite, origin: États-Unis, line: "Curiosités"}
 - {name: The Public Domain Review, site: https://publicdomainreview.org, theme: serendipite, origin: Royaume-Uni, line: "Culturel"}
 - {name: Wikipédia (article du jour), site: https://en.wikipedia.org, feed: "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", theme: serendipite, origin: International, line: "Encyclopédique"}
+- {name: Colossal, site: https://www.thisiscolossal.com, feed: https://www.thisiscolossal.com/feed/, theme: serendipite, origin: États-Unis, line: "Art et artisanat"}
+- {name: Dezeen, site: https://www.dezeen.com, feed: https://www.dezeen.com/feed/, theme: serendipite, origin: Royaume-Uni, line: "Design et architecture"}
+- {name: Open Culture, site: https://www.openculture.com, feed: https://www.openculture.com/feed, theme: serendipite, origin: États-Unis, line: "Culture et savoirs"}
+- {name: The Marginalian, site: https://www.themarginalian.org, feed: https://www.themarginalian.org/feed/, theme: serendipite, origin: États-Unis, line: "Littérature, philosophie, science"}

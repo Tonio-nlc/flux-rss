@@ -35,6 +35,7 @@ THEME_LABELS = {
     "russie": "Russie et espace post-soviétique",
     "tech": "Tech et industrie",
     "science_histoire": "Science et histoire",
+    "sante": "Santé",
     "quotidien": "Vie quotidienne",
     "idees": "Idées et réflexion",
     "serendipite": "Sérendipité",
@@ -242,18 +243,33 @@ def resolve_model(name, role):
     return choice
 
 
-def call_gemini(model, system, prompt, max_tokens, json_mode):
+LAST_SEARCH = {"links": []}
+
+
+def call_gemini(model, system, prompt, max_tokens, json_mode, search=False):
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=150,
+    if search:
+        body["tools"] = [{"google_search": {}}]
+    r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=180,
                       headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    if search and r.status_code in (400, 403, 429):
+        # recherche web refusée sur ce modèle ou quota de recherche épuisé : on refait sans
+        print(f"(recherche web indisponible : {r.status_code}, fiche écrite sans)")
+        return call_gemini(model, system, prompt, max_tokens, json_mode, search=False)
     if r.status_code == 429:
         raise RateLimited(r.text[:200])
     r.raise_for_status()
     data = r.json()
+    LAST_SEARCH["links"] = []
+    gm = data["candidates"][0].get("groundingMetadata", {}) if data.get("candidates") else {}
+    for ch in gm.get("groundingChunks", []):
+        web = ch.get("web") or {}
+        if web.get("uri"):
+            LAST_SEARCH["links"].append((web.get("title") or "source web", web["uri"]))
     meta = data.get("usageMetadata", {})
     USAGE["input"] += meta.get("promptTokenCount", 0)
     USAGE["output"] += meta.get("candidatesTokenCount", 0)
@@ -278,7 +294,7 @@ class RateLimited(Exception):
     pass
 
 
-def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
+def ai(cfg, role, system, prompt, max_tokens, json_mode=False, search=False):
     """role = 'tri' ou 'fiches'. Gère les quotas gratuits : attente, puis repli sur le modèle de tri."""
     provider = cfg.get("provider", "gemini")
     if role == "fiches" and FALLBACK.get("on"):
@@ -288,7 +304,7 @@ def ai(cfg, role, system, prompt, max_tokens, json_mode=False):
         try:
             if provider == "anthropic":
                 return call_anthropic(model, system, prompt, max_tokens)
-            return call_gemini(resolve_model(model, role), system, prompt, max_tokens, json_mode)
+            return call_gemini(resolve_model(model, role), system, prompt, max_tokens, json_mode, search)
         except RateLimited as e:
             print(f"! quota atteint sur {model} ({e}), pause 65 s…")
             time.sleep(65)
@@ -311,19 +327,25 @@ def parse_json(text):
     return json.loads(m.group(0)) if m else {}
 
 
-CLUSTER_SYSTEM = """Tu es l'éditeur d'un digest d'information exigeant, destiné à un lecteur qui veut \
-comprendre le monde en confrontant les sources. Tu reçois une liste d'articles des dernières 24 heures.
+CLUSTER_SYSTEM = """Tu es l'éditeur d'un digest d'information exigeant. Tu reçois les articles \
+des dernières 24 heures et le profil du lecteur.
 
 Ta tâche :
-1. Regroupe les articles qui traitent du MÊME événement ou du même sujet précis (pas juste du même pays).
-2. Pour les thèmes geopolitique, economie, chine, russie, tech, science_histoire : retourne les groupes \
-importants, y compris ceux à une seule source s'ils sont vraiment significatifs.
-3. Pour les thèmes quotidien, idees, serendipite : retourne les articles individuels les plus \
-intéressants (6 maximum par thème). Pour quotidien, privilégie les tests, conseils pratiques et produits \
-réellement nouveaux ; écarte les promotions, bons plans et rumeurs.
-4. Écarte : faits divers sans portée, sport, people, publicité, articles purement promotionnels.
-5. Sois exhaustif : vise 25 à 45 sujets au total, tous thèmes confondus. Un même sujet doit réunir TOUS les articles qui en parlent, quelle que soit la source.
-6. Note l'importance de 1 à 5 : 5 = événement majeur aux conséquences durables ; 1 = anecdotique.
+1. Regroupe les articles qui traitent du MÊME événement ou du même sujet précis (pas juste du même pays). \
+Un sujet réunit TOUS les articles qui en parlent, quelle que soit la source.
+2. Thèmes de fond (geopolitique, economie, chine, russie, science_histoire, sante, tech) : retourne les \
+sujets importants, y compris ceux à une seule source s'ils ouvrent un vrai débat ou ont des conséquences durables.
+3. Thème quotidien : UNIQUEMENT ce qui peut concrètement améliorer la vie du lecteur (argent, droits et \
+démarches, logement, santé pratique, outils et objets réellement utiles, tests de produits). \
+Écarte les rappels de produits, litiges et actualités de consommation qui ne le concernent pas, les \
+évolutions techniques sans effet pour lui, les promotions et bons plans.
+4. Thème serendipite : du créatif et du stimulant (art, design, architecture, inventions, découvertes \
+insolites, idées étonnantes, culture). Pas de nécrologies, pas de faits divers, pas d'actualité chaude.
+5. Thème idees : essais et débats d'idées de fond.
+6. Écarte partout : faits divers, sport, people, nécrologies, publicité.
+7. Sois exhaustif : vise 25 à 45 sujets au total.
+8. Note l'importance de 1 à 5 en tenant compte du profil du lecteur : 5 = majeur et en plein dans ses \
+intérêts ; 1 = anecdotique pour lui.
 
 Réponds UNIQUEMENT en JSON :
 {"topics": [{"title": "titre court en français", "theme": "<thème>", "items": [ids], "importance": 1-5}]}"""
@@ -332,7 +354,8 @@ Réponds UNIQUEMENT en JSON :
 def cluster(items, cfg):
     lines = [f'{it["id"]} | {it["theme"]} | {it["source"]} | {it["title"]} | {it["summary"][:160]}'
              for it in items]
-    prompt = "Articles (id | thème de la source | source | titre | résumé) :\n" + "\n".join(lines)
+    prompt = (f"Profil du lecteur :\n{cfg.get('profil_lecteur', '')}\n\n"
+              "Articles (id | thème de la source | source | titre | résumé) :\n" + "\n".join(lines))
     out = ai(cfg, "tri", CLUSTER_SYSTEM, prompt, 16000, json_mode=True)
     topics = parse_json(out).get("topics", [])
     by_id = {it["id"]: it for it in items}
@@ -380,49 +403,75 @@ def fetch_text(url, max_words):
         return ""
 
 
-FICHE_SYSTEM = """Tu écris une fiche d'un digest d'information pour un lecteur exigeant qui veut \
-penser par lui-même. Langue : français. Ton : clair, neutre, dense, sans jargon inutile.
+FICHE_SYSTEM = """Tu écris un article d'un digest d'information pour un lecteur exigeant qui veut \
+se faire sa propre idée. Langue : français. Tu tutoies le lecteur. Ton : clair, précis, vivant, \
+sans remplissage ni jargon inutile. Écris en paragraphes rédigés (pas de liste à puces sauf pour \
+les versions en présence), intertitres en gras, aucun titre #.
 
 RÈGLES ABSOLUES
-- Chaque affirmation factuelle est suivie de la source entre crochets : [1], [2]…
-- N'utilise QUE ce que disent les sources fournies. Si une info manque, dis-le. N'invente rien.
-- Une source marquée « voix d'État » exprime une POSITION OFFICIELLE : écris « selon le gouvernement X » \
-ou « position officielle », jamais comme un fait établi.
-- Si une source n'a fourni que son titre et son résumé (texte complet indisponible), tiens-en compte.
-- Distingue toujours ce qui est établi (confirmé par plusieurs sources indépendantes) de ce qui est affirmé.
-- Pas de conclusion moralisatrice, pas d'avis personnel.
-
-FORMAT de chaque fiche (Markdown, 180 à 300 mots, intertitres en gras, aucun titre #)
+- Les faits sur l'événement lui-même viennent des sources fournies, suivis de leur numéro : [1], [2]…
+- Si la recherche web est disponible, utilise-la pour compléter les faits, le contexte et les \
+arguments, surtout s'il y a peu de sources. Ne cite pas de numéro pour ces ajouts.
+- Pour le CONTEXTE (historique, acteurs, enjeux), tu peux t'appuyer sur des connaissances générales \
+solides et largement admises, mais jamais pour inventer un chiffre, une citation ou un fait récent.
+- Une source marquée « voix d'État » exprime une POSITION OFFICIELLE : écris « selon le gouvernement X », \
+jamais comme un fait établi.
+- Distingue toujours ce qui est confirmé par plusieurs sources indépendantes de ce qui est seulement affirmé.
+- Développe chaque position avec ses vrais arguments, assez pour que le lecteur puisse juger lui-même. \
+Pas de conclusion moralisatrice, pas d'avis personnel.
 """
 
-FORMAT_MULTI = """**En bref** : 2 phrases.
-**Ce qui est établi** : les faits sur lesquels les sources concordent.
-**Les versions en présence** : qui dit quoi, en nommant la source et son angle.
-**Le meilleur argument de chaque côté** : la version la plus solide de chaque thèse (steelman), pas une caricature.
-**Autres explications possibles** : 1 ou 2 lectures alternatives plausibles.
-**Ce qui trancherait** : la donnée ou l'événement à surveiller pour savoir qui a raison.
-**Alerte rhétorique** : seulement si une source utilise un langage chargé, un chiffre sans source ou un sophisme notable (sinon omets cette ligne).
-**Ta question** : une question pour que le lecteur examine son propre a priori."""
+FORMAT_LONG = """Longueur : 700 à 1000 mots. Structure :
+**En bref** : 3 ou 4 phrases sur ce qui se passe et pourquoi ça compte.
+**Contexte** : d'où vient la situation, les acteurs, leurs intérêts, ce qui s'est passé avant. \
+C'est la partie qui permet de comprendre ; ne répète pas l'En bref.
+**Les faits** : ce qui s'est passé précisément, avec dates, chiffres et déclarations. Signale ce qui \
+est confirmé et ce qui ne l'est pas.
+**Les versions en présence** : une puce par acteur ou camp, avec son raisonnement développé et la source.
+**Le meilleur argument de chaque côté** : la version la plus solide de chaque thèse (steelman), en \
+quelques phrases chacune, pas une caricature.
+**Angles morts et autres lectures** : ce que les sources ne disent pas, et 1 ou 2 explications alternatives.
+**Ce qui trancherait** : les données ou événements à surveiller pour savoir qui a raison.
+**Alerte rhétorique** : seulement si une source use d'un langage chargé, d'un chiffre sans source ou \
+d'un sophisme notable (sinon omets cette partie).
+**Ta question** : une question pour que tu examines ton propre a priori."""
 
-FORMAT_SINGLE = """**En bref** : 2 phrases.
-**L'idée ou l'info clé** : ce qu'il faut retenir, concrètement.
-**Ce qui la soutient** : arguments, preuves ou données avancés.
-**Limites et objections** : la meilleure objection possible, et ce que la source ne dit pas.
+FORMAT_MOYEN = """Longueur : 400 à 600 mots. Structure :
+**En bref** : 2 ou 3 phrases.
+**Contexte** : ce qu'il faut savoir pour comprendre.
+**L'idée ou les faits clés** : développés, avec les preuves ou données avancées.
+**Objections et limites** : la meilleure objection possible, et ce que la source ne dit pas.
 **Ta question** : une question pour aller plus loin."""
 
-FORMAT_PRODUIT = """**En bref** : 2 phrases.
-**Ce que ça change concrètement** : pour la vie quotidienne.
-**Statut** : « Validé » UNIQUEMENT si la source rapporte un test en laboratoire indépendant ou si deux \
-sources concordantes l'ont testé ; sinon « À surveiller » ou « Promesse non vérifiée ». Explique pourquoi.
-**Limites** : prix, contraintes, ce qui n'est pas encore prouvé.
-**Pour qui** : à qui c'est vraiment utile."""
+FORMAT_COURT_PRATIQUE = """Longueur : 150 à 250 mots. Structure :
+**En bref** : 2 phrases.
+**Ce que ça change pour toi** : concrètement, au quotidien.
+**Statut** : « Validé » UNIQUEMENT si un test en laboratoire indépendant ou deux sources concordantes \
+le confirment ; sinon « À surveiller » ou « Promesse non vérifiée ». Dis pourquoi.
+**Limites** : prix, contraintes, ce qui n'est pas encore prouvé."""
+
+FORMAT_COURT_CREATIF = """Longueur : 120 à 220 mots. Structure :
+**En bref** : 2 phrases.
+**Pourquoi c'est intéressant** : ce que ça a de surprenant, de beau ou de stimulant.
+**Pour aller plus loin** : une piste (œuvre, idée, lecture) si elle découle naturellement du sujet."""
+
+
+def depth(theme, cfg):
+    d = cfg.get("profondeur", {})
+    for level in ("long", "moyen"):
+        if theme in d.get(level, []):
+            return level
+    return "court"
 
 
 def prepare(topic, cfg):
     """Récupère les textes et construit la consigne d'une fiche."""
-    arts = topic["articles"][:cfg["max_articles_per_fiche"]]
-    with ThreadPoolExecutor(max_workers=5) as ex:
-        texts = list(ex.map(lambda a: fetch_text(a["link"], cfg["max_words_per_article"]), arts))
+    level = depth(topic["theme"], cfg)
+    n_max = cfg["max_articles_per_fiche"] if level == "long" else 4
+    arts = topic["articles"][:n_max]
+    words = cfg["max_words_per_article"] if level != "court" else 500
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        texts = list(ex.map(lambda a: fetch_text(a["link"], words), arts))
     blocks = []
     for i, (a, txt) in enumerate(zip(arts, texts), 1):
         tag = " · voix d'État" if a["state"] else ""
@@ -430,57 +479,70 @@ def prepare(topic, cfg):
         blocks.append(f"[{i}] {a['source']} ({a['origin']}, {a['line']}{tag})\n"
                       f"Titre : {a['title']}\n{body}")
     pairs = {a["pair"] for a in arts if a.get("pair")} - {a["source"] for a in arts}
-    if len(arts) > 1:
-        fmt = FORMAT_MULTI
-    elif topic["theme"] == "quotidien":
-        fmt = FORMAT_PRODUIT
+    if level == "long":
+        fmt = FORMAT_LONG
+    elif level == "moyen":
+        fmt = FORMAT_MOYEN
+    elif topic["theme"] == "serendipite":
+        fmt = FORMAT_COURT_CREATIF
     else:
-        fmt = FORMAT_SINGLE
+        fmt = FORMAT_COURT_PRATIQUE
     note = ""
     if pairs:
         note = (f"\nNote : la ou les sources habituellement opposées ({', '.join(pairs)}) n'ont pas "
-                "traité ce sujet ; signale en une phrase que le contrepoint manque.")
+                "traité ce sujet ; cherche leur point de vue si possible, sinon signale que le contrepoint manque.")
+    if len(arts) < 3 and level != "court":
+        note += ("\nNote : peu de sources fournies. Utilise la recherche web pour trouver d'autres "
+                 "points de vue, des faits et du contexte.")
     topic["_arts"] = arts
-    topic["_prompt"] = (f"Sujet : {topic['title']}\n\nFormat attendu :\n{fmt}{note}\n\nSources "
-                        "(numérotées pour CETTE fiche uniquement) :\n\n" + "\n\n---\n\n".join(blocks))
+    topic["_level"] = level
+    excl = cfg.get("medias_exclus", [])
+    if excl and level != "court":
+        note += "\nN'utilise pas ces médias dans ta recherche web : " + ", ".join(excl) + "."
+    topic["_prompt"] = (f"Sujet : {topic['title']}\n\n{fmt}{note}\n\nSources "
+                        "(numérotées pour cet article) :\n\n" + "\n\n---\n\n".join(blocks))
 
 
-def render(topic, text):
+def render(topic, text, extra=()):
     arts = topic["_arts"]
     refs = "\n".join(f"{i}. [{a['source']} — {a['title']}]({a['link']})" for i, a in enumerate(arts, 1))
+    seen, more = set(), []
+    for title, uri in extra:
+        if title not in seen:
+            seen.add(title)
+            more.append(f"- [{title}]({uri})")
+    if more:
+        refs += "\n\n**Recherche complémentaire** :\n\n" + "\n".join(more[:8])
     angle = ""
     if len(arts) > 1:
         angle = (f"*{topic['n_sources']} sources · {topic['n_origins']} pays · "
                  f"{topic['n_lines']} lignes éditoriales*\n\n")
-    return f"### {topic['title']}\n\n{angle}{text.strip()}\n\n<small>\n\n{refs}\n\n</small>\n"
+    text = re.sub(r"^\s*={2,}.*?={2,}\s*$", "", text.strip(), flags=re.M).strip()
+    return f"### {topic['title']}\n\n{angle}{text}\n\n<small>\n\n{refs}\n\n</small>\n"
 
 
 def write_fiches(topics, cfg):
-    """Écrit les fiches par paquets pour rester dans les quotas gratuits."""
+    """Une fiche par appel : plus long, avec recherche web pour les sujets de fond."""
     with ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(lambda t: prepare(t, cfg), topics))
-    size = cfg.get("fiches_per_call", 4)
+    tokens = {"long": 9000, "moyen": 5000, "court": 2500}
     out = {}
-    for b in range(0, len(topics), size):
-        batch = topics[b:b + size]
-        prompt = (f"Écris {len(batch)} fiches indépendantes. Commence chaque fiche par une ligne "
-                  "exactement de la forme ===FICHE n=== (n = numéro du sujet), sans titre ensuite.\n\n"
-                  + "\n\n".join(f"########## SUJET {k} ##########\n{t['_prompt']}"
-                                  for k, t in enumerate(batch, 1)))
+    for k, t in enumerate(topics):
+        search = cfg.get("recherche_web", True) and t["_level"] != "court"
         try:
-            text = ai(cfg, "fiches", FICHE_SYSTEM, prompt, 6000 * len(batch))
+            LAST_SEARCH["links"] = []
+            text = ai(cfg, "fiches", FICHE_SYSTEM, t["_prompt"], tokens[t["_level"]], search=search)
         except Exception as e:
-            print(f"! paquet de fiches raté : {e}")
+            print(f"! fiche ratée ({t['title']}) : {e}")
             continue
-        chunks = re.split(r"^\s*=+\s*FICHE\s*(\d+)\s*=+\s*$", text, flags=re.M)
-        found = {int(chunks[i]): chunks[i + 1] for i in range(1, len(chunks) - 1, 2)}
-        for k, t in enumerate(batch, 1):
-            if found.get(k, "").strip():
-                out.setdefault(t["theme"], []).append(render(t, found[k]))
-            else:
-                print(f"! fiche manquante : {t['title']}")
-        if b + size < len(topics):
-            time.sleep(cfg.get("pause_between_calls", 15))
+        excl = cfg.get("medias_exclus", [])
+        links = [(ti, u) for ti, u in LAST_SEARCH["links"] if not any(x in ti.lower() for x in excl)]
+        if text.strip():
+            out.setdefault(t["theme"], []).append(render(t, text, links))
+        else:
+            print(f"! fiche vide : {t['title']}")
+        if k + 1 < len(topics):
+            time.sleep(cfg.get("pause_between_calls", 13))
     return out
 
 
