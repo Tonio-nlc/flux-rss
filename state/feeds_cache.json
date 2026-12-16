@@ -10,7 +10,7 @@
  "Novaya Gazeta Europe": "https://novayagazeta.eu/feed/rss",
  "The Insider": "https://theins.ru/en/feed",
  "Re:Russia": "https://re-russia.net/feed-en.xml",
- "bne IntelliNews": "https://www.intellinews.com/feed",
+ "bne IntelliNews": "https://www.intellinews.com/feed/",
  "Pour la Science": "https://www.pourlascience.fr/feed",
  "CNRS Le Journal": "https://lejournal.cnrs.fr/rss",
  "History Today": "https://www.historytoday.com/rss.xml",
@@ -29,5 +29,18 @@
  "Courrier international": "https://www.courrierinternational.com/feed/all/rss.xml",
  "The Browser": "https://thebrowser.com/free/rss/",
  "Atlas Obscura": "https://www.atlasobscura.com/feeds/latest",
- "The Public Domain Review": "https://publicdomainreview.org/rss.xml"
+ "The Public Domain Review": "https://publicdomainreview.org/rss.xml",
+ "The National Interest": "https://nationalinterest.org/feed",
+ "The Interpreter (Lowy Institute)": "https://www.lowyinstitute.org/the-interpreter/feed",
+ "The Africa Report": "https://www.theafricareport.com/feed",
+ "Valdai Club": "https://valdaiclub.com/feed",
+ "Cochrane": "https://www.cochrane.org/rss",
+ "The BMJ": "https://www.bmj.com/rss.xml",
+ "KFF Health News": "https://kffhealthnews.org/feed/",
+ "Sensible Medicine": "https://www.sensible-med.com/feed",
+ "PVTistes": "https://pvtistes.net/feed",
+ "IMI Daily": "https://www.imidaily.com/feed/",
+ "Nomad Capitalist": "https://nomadcapitalist.com/feed",
+ "Voyages Pirates": "https://www.voyagespirates.fr/feed",
+ "Fly4free": "https://www.fly4free.com/feed/"
 }
