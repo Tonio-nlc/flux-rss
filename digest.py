@@ -671,6 +671,10 @@ def send_email(subject, md_text):
 
 
 def main():
+    if "--rebuild-site" in sys.argv:      # régénère le site depuis digests/, sans collecte ni IA
+        from site_builder import build_site
+        build_site()
+        return
     if "--rebuild-feed" in sys.argv:      # régénère feed.xml depuis state/, sans collecte ni IA
         update_feed({}, [], load_yaml("config.yaml"), keep_today=True)
         return
@@ -698,6 +702,8 @@ def main():
     DIGEST_DIR.mkdir(exist_ok=True)
     (DIGEST_DIR / f"{dt.date.today().isoformat()}.md").write_text(md_text, encoding="utf-8")
     update_feed(fiches_by_theme, broken, cfg)
+    from site_builder import build_site
+    build_site()
     send_email(f"{cfg['email_subject_prefix']} du {date_fr} — {n} sujets", md_text)
 
 
