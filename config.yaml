@@ -28,6 +28,11 @@ quotas:
   idees: 1
   quotidien: 2
   serendipite: 2
+  voyage: 2         # rubrique facultative : vide les jours sans info utile
+
+# Importance minimale (1 à 5) pour qu'un sujet soit retenu dans ces thèmes
+importance_min:
+  voyage: 3
 
 # Profondeur des fiches par thème : long (700-1000 mots), moyen (400-600), le reste est court
 profondeur:
@@ -47,6 +52,8 @@ profil_lecteur: |
   Très intéressé par la géopolitique, l'économie mondiale, la Chine, la Russie et l'espace post-soviétique,
   l'histoire ancienne (Proche-Orient, Bible et archéologie), la tech (IA, drones, électronique, radio),
   la santé, le sport et la nutrition fondés sur les preuves, et l'investissement à long terme.
+  Voyage beaucoup et envisage de vivre à l'étranger (notamment en Chine) : intéressé par les visas, PVT,
+  règles d'entrée, résidence et passeports, fiscalité pour expatriés, et bons plans de vols depuis la France.
   Veut comprendre les mécanismes et confronter les points de vue.
   Pas intéressé par : faits divers, nécrologies, sport professionnel, people, actualité de consommation
   sans effet concret pour lui (rappels de produits, litiges entre entreprises, évolutions de réseaux).

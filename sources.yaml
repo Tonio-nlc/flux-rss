@@ -7,7 +7,7 @@
 #  METTRE EN PAUSE : ajoute  active: false
 #
 #  theme : geopolitique | economie | chine | russie | tech |
-#          science_histoire | sante | quotidien | idees | serendipite
+#          science_histoire | sante | voyage | quotidien | idees | serendipite
 #  line  : ligne éditoriale (texte libre, sert à l'anti-bulle)
 #  state : true pour une voix d'État ou officielle
 #          (présentée comme « position officielle », jamais comme un fait)
@@ -125,6 +125,21 @@ sources:
 - {name: Your Local Epidemiologist, site: https://yourlocalepidemiologist.substack.com, feed: https://yourlocalepidemiologist.substack.com/feed, theme: sante, origin: États-Unis, line: "Santé publique, vulgarisation"}
 - {name: Examine, site: https://examine.com, theme: sante, origin: États-Unis, line: "Nutrition et compléments, fondé sur les preuves"}
 - {name: Stronger by Science, site: https://www.strongerbyscience.com, feed: https://www.strongerbyscience.com/feed/, theme: sante, origin: États-Unis, line: "Entraînement et nutrition, fondé sur les preuves"}
+
+# 6 ter. Voyage et mobilité
+- {name: France Diplomatie (conseils aux voyageurs), site: https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/, theme: voyage, origin: France, line: "Officiel", state: true}
+- {name: PVTistes, site: https://pvtistes.net, theme: voyage, origin: France, line: "Communauté PVT et vacances-travail"}
+- {name: China Briefing, site: https://www.china-briefing.com, theme: voyage, origin: Chine / international, line: "Cabinet de conseil, visas et fiscalité en Chine"}
+- {name: Schengen News, site: https://schengen.news, theme: voyage, origin: Europe, line: "Spécialisé visas et frontières"}
+- {name: VisaGuide.World, site: https://visaguide.world, theme: voyage, origin: International, line: "Spécialisé visas"}
+- {name: Le Petit Journal, site: https://lepetitjournal.com, theme: voyage, origin: France (expatriés), line: "Presse des Français de l'étranger"}
+- {name: Henley & Partners, site: https://www.henleyglobal.com, theme: voyage, origin: Royaume-Uni, line: "Vendeur de citoyenneté par investissement (intéressé)"}
+- {name: IMI Daily, site: https://www.imidaily.com, theme: voyage, origin: International, line: "Presse du secteur migration par investissement"}
+- {name: Nomad Capitalist, site: https://nomadcapitalist.com, theme: voyage, origin: International, line: "Conseil offshore, libertarien (intéressé)"}
+- {name: Simple Flying, site: https://simpleflying.com, feed: https://simpleflying.com/feed/, theme: voyage, origin: International, line: "Aviation, nouvelles lignes"}
+- {name: Voyages Pirates, site: https://www.voyagespirates.fr, theme: voyage, origin: France, line: "Bons plans au départ de la France"}
+- {name: Fly4free, site: https://www.fly4free.com, theme: voyage, origin: Europe, line: "Bons plans de vols en Europe"}
+- {name: Secret Flying, site: https://www.secretflying.com, theme: voyage, origin: International, line: "Tarifs erreurs et promotions"}
 
 # 7. Vie quotidienne : maison, tech, produits
 - {name: UFC-Que Choisir, site: https://www.quechoisir.org, theme: quotidien, origin: France, line: "Association, tests labo"}

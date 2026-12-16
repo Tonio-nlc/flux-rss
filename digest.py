@@ -36,6 +36,7 @@ THEME_LABELS = {
     "tech": "Tech et industrie",
     "science_histoire": "Science et histoire",
     "sante": "Santé",
+    "voyage": "Voyage et mobilité",
     "quotidien": "Vie quotidienne",
     "idees": "Idées et réflexion",
     "serendipite": "Sérendipité",
@@ -342,6 +343,12 @@ démarches, logement, santé pratique, outils et objets réellement utiles, test
 4. Thème serendipite : du créatif et du stimulant (art, design, architecture, inventions, découvertes \
 insolites, idées étonnantes, culture). Pas de nécrologies, pas de faits divers, pas d'actualité chaude.
 5. Thème idees : essais et débats d'idées de fond.
+5 bis. Thème voyage : UNIQUEMENT ce qui facilite concrètement les voyages ou l'installation à l'étranger \
+d'un Français : nouveaux visas ou exemptions de visa, PVT et visas vacances-travail, visas nomades, \
+nouvelles règles d'entrée, résidence ou citoyenneté (y compris par investissement), fiscalité pour \
+expatriés ou nomades, et vrais bons plans de vols au départ de la France (prix nettement sous la normale). \
+Écarte les récits de voyage, les classements de destinations, les conseils génériques et la publicité. \
+Si rien ne correspond, ne retourne aucun sujet voyage.
 6. Écarte partout : faits divers, sport, people, nécrologies, publicité.
 7. Sois exhaustif : vise 25 à 45 sujets au total.
 8. Note l'importance de 1 à 5 en tenant compte du profil du lecteur : 5 = majeur et en plein dans ses \
@@ -383,6 +390,8 @@ def select(topics, cfg):
         pool = [t for t in topics if t["theme"] == theme]
         if theme in multi:
             pool = [t for t in pool if t["multi_ok"]]
+        seuil = cfg.get("importance_min", {}).get(theme, 0)
+        pool = [t for t in pool if t.get("importance", 1) >= seuil]
         pool.sort(key=lambda t: t["score"], reverse=True)
         chosen += pool[:quota]
     return chosen
@@ -443,6 +452,17 @@ FORMAT_MOYEN = """Longueur : 400 à 600 mots. Structure :
 **Objections et limites** : la meilleure objection possible, et ce que la source ne dit pas.
 **Ta question** : une question pour aller plus loin."""
 
+FORMAT_VOYAGE = """Longueur : 250 à 450 mots. Structure :
+**En bref** : 2 phrases.
+**Ce qui change concrètement** : conditions, dates d'entrée en vigueur, coûts, durées, pour qui \
+(précise toujours si ça s'applique aux ressortissants français ou européens).
+**Ce que ça t'ouvre** : l'opportunité concrète pour un jeune Français qui voyage, étudie ou veut s'installer.
+**Pièges et limites** : conditions cachées, risques, ce qui n'est pas encore confirmé.
+**À vérifier** : cherche sur le web la source officielle (gouvernement, ambassade, consulat) et indique \
+si elle confirme. Si la source est un cabinet ou un vendeur de services (citoyenneté par investissement, \
+fiscalité offshore), signale son intérêt commercial.
+Pour un bon plan de vol : prix, aéroport de départ, dates et durée de validité, en 4 ou 5 phrases au total."""
+
 FORMAT_COURT_PRATIQUE = """Longueur : 150 à 250 mots. Structure :
 **En bref** : 2 phrases.
 **Ce que ça change pour toi** : concrètement, au quotidien.
@@ -466,7 +486,7 @@ def depth(theme, cfg):
 
 def prepare(topic, cfg):
     """Récupère les textes et construit la consigne d'une fiche."""
-    level = depth(topic["theme"], cfg)
+    level = "moyen" if topic["theme"] == "voyage" else depth(topic["theme"], cfg)
     n_max = cfg["max_articles_per_fiche"] if level == "long" else 4
     arts = topic["articles"][:n_max]
     words = cfg["max_words_per_article"] if level != "court" else 500
@@ -479,7 +499,9 @@ def prepare(topic, cfg):
         blocks.append(f"[{i}] {a['source']} ({a['origin']}, {a['line']}{tag})\n"
                       f"Titre : {a['title']}\n{body}")
     pairs = {a["pair"] for a in arts if a.get("pair")} - {a["source"] for a in arts}
-    if level == "long":
+    if topic["theme"] == "voyage":
+        fmt = FORMAT_VOYAGE
+    elif level == "long":
         fmt = FORMAT_LONG
     elif level == "moyen":
         fmt = FORMAT_MOYEN
