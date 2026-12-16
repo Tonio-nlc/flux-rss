@@ -245,6 +245,7 @@ def resolve_model(name, role):
 
 
 LAST_SEARCH = {"links": []}
+SEARCH_STATS = {"demandée": 0, "refusée": 0, "utilisée": 0}
 
 
 def call_gemini(model, system, prompt, max_tokens, json_mode, search=False):
@@ -257,7 +258,11 @@ def call_gemini(model, system, prompt, max_tokens, json_mode, search=False):
         body["tools"] = [{"google_search": {}}]
     r = requests.post(f"{GEMINI}/models/{model}:generateContent", json=body, timeout=180,
                       headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    if search:
+        SEARCH_STATS["demandée"] += 1
     if search and r.status_code in (400, 403, 429):
+        SEARCH_STATS["refusée"] += 1
+        SEARCH_STATS["dernier_refus"] = f"{r.status_code} {r.text[:160]}"
         # recherche web refusée sur ce modèle ou quota de recherche épuisé : on refait sans
         print(f"(recherche web indisponible : {r.status_code}, fiche écrite sans)")
         return call_gemini(model, system, prompt, max_tokens, json_mode, search=False)
@@ -271,6 +276,8 @@ def call_gemini(model, system, prompt, max_tokens, json_mode, search=False):
         web = ch.get("web") or {}
         if web.get("uri"):
             LAST_SEARCH["links"].append((web.get("title") or "source web", web["uri"]))
+    if LAST_SEARCH["links"]:
+        SEARCH_STATS["utilisée"] += 1
     meta = data.get("usageMetadata", {})
     USAGE["input"] += meta.get("promptTokenCount", 0)
     USAGE["output"] += meta.get("candidatesTokenCount", 0)
@@ -332,8 +339,11 @@ CLUSTER_SYSTEM = """Tu es l'éditeur d'un digest d'information exigeant. Tu reç
 des dernières 24 heures et le profil du lecteur.
 
 Ta tâche :
-1. Regroupe les articles qui traitent du MÊME événement ou du même sujet précis (pas juste du même pays). \
-Un sujet réunit TOUS les articles qui en parlent, quelle que soit la source.
+1. Regroupe les articles qui traitent du MÊME événement ou de la MÊME information précise. Un sujet réunit \
+TOUS les articles qui en parlent, quelle que soit la source. Ne fusionne JAMAIS des informations \
+distinctes sous une étiquette générale (« tests de produits », « règles d'immigration », « découvertes \
+archéologiques ») : deux infos différentes = deux sujets. Le titre nomme l'événement précis \
+(qui, quoi, où), pas une catégorie.
 2. Thèmes de fond (geopolitique, economie, chine, russie, science_histoire, sante, tech) : retourne les \
 sujets importants, y compris ceux à une seule source s'ils ouvrent un vrai débat ou ont des conséquences durables.
 3. Thème quotidien : UNIQUEMENT ce qui peut concrètement améliorer la vie du lecteur (argent, droits et \
@@ -419,8 +429,10 @@ les versions en présence), intertitres en gras, aucun titre #.
 
 RÈGLES ABSOLUES
 - Les faits sur l'événement lui-même viennent des sources fournies, suivis de leur numéro : [1], [2]…
-- Si la recherche web est disponible, utilise-la pour compléter les faits, le contexte et les \
-arguments, surtout s'il y a peu de sources. Ne cite pas de numéro pour ces ajouts.
+- Si la recherche web est disponible, fais au moins une recherche pour compléter les faits, le \
+contexte et les arguments, surtout s'il y a peu de sources. Ne cite pas de numéro pour ces ajouts.
+- N'invente jamais de chiffre, de prix, de date ni de citation. Ne prétends jamais avoir vérifié \
+quelque chose que tu n'as pas vu.
 - Pour le CONTEXTE (historique, acteurs, enjeux), tu peux t'appuyer sur des connaissances générales \
 solides et largement admises, mais jamais pour inventer un chiffre, une citation ou un fait récent.
 - Une source marquée « voix d'État » exprime une POSITION OFFICIELLE : écris « selon le gouvernement X », \
@@ -458,10 +470,12 @@ FORMAT_VOYAGE = """Longueur : 250 à 450 mots. Structure :
 (précise toujours si ça s'applique aux ressortissants français ou européens).
 **Ce que ça t'ouvre** : l'opportunité concrète pour un jeune Français qui voyage, étudie ou veut s'installer.
 **Pièges et limites** : conditions cachées, risques, ce qui n'est pas encore confirmé.
-**À vérifier** : cherche sur le web la source officielle (gouvernement, ambassade, consulat) et indique \
-si elle confirme. Si la source est un cabinet ou un vendeur de services (citoyenneté par investissement, \
-fiscalité offshore), signale son intérêt commercial.
-Pour un bon plan de vol : prix, aéroport de départ, dates et durée de validité, en 4 ou 5 phrases au total."""
+**À vérifier** : si ta recherche web a trouvé la page officielle (gouvernement, ambassade, consulat) qui \
+confirme, dis-le et nomme-la. Sinon écris « Non vérifié » et indique où vérifier. N'affirme JAMAIS une \
+confirmation que tu n'as pas vue. Si la source est un cabinet ou un vendeur de services (citoyenneté par \
+investissement, fiscalité offshore), signale son intérêt commercial.
+Si le sujet est un bon plan de vol annoncé par une source : prix, aéroport, dates et validité, en 4 ou 5 \
+phrases au total. Ne donne JAMAIS d'estimation de prix ou d'itinéraire de ton propre chef."""
 
 FORMAT_COURT_PRATIQUE = """Longueur : 150 à 250 mots. Structure :
 **En bref** : 2 phrases.
@@ -630,6 +644,7 @@ def build_digest(fiches_by_theme, n_items, n_sources, broken):
     if broken:
         parts.append("\n---\n\n**Sources sans flux trouvé** (à corriger dans sources.yaml) : "
                      + ", ".join(broken) + "\n")
+    parts.append(f"\n<small>Recherche web : {SEARCH_STATS}</small>\n")
     parts.append(f"\n<small>Usage IA : {USAGE['input']:,} tokens en entrée, "
                  f"{USAGE['output']:,} en sortie.</small>\n")
     return date_fr, n_fiches, "\n".join(parts)
