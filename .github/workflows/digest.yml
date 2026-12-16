@@ -2,7 +2,8 @@ name: Digest quotidien
 
 on:
   schedule:
-    - cron: "40 5 * * *"   # 6h40 heure de Paris l'hiver (7h40 l'été)
+    - cron: "17 5 * * *"   # 6h17 heure de Paris l'hiver
+    - cron: "47 6 * * *"   # filet de sécurité si GitHub a sauté le premier créneau
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
 
 permissions:
@@ -23,7 +24,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Déjà fait aujourd'hui ?
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "digests/$(date -u +%F).md" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Digest du jour déjà publié."
+          fi
       - name: Générer et envoyer le digest
+        if: steps.check.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -31,6 +39,7 @@ jobs:
           DIGEST_EMAIL: ${{ secrets.DIGEST_EMAIL }}
         run: python digest.py
       - name: Archiver le digest dans le repo
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "digest-bot"
           git config user.email "digest-bot@users.noreply.github.com"
