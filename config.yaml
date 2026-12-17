@@ -16,31 +16,44 @@ pause_between_calls: 13     # secondes entre deux appels (limite par minute du p
 window_hours: 26               # articles publiés depuis combien d'heures
 max_items_per_source: 12       # pour éviter qu'une source noie les autres
 
-# Nombre maximum de fiches par thème dans chaque digest
+# Le digest ne garde que les sujets à fort impact, classés tous thèmes confondus.
+# Les quotas ci-dessous sont des PLAFONDS par thème, jamais des cases à remplir :
+# un jour sans rien d'important sur un thème = aucune fiche sur ce thème.
+max_fiches: 10
 quotas:
   geopolitique: 3
-  economie: 1
-  chine: 1
-  russie: 1
-  science_histoire: 1
+  economie: 2
+  chine: 2
+  russie: 2
+  science_histoire: 2
   sante: 2
-  tech: 1
+  tech: 2
   idees: 1
-  quotidien: 2
+  voyage: 2
+  quotidien: 1
   serendipite: 2
-  voyage: 2         # rubrique facultative : vide les jours sans info utile
 
-# Importance minimale (1 à 5) pour qu'un sujet soit retenu dans ces thèmes
+# Brèves : les infos notables (impact 3) en une ligne, en fin de digest
+max_breves: 12
+breves_impact_min: 3
+
+# Impact minimal (1 à 5) pour avoir une fiche. 4 = nouveau et important, 5 = change la donne.
 importance_min:
-  voyage: 3
+  defaut: 4
+  voyage: 4
+  quotidien: 4
+  idees: 3
+  serendipite: 3
 
 # Profondeur des fiches par thème : long (700-1000 mots), moyen (400-600), le reste est court
 profondeur:
   long: [geopolitique, economie, chine, russie, science_histoire, sante]
   moyen: [tech, idees]
 
-# L'IA fait sa propre recherche web pour les fiches longues et moyennes (contexte, contre-arguments)
-recherche_web: true
+# Recherche web Google par l'IA : payante sur Gemini, désactivée.
+recherche_web: false
+# À la place : titres d'autres médias sur le même sujet (Google Actualités, gratuit)
+couverture_complementaire: 10
 
 # Médias écartés : jamais utilisés par la recherche web ni affichés dans les sources
 medias_exclus: [lefigaro.fr, lesechos.fr, france24.com, lemonde.fr, timesofisrael.com]
@@ -54,6 +67,9 @@ profil_lecteur: |
   la santé, le sport et la nutrition fondés sur les preuves, et l'investissement à long terme.
   Voyage beaucoup et envisage de vivre à l'étranger (notamment en Chine) : intéressé par les visas, PVT,
   règles d'entrée, résidence et passeports, fiscalité pour expatriés, et bons plans de vols depuis la France.
+  Vit dans le Sud-Ouest (pas en Île-de-France).
+  Cherche des infos à impact : ce qui change la donne, aide à prendre des décisions ou ouvre une
+  opportunité (investissement, business et import-export, carrière, voyage). Pas un fil d'actualité.
   Veut comprendre les mécanismes et confronter les points de vue.
   Pas intéressé par : faits divers, nécrologies, sport professionnel, people, actualité de consommation
   sans effet concret pour lui (rappels de produits, litiges entre entreprises, évolutions de réseaux).

@@ -44,6 +44,11 @@ a{color:var(--accent)}
 .back{font-family:-apple-system,system-ui,sans-serif;font-size:13px;display:inline-block;margin-top:10px;color:var(--muted);text-decoration:none}
 footer{font-family:-apple-system,system-ui,sans-serif;color:var(--muted);font-size:13px;margin-top:36px}
 footer a{color:var(--muted)}
+.box{font-family:-apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 4px;margin:0 0 22px}
+.box h2{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
+.box ul{list-style:none;padding:0;margin:0}.box li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.box li:first-child{border-top:0}.box a{color:var(--fg)}.box li a[href^="#"]{text-decoration:none}
+.box.top{border-left:4px solid var(--accent)}
 .days a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);font-family:-apple-system,system-ui,sans-serif}
 .days .n{color:var(--muted);font-size:13px}
 """
@@ -100,7 +105,8 @@ def parse_digest(text):
                 angle, content = m.group(1), content[m.end():]
             fiches.append({"title": title.strip(), "angle": angle, "body": content.strip(),
                            "refs": refs.strip()})
-        themes.append({"name": name.strip(), "fiches": fiches})
+        raw = body.split("\n### ")[0].strip()
+        themes.append({"name": name.strip(), "fiches": fiches, "raw": raw})
     if not footer:
         m = re.search(r"\n(<small>Recherche web.*)$", text, re.S)
         footer = m.group(1) if m else ""
@@ -110,6 +116,23 @@ def parse_digest(text):
 def render_day(iso, text, prefix=""):
     intro, themes, footer = parse_digest(text)
     toc, sections, k = [], [], 0
+    anchors, n = {}, 0
+    for th in themes:
+        for f in th["fiches"]:
+            n += 1
+            anchors[f["title"]] = f"f{n}"
+    top_box, end_box = "", ""
+    for th in themes:
+        if th["fiches"] or not th["raw"]:
+            continue
+        raw = th["raw"]
+        for title, aid in anchors.items():
+            raw = raw.replace(f"**{title}**", f"[**{title}**](#{aid})")
+        box = f'<div class="box{" top" if "retenir" in th["name"] else ""}"><h2>{html.escape(th["name"])}</h2>{md(raw)}</div>'
+        if "retenir" in th["name"]:
+            top_box += box
+        else:
+            end_box += box
     for th in themes:
         if not th["fiches"]:
             continue
@@ -128,7 +151,7 @@ def render_day(iso, text, prefix=""):
         sections.append(f'<section class="theme"><h2>{html.escape(th["name"])}</h2>{"".join(arts)}</section>')
     body = (f'<header class="top" id="top"><div class="kicker">Flux intelligent</div>'
             f'<h1>Digest du {date_fr(iso)}</h1><div class="meta">{html.escape(intro)}</div></header>'
-            f'<nav class="toc">{"".join(toc)}</nav>{"".join(sections)}'
+            f'{top_box}<nav class="toc">{"".join(toc)}</nav>{"".join(sections)}{end_box}'
             f'<footer><p><a href="{prefix}archives.html">Tous les digests</a></p>'
             f'<details><summary>Infos techniques</summary>{md(footer)}</details></footer>')
     return page(f"Digest du {date_fr(iso)}", body, prefix)

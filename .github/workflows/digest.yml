@@ -2,8 +2,9 @@ name: Digest quotidien
 
 on:
   schedule:
-    - cron: "17 5 * * *"   # 6h17 heure de Paris l'hiver
-    - cron: "47 6 * * *"   # filet de sécurité si GitHub a sauté le premier créneau
+    - cron: "7 1 * * *"    # 2h07 heure de Paris l'hiver
+    - cron: "7 3 * * *"    # filets de sécurité si GitHub retarde ou saute un créneau
+    - cron: "7 5 * * *"
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
 
 permissions:

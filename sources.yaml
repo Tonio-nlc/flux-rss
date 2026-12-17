@@ -50,6 +50,11 @@ sources:
 - {name: OMC, site: https://www.wto.org, feed: https://www.wto.org/library/rss/latest_news_e.xml, theme: economie, origin: International, line: "Officiel", state: true}
 - {name: BCE, site: https://www.ecb.europa.eu, feed: https://www.ecb.europa.eu/rss/press.html, theme: economie, origin: UE, line: "Officiel", state: true}
 - {name: Réserve fédérale (Fed), site: https://www.federalreserve.gov, feed: https://www.federalreserve.gov/feeds/press_all.xml, theme: economie, origin: États-Unis, line: "Officiel", state: true}
+- {name: Apricitas Economics, site: https://www.apricitas.io, feed: https://www.apricitas.io/feed, theme: economie, origin: États-Unis, line: "Analyse de données économiques"}
+- {name: Noahpinion, site: https://www.noahpinion.blog, feed: https://www.noahpinion.blog/feed, theme: economie, origin: États-Unis, line: "Centre, pro-croissance"}
+- {name: Follow the Money (Brad Setser), site: https://www.cfr.org/blog/follow-the-money, theme: economie, origin: États-Unis, line: "Flux commerciaux et financiers"}
+- {name: Semafor, site: https://www.semafor.com, theme: economie, origin: États-Unis, line: "Centre, multi-points de vue"}
+- {name: Exponential View, site: https://www.exponentialview.co, feed: https://www.exponentialview.co/feed, theme: tech, origin: Royaume-Uni, line: "Tendances technologiques et économiques"}
 
 # 3. Chine
 - {name: Xinhua, site: https://english.news.cn, theme: chine, origin: Chine, line: "État, agence officielle", state: true}

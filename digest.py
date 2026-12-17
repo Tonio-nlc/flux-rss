@@ -335,43 +335,57 @@ def parse_json(text):
     return json.loads(m.group(0)) if m else {}
 
 
-CLUSTER_SYSTEM = """Tu es l'éditeur d'un digest d'information exigeant. Tu reçois les articles \
-des dernières 24 heures et le profil du lecteur.
+CLUSTER_SYSTEM = """Tu es le rédacteur en chef d'un digest qui ne garde que le SIGNAL, pas le bruit. \
+Tu reçois les articles des dernières 24 heures, le profil du lecteur et les sujets déjà traités ces derniers jours.
 
-Ta tâche :
-1. Regroupe les articles qui traitent du MÊME événement ou de la MÊME information précise. Un sujet réunit \
-TOUS les articles qui en parlent, quelle que soit la source. Ne fusionne JAMAIS des informations \
-distinctes sous une étiquette générale (« tests de produits », « règles d'immigration », « découvertes \
-archéologiques ») : deux infos différentes = deux sujets. Le titre nomme l'événement précis \
-(qui, quoi, où), pas une catégorie.
-2. Thèmes de fond (geopolitique, economie, chine, russie, science_histoire, sante, tech) : retourne les \
-sujets importants, y compris ceux à une seule source s'ils ouvrent un vrai débat ou ont des conséquences durables.
-3. Thème quotidien : UNIQUEMENT ce qui peut concrètement améliorer la vie du lecteur (argent, droits et \
-démarches, logement, santé pratique, outils et objets réellement utiles, tests de produits). \
-Écarte les rappels de produits, litiges et actualités de consommation qui ne le concernent pas, les \
-évolutions techniques sans effet pour lui, les promotions et bons plans.
-4. Thème serendipite : du créatif et du stimulant (art, design, architecture, inventions, découvertes \
-insolites, idées étonnantes, culture). Pas de nécrologies, pas de faits divers, pas d'actualité chaude.
-5. Thème idees : essais et débats d'idées de fond.
-5 bis. Thème voyage : UNIQUEMENT ce qui facilite concrètement les voyages ou l'installation à l'étranger \
-d'un Français : nouveaux visas ou exemptions de visa, PVT et visas vacances-travail, visas nomades, \
-nouvelles règles d'entrée, résidence ou citoyenneté (y compris par investissement), fiscalité pour \
-expatriés ou nomades, et vrais bons plans de vols au départ de la France (prix nettement sous la normale). \
-Écarte les récits de voyage, les classements de destinations, les conseils génériques et la publicité. \
-Si rien ne correspond, ne retourne aucun sujet voyage.
-6. Écarte partout : faits divers, sport, people, nécrologies, publicité.
-7. Sois exhaustif : vise 25 à 45 sujets au total.
-8. Note l'importance de 1 à 5 en tenant compte du profil du lecteur : 5 = majeur et en plein dans ses \
-intérêts ; 1 = anecdotique pour lui.
+ÉTAPE 1 — REGROUPER
+Regroupe les articles qui traitent du MÊME événement ou de la MÊME information précise. Un sujet réunit TOUS \
+les articles qui en parlent. Ne fusionne JAMAIS des informations distinctes sous une étiquette générale : deux \
+infos différentes = deux sujets. Le titre nomme l'événement précis (qui, quoi, où), pas une catégorie.
+
+ÉTAPE 2 — NOTER L'IMPACT (de 1 à 5), sans complaisance
+5 = change la donne : décision, rupture ou révélation qui modifie durablement un rapport de force, un marché, \
+une règle, une technologie ou ce que le lecteur peut faire (accord majeur, nouvelle loi, sanction, \
+krach, percée scientifique confirmée, changement de cap d'une grande puissance).
+4 = développement réellement nouveau et important, avec des conséquences au-delà de la journée, ou info \
+directement exploitable par le lecteur (opportunité, risque, décision à prendre).
+3 = notable mais sans conséquence claire ; bon pour une brève.
+2 = suite routinière d'une histoire en cours : une frappe de plus, un bilan de plus, une déclaration \
+attendue, un incident sans effet sur la trajectoire. C'est du BRUIT, même si c'est grave et même si \
+le thème intéresse le lecteur.
+1 = anecdotique, local, people, fait divers.
+Un sujet déjà traité ces derniers jours ne vaut 4 ou 5 QUE s'il y a un développement nouveau qui change \
+la situation. Le thème ne donne aucun point : la guerre en Ukraine ou le Proche-Orient n'ont pas de place \
+réservée. Un jour sans rien de majeur sur un thème = aucun sujet à 4 sur ce thème.
+
+ÉTAPE 3 — POUR CHAQUE SUJET
+- "theme" : geopolitique, economie, chine, russie, tech, science_histoire, sante, voyage, quotidien, idees, serendipite
+- "impact" : 1 à 5
+- "pourquoi" : une phrase qui dit ce que ça change concrètement (vide si impact ≤ 2)
+- "resume" : une phrase factuelle qui résume l'info
+- "recherche" : 3 à 6 mots-clés EN ANGLAIS pour retrouver d'autres articles sur ce sujet
+Règles par thème :
+- quotidien : uniquement ce qui peut concrètement servir au lecteur (argent, droits, logement, santé \
+pratique, outils testés). Ce qui ne concerne qu'une autre région ou d'autres personnes = impact 1.
+- voyage : visas, exemptions, PVT, visas nomades, règles d'entrée, résidence et citoyenneté, fiscalité \
+des expatriés, vrais bons plans de vols au départ de la France. Le reste = impact 1.
+- serendipite : du créatif et du stimulant (art, design, architecture, inventions, idées étonnantes). Note \
+son intérêt intellectuel de 1 à 5. Pas de nécrologie ni d'actualité.
+- idees : essais et débats de fond ; note leur pouvoir d'éclairer l'actualité.
+Écarte partout : faits divers, sport, people, publicité. Vise 25 à 45 sujets au total.
 
 Réponds UNIQUEMENT en JSON :
-{"topics": [{"title": "titre court en français", "theme": "<thème>", "items": [ids], "importance": 1-5}]}"""
+{"topics": [{"title": "...", "theme": "...", "items": [ids], "impact": 1-5, "pourquoi": "...", \
+"resume": "...", "recherche": "..."}]}"""
 
 
 def cluster(items, cfg):
     lines = [f'{it["id"]} | {it["theme"]} | {it["source"]} | {it["title"]} | {it["summary"][:160]}'
              for it in items]
+    recent = load_recent()
+    recent_txt = "\n".join(f"- {r['date']} : {r['title']}" for r in recent) or "(aucun)"
     prompt = (f"Profil du lecteur :\n{cfg.get('profil_lecteur', '')}\n\n"
+              f"Sujets déjà traités ces derniers jours :\n{recent_txt}\n\n"
               "Articles (id | thème de la source | source | titre | résumé) :\n" + "\n".join(lines))
     out = ai(cfg, "tri", CLUSTER_SYSTEM, prompt, 16000, json_mode=True)
     topics = parse_json(out).get("topics", [])
@@ -381,12 +395,34 @@ def cluster(items, cfg):
         its = [by_id[i] for i in t.get("items", []) if i in by_id]
         if its and t.get("theme") in THEME_LABELS:
             t["articles"] = its
+            t["importance"] = int(t.get("impact", t.get("importance", 1)) or 1)
             clean_topics.append(t)
     return clean_topics
 
 
+RECENT_FILE = ROOT / "state" / "recent_topics.json"
+
+
+def load_recent():
+    if not RECENT_FILE.exists():
+        return []
+    limit = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+    return [r for r in json.loads(RECENT_FILE.read_text(encoding="utf-8")) if r["date"] >= limit]
+
+
+def save_recent(chosen):
+    today = dt.date.today().isoformat()
+    old = [r for r in load_recent() if r["date"] != today]
+    new = [{"date": today, "title": t["title"]} for t in chosen]
+    RECENT_FILE.parent.mkdir(exist_ok=True)
+    RECENT_FILE.write_text(json.dumps(new + old, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def select(topics, cfg):
+    """Classement global par impact. Les quotas par thème sont des plafonds, jamais des cases à remplir."""
     multi = set(cfg["multi_source_themes"])
+    seuils = cfg.get("importance_min", {})
+    seuil_global = seuils.get("defaut", 4)
     for t in topics:
         arts = t["articles"]
         t["n_sources"] = len({a["source"] for a in arts})
@@ -394,17 +430,57 @@ def select(topics, cfg):
         t["n_lines"] = len({a["line"] for a in arts})
         t["multi_ok"] = (t["n_sources"] >= cfg["min_sources"] and t["n_origins"] >= cfg["min_origins"]
                          and t["n_lines"] >= cfg["min_lines"])
-        t["score"] = t.get("importance", 1) * 2 + min(t["n_sources"], 6)
-    chosen = []
-    for theme, quota in cfg["quotas"].items():
-        pool = [t for t in topics if t["theme"] == theme]
-        if theme in multi:
-            pool = [t for t in pool if t["multi_ok"]]
-        seuil = cfg.get("importance_min", {}).get(theme, 0)
-        pool = [t for t in pool if t.get("importance", 1) >= seuil]
-        pool.sort(key=lambda t: t["score"], reverse=True)
-        chosen += pool[:quota]
-    return chosen
+        t["score"] = t["importance"] * 10 + min(t["n_sources"], 8)
+    eligible = []
+    for t in topics:
+        if t["importance"] < seuils.get(t["theme"], seuil_global):
+            continue
+        if t["theme"] in multi and not t["multi_ok"] and t["importance"] < 5:
+            continue
+        eligible.append(t)
+    eligible.sort(key=lambda t: t["score"], reverse=True)
+    chosen, per_theme = [], {}
+    for t in eligible:
+        cap = cfg["quotas"].get(t["theme"], 1)
+        if per_theme.get(t["theme"], 0) >= cap or len(chosen) >= cfg.get("max_fiches", 10):
+            continue
+        chosen.append(t)
+        per_theme[t["theme"]] = per_theme.get(t["theme"], 0) + 1
+    ids = {id(t) for t in chosen}
+    breves = [t for t in topics if id(t) not in ids and t["importance"] >= cfg.get("breves_impact_min", 3)
+              and t["theme"] not in ("serendipite",)]
+    breves.sort(key=lambda t: t["score"], reverse=True)
+    return chosen, breves[:cfg.get("max_breves", 12)]
+
+
+def google_news_search(query, lang="en"):
+    """Couverture complémentaire gratuite : titres et extraits d'autres médias sur le même sujet."""
+    from urllib.parse import quote
+    hl, gl, ceid = ("fr", "FR", "FR:fr") if lang == "fr" else ("en-US", "US", "US:en")
+    url = f"https://news.google.com/rss/search?q={quote(query)}+when:3d&hl={hl}&gl={gl}&ceid={ceid}"
+    f = parse_feed(url)
+    return f.entries if f else []
+
+
+def enrich(topic, cfg):
+    q = (topic.get("recherche") or "").strip()
+    if not q:
+        return []
+    excl = cfg.get("medias_exclus", [])
+    known = {a["source"].lower() for a in topic["articles"]}
+    extra, seen = [], set()
+    for e in google_news_search(q, "en") + google_news_search(q, "fr"):
+        src = (e.get("source") or {}).get("title", "") if isinstance(e.get("source"), dict) else ""
+        title = clean(e.get("title"), 200)
+        if not src or src.lower() in known or src in seen:
+            continue
+        if any(x.split(".")[0] in src.lower().replace(" ", "") for x in excl):
+            continue
+        seen.add(src)
+        extra.append(f"- {src} : {title}")
+        if len(extra) >= cfg.get("couverture_complementaire", 10):
+            break
+    return extra
 
 
 def fetch_text(url, max_words):
@@ -429,8 +505,8 @@ les versions en présence), intertitres en gras, aucun titre #.
 
 RÈGLES ABSOLUES
 - Les faits sur l'événement lui-même viennent des sources fournies, suivis de leur numéro : [1], [2]…
-- Si la recherche web est disponible, fais au moins une recherche pour compléter les faits, le \
-contexte et les arguments, surtout s'il y a peu de sources. Ne cite pas de numéro pour ces ajouts.
+- La « couverture complémentaire » donne les titres d'autres médias sur le sujet : sers-t'en pour \
+repérer d'autres angles et les mentionner en nommant le média, sans inventer ce que dit l'article.
 - N'invente jamais de chiffre, de prix, de date ni de citation. Ne prétends jamais avoir vérifié \
 quelque chose que tu n'as pas vu.
 - Pour le CONTEXTE (historique, acteurs, enjeux), tu peux t'appuyer sur des connaissances générales \
@@ -442,8 +518,10 @@ jamais comme un fait établi.
 Pas de conclusion moralisatrice, pas d'avis personnel.
 """
 
-FORMAT_LONG = """Longueur : 700 à 1000 mots. Structure :
-**En bref** : 3 ou 4 phrases sur ce qui se passe et pourquoi ça compte.
+FORMAT_LONG = """Longueur : 800 à 1100 mots. Structure :
+**En bref** : 3 ou 4 phrases sur ce qui se passe.
+**Pourquoi ça compte** : ce que ça change vraiment, pour qui, à quel horizon ; qui y gagne, qui y perd. \
+Si en réalité ça ne change pas grand-chose, dis-le franchement.
 **Contexte** : d'où vient la situation, les acteurs, leurs intérêts, ce qui s'est passé avant. \
 C'est la partie qui permet de comprendre ; ne répète pas l'En bref.
 **Les faits** : ce qui s'est passé précisément, avec dates, chiffres et déclarations. Signale ce qui \
@@ -453,12 +531,16 @@ est confirmé et ce qui ne l'est pas.
 quelques phrases chacune, pas une caricature.
 **Angles morts et autres lectures** : ce que les sources ne disent pas, et 1 ou 2 explications alternatives.
 **Ce qui trancherait** : les données ou événements à surveiller pour savoir qui a raison.
+**Pistes à creuser** : les opportunités ou les risques que ça peut ouvrir (secteurs, marchés, métiers, \
+pays, compétences, décisions personnelles), présentés comme des pistes à vérifier, pas comme des conseils. \
+Omets cette partie s'il n'y en a pas de sérieuse.
 **Alerte rhétorique** : seulement si une source use d'un langage chargé, d'un chiffre sans source ou \
 d'un sophisme notable (sinon omets cette partie).
 **Ta question** : une question pour que tu examines ton propre a priori."""
 
 FORMAT_MOYEN = """Longueur : 400 à 600 mots. Structure :
 **En bref** : 2 ou 3 phrases.
+**Pourquoi ça compte** : ce que ça change concrètement, et pour qui.
 **Contexte** : ce qu'il faut savoir pour comprendre.
 **L'idée ou les faits clés** : développés, avec les preuves ou données avancées.
 **Objections et limites** : la meilleure objection possible, et ce que la source ne dit pas.
@@ -527,14 +609,13 @@ def prepare(topic, cfg):
     if pairs:
         note = (f"\nNote : la ou les sources habituellement opposées ({', '.join(pairs)}) n'ont pas "
                 "traité ce sujet ; cherche leur point de vue si possible, sinon signale que le contrepoint manque.")
-    if len(arts) < 3 and level != "court":
-        note += ("\nNote : peu de sources fournies. Utilise la recherche web pour trouver d'autres "
-                 "points de vue, des faits et du contexte.")
+    if topic.get("pourquoi"):
+        note += f"\nNote de la rédaction sur l'enjeu : {topic['pourquoi']}"
     topic["_arts"] = arts
     topic["_level"] = level
-    excl = cfg.get("medias_exclus", [])
-    if excl and level != "court":
-        note += "\nN'utilise pas ces médias dans ta recherche web : " + ", ".join(excl) + "."
+    extra = enrich(topic, cfg) if level != "court" else []
+    if extra:
+        note += "\n\nCouverture complémentaire (titres d'autres médias sur ce sujet) :\n" + "\n".join(extra)
     topic["_prompt"] = (f"Sujet : {topic['title']}\n\n{fmt}{note}\n\nSources "
                         "(numérotées pour cet article) :\n\n" + "\n\n---\n\n".join(blocks))
 
@@ -564,7 +645,7 @@ def write_fiches(topics, cfg):
     tokens = {"long": 9000, "moyen": 5000, "court": 2500}
     out = {}
     for k, t in enumerate(topics):
-        search = cfg.get("recherche_web", True) and t["_level"] != "court"
+        search = cfg.get("recherche_web", False) and t["_level"] != "court"
         try:
             LAST_SEARCH["links"] = []
             text = ai(cfg, "fiches", FICHE_SYSTEM, t["_prompt"], tokens[t["_level"]], search=search)
@@ -631,18 +712,28 @@ def update_feed(fiches_by_theme, broken, cfg, keep_today=False):
         + xml_items + "</channel></rss>\n", encoding="utf-8")
 
 
-def build_digest(fiches_by_theme, n_items, n_sources, broken):
+def build_digest(fiches_by_theme, n_items, n_sources, broken, chosen=(), breves=()):
     today = dt.date.today()
     date_fr = f"{today.day} {MOIS[today.month - 1]} {today.year}"
     n_fiches = sum(len(v) for v in fiches_by_theme.values())
     parts = [f"# Digest du {date_fr}\n",
-             f"{n_fiches} sujets retenus sur {n_items} articles de {n_sources} sources.\n"]
+             f"{n_fiches} sujets à fort impact retenus sur {n_items} articles de {n_sources} sources.\n"]
+    top = [t for t in chosen if t.get("pourquoi")][:3]
+    if top:
+        parts.append("\n## À retenir aujourd'hui\n")
+        parts += [f"- **{t['title']}** — {t['pourquoi']}" for t in top]
     for theme in THEME_LABELS:
         if fiches_by_theme.get(theme):
             parts.append(f"\n## {THEME_LABELS[theme]}\n")
             parts += fiches_by_theme[theme]
+    if breves:
+        parts.append("\n## Les autres infos en bref\n")
+        for t in breves:
+            a = t["articles"][0]
+            parts.append(f"- **{t['title']}** — {t.get('resume', '')} [{a['source']}]({a['link']})")
+    parts.append("\n---\n")
     if broken:
-        parts.append("\n---\n\n**Sources sans flux trouvé** (à corriger dans sources.yaml) : "
+        parts.append("\n**Sources sans flux trouvé** (à corriger dans sources.yaml) : "
                      + ", ".join(broken) + "\n")
     parts.append(f"\n<small>Recherche web : {SEARCH_STATS}</small>\n")
     parts.append(f"\n<small>Usage IA : {USAGE['input']:,} tokens en entrée, "
@@ -695,10 +786,12 @@ def main():
         print("Aucun article : arrêt.")
         return
     topics = cluster(items, cfg)
-    chosen = select(topics, cfg)
-    print(f"{len(topics)} sujets détectés, {len(chosen)} retenus")
+    chosen, breves = select(topics, cfg)
+    print(f"{len(topics)} sujets détectés, {len(chosen)} retenus, {len(breves)} brèves")
     fiches_by_theme = write_fiches(chosen, cfg)
-    date_fr, n, md_text = build_digest(fiches_by_theme, len(items), len(sources) - len(broken), broken)
+    save_recent(chosen)
+    date_fr, n, md_text = build_digest(fiches_by_theme, len(items), len(sources) - len(broken), broken,
+                                       chosen, breves)
     DIGEST_DIR.mkdir(exist_ok=True)
     (DIGEST_DIR / f"{dt.date.today().isoformat()}.md").write_text(md_text, encoding="utf-8")
     update_feed(fiches_by_theme, broken, cfg)
