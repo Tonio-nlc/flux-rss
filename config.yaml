@@ -1,12 +1,12 @@
-# Réglages du digest. Tout est modifiable.
+# Réglages de la veille IA. Tout est modifiable.
 
 # Fournisseur d'IA : gemini (palier gratuit) ou anthropic (payant, meilleure qualité)
 provider: gemini
 
 models:
   gemini:
-    tri: gemini-flash-lite-latest     # regroupe les articles en sujets (quota gratuit large)
-    fiches: gemini-flash-latest       # écrit les fiches (quota gratuit serré, d'où les paquets)
+    tri: gemini-flash-lite-latest     # regroupe et note les nouveautés (quota gratuit large)
+    fiches: gemini-flash-latest       # écrit les fiches (quota gratuit serré)
   anthropic:
     tri: claude-haiku-5-5
     fiches: claude-sonnet-5-5
@@ -16,71 +16,56 @@ pause_between_calls: 13     # secondes entre deux appels (limite par minute du p
 window_hours: 26               # articles publiés depuis combien d'heures
 max_items_per_source: 12       # pour éviter qu'une source noie les autres
 
-# Le digest ne garde que les sujets à fort impact, classés tous thèmes confondus.
-# Les quotas ci-dessous sont des PLAFONDS par thème, jamais des cases à remplir :
-# un jour sans rien d'important sur un thème = aucune fiche sur ce thème.
+# On ne garde que les nouveautés à fort impact, classées tous thèmes confondus.
+# Les quotas sont des PLAFONDS par thème, jamais des cases à remplir.
 max_fiches: 10
 quotas:
-  geopolitique: 3
-  economie: 2
-  chine: 2
-  russie: 2
-  science_histoire: 2
-  sante: 2
-  tech: 2
-  idees: 1
-  voyage: 2
-  quotidien: 1
-  serendipite: 2
+  modeles: 3
+  outils: 3
+  local: 2
+  agents: 2
+  creatif: 2
+  usages: 2
+  recherche: 1
+  industrie: 1
 
-# Brèves : les infos notables (impact 3) en une ligne, en fin de digest
-max_breves: 12
-breves_impact_min: 3
-
-# Impact minimal (1 à 5) pour avoir une fiche. 4 = nouveau et important, 5 = change la donne.
+# Impact minimal (1 à 5) pour avoir une fiche. 4 = nouveauté utilisable, 5 = change la donne.
 importance_min:
   defaut: 4
-  voyage: 4
-  quotidien: 4
-  idees: 3
-  serendipite: 3
+# Impact à partir duquel la fiche est longue (700-1000 mots) ; en dessous : 300-500 mots
+fiche_longue_impact_min: 5
 
-# Profondeur des fiches par thème : long (700-1000 mots), moyen (400-600), le reste est court
-profondeur:
-  long: [geopolitique, economie, chine, russie, science_histoire, sante]
-  moyen: [tech, idees]
+# Brèves : les nouveautés notables (impact 3) en une ligne, en fin de veille
+max_breves: 15
+breves_impact_min: 3
+
+# Règle de pluralité des sources : désactivée pour la tech (une annonce officielle suffit,
+# la fiche précise alors ce qui est vérifié ou non)
+multi_source_themes: []
+min_sources: 3
+min_origins: 2
+min_lines: 2
+
+max_articles_per_fiche: 8      # textes complets envoyés à l'IA par nouveauté (fiches longues)
+max_words_per_article: 1200
 
 # Recherche web Google par l'IA : payante sur Gemini, désactivée.
 recherche_web: false
 # À la place : titres d'autres médias sur le même sujet (Google Actualités, gratuit)
 couverture_complementaire: 10
 
-# Médias écartés : jamais utilisés par la recherche web ni affichés dans les sources
-medias_exclus: [lefigaro.fr, lesechos.fr, france24.com, lemonde.fr, timesofisrael.com]
+# Sites jamais utilisés (ex. fermes à contenu)
+medias_exclus: []
 
-# Sert à choisir les sujets. Écris-le comme tu veux, en quelques lignes.
+# Sert à choisir et noter les nouveautés. Écris-le comme tu veux.
 # (Ce fichier est public : n'y mets rien de personnel.)
 profil_lecteur: |
-  Jeune adulte en France, étudiant en commerce international et en langues (anglais, russe, chinois).
-  Très intéressé par la géopolitique, l'économie mondiale, la Chine, la Russie et l'espace post-soviétique,
-  l'histoire ancienne (Proche-Orient, Bible et archéologie), la tech (IA, drones, électronique, radio),
-  la santé, le sport et la nutrition fondés sur les preuves, et l'investissement à long terme.
-  Voyage beaucoup et envisage de vivre à l'étranger (notamment en Chine) : intéressé par les visas, PVT,
-  règles d'entrée, résidence et passeports, fiscalité pour expatriés, et bons plans de vols depuis la France.
-  Vit dans le Sud-Ouest (pas en Île-de-France).
-  Cherche des infos à impact : ce qui change la donne, aide à prendre des décisions ou ouvre une
-  opportunité (investissement, business et import-export, carrière, voyage). Pas un fil d'actualité.
-  Veut comprendre les mécanismes et confronter les points de vue.
-  Pas intéressé par : faits divers, nécrologies, sport professionnel, people, actualité de consommation
-  sans effet concret pour lui (rappels de produits, litiges entre entreprises, évolutions de réseaux).
+  Créateur de vidéos francophone sur l'IA, pour un public de passionnés tech et de professionnels
+  ou entrepreneurs. Veut être en avance sur les nouveaux modèles (fermés et ouverts), les outils
+  utilisables au quotidien, l'IA locale (Ollama, LM Studio, llama.cpp, MLX, quantisation, matériel
+  grand public), les agents et l'automatisation (MCP, n8n, assistants de code), la création
+  (image, vidéo, voix), et les usages qui font gagner du temps ou de l'argent.
+  Veut surtout savoir comment s'en servir concrètement, pas seulement que ça existe.
+  Pas intéressé par : levées de fonds sans produit, polémiques, prédictions vagues, hype sans démo.
 
-# Thèmes où un sujet n'est retenu que s'il est couvert par plusieurs angles
-multi_source_themes: [geopolitique, economie, chine, russie]   # la santé et la science peuvent partir d'une source, la recherche web complète
-min_sources: 3      # au moins 3 sources différentes…
-min_origins: 2      # …d'au moins 2 pays d'origine…
-min_lines: 2        # …et d'au moins 2 lignes éditoriales
-
-max_articles_per_fiche: 8      # textes complets envoyés à l'IA par sujet (fiches longues)
-max_words_per_article: 1200
-
-email_subject_prefix: "Digest"
+email_subject_prefix: "Veille IA"

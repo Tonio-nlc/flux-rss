@@ -67,7 +67,7 @@ def page(title, body, prefix=""):
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Digest">
+<meta name="apple-mobile-web-app-title" content="Veille IA">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="{prefix}icon.png">
@@ -149,12 +149,12 @@ def render_day(iso, text, prefix=""):
             arts.append(f'<article id="{aid}"><h3>{html.escape(f["title"])}</h3>{angle}'
                         f'{md(f["body"])}{refs}<a class="back" href="#top">↑ Sommaire</a></article>')
         sections.append(f'<section class="theme"><h2>{html.escape(th["name"])}</h2>{"".join(arts)}</section>')
-    body = (f'<header class="top" id="top"><div class="kicker">Flux intelligent</div>'
-            f'<h1>Digest du {date_fr(iso)}</h1><div class="meta">{html.escape(intro)}</div></header>'
+    body = (f'<header class="top" id="top"><div class="kicker">Veille IA</div>'
+            f'<h1>{date_fr(iso).capitalize()}</h1><div class="meta">{html.escape(intro)}</div></header>'
             f'{top_box}<nav class="toc">{"".join(toc)}</nav>{"".join(sections)}{end_box}'
-            f'<footer><p><a href="{prefix}archives.html">Tous les digests</a></p>'
+            f'<footer><p><a href="{prefix}archives.html">Toutes les veilles</a></p>'
             f'<details><summary>Infos techniques</summary>{md(footer)}</details></footer>')
-    return page(f"Digest du {date_fr(iso)}", body, prefix)
+    return page(f"Veille IA du {date_fr(iso)}", body, prefix)
 
 
 def build_site():
@@ -169,11 +169,11 @@ def build_site():
         if i == 0:
             (ROOT / "index.html").write_text(render_day(iso, text), encoding="utf-8")
         n = len(re.findall(r"^### ", text, re.M))
-        rows.append(f'<a href="jours/{iso}.html">Digest du {date_fr(iso)} <span class="n">· {n} sujets</span></a>')
-    body = ('<header class="top"><div class="kicker">Flux intelligent</div><h1>Tous les digests</h1>'
-            '<div class="meta"><a href="index.html">← Dernier digest</a></div></header>'
+        rows.append(f'<a href="jours/{iso}.html">{date_fr(iso).capitalize()} <span class="n">· {n} fiches</span></a>')
+    body = ('<header class="top"><div class="kicker">Veille IA</div><h1>Toutes les veilles</h1>'
+            '<div class="meta"><a href="index.html">← Dernière veille</a></div></header>'
             f'<div class="days">{"".join(rows)}</div>')
-    (ROOT / "archives.html").write_text(page("Tous les digests", body), encoding="utf-8")
+    (ROOT / "archives.html").write_text(page("Toutes les veilles", body), encoding="utf-8")
 
 
 if __name__ == "__main__":

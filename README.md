@@ -1,10 +1,10 @@
-# Flux RSS intelligent
+# Veille IA
 
 Chaque matin, ce repo :
 
-1. lit les flux de toutes les sources de `sources.yaml` ;
-2. regroupe les articles par sujet, puis garde seulement les sujets couverts par des angles différents (pays et lignes éditoriales) ;
-3. écrit une fiche critique par sujet (faits établis, versions en présence, steelman, ce qui trancherait) ;
+1. lit les flux de toutes les sources de `sources.yaml` (labos, notes de version, praticiens, communautés, médias tech) ;
+2. regroupe les articles par nouveauté et les note de 1 à 5 selon leur impact ;
+3. écrit une fiche pour chaque nouveauté à fort impact : ce qui est nouveau, comment s'en servir, premiers retours, limites, angle vidéo, fiabilité ;
 4. publie les fiches dans `feed.xml`, un flux RSS que tu lis dans Inoreader, et les archive dans `digests/`.
 
 ## Lire dans Inoreader

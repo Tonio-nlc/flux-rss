@@ -29,17 +29,14 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 HEADERS = {"User-Agent": UA, "Accept-Language": "fr,en;q=0.8"}
 
 THEME_LABELS = {
-    "geopolitique": "Géopolitique et conflits",
-    "economie": "Économie et commerce international",
-    "chine": "Chine",
-    "russie": "Russie et espace post-soviétique",
-    "tech": "Tech et industrie",
-    "science_histoire": "Science et histoire",
-    "sante": "Santé",
-    "voyage": "Voyage et mobilité",
-    "quotidien": "Vie quotidienne",
-    "idees": "Idées et réflexion",
-    "serendipite": "Sérendipité",
+    "modeles": "Nouveaux modèles et labos",
+    "outils": "Outils et produits",
+    "local": "IA locale et open source",
+    "agents": "Agents, code et automatisation",
+    "creatif": "Création : image, vidéo, audio",
+    "usages": "Usages pro et business",
+    "recherche": "Recherche et techniques",
+    "industrie": "Industrie, puces et régulation",
 }
 
 USAGE = {"input": 0, "output": 0}
@@ -335,44 +332,42 @@ def parse_json(text):
     return json.loads(m.group(0)) if m else {}
 
 
-CLUSTER_SYSTEM = """Tu es le rédacteur en chef d'un digest qui ne garde que le SIGNAL, pas le bruit. \
-Tu reçois les articles des dernières 24 heures, le profil du lecteur et les sujets déjà traités ces derniers jours.
+CLUSTER_SYSTEM = """Tu es le rédacteur en chef d'une veille IA pour un créateur de vidéos tech \
+(public : passionnés et professionnels). Objectif : être EN AVANCE et savoir UTILISER les nouveautés. \
+Tu ne gardes que le signal. Tu reçois les articles des dernières 24 heures, le profil du lecteur et les \
+sujets déjà traités ces derniers jours.
 
 ÉTAPE 1 — REGROUPER
-Regroupe les articles qui traitent du MÊME événement ou de la MÊME information précise. Un sujet réunit TOUS \
-les articles qui en parlent. Ne fusionne JAMAIS des informations distinctes sous une étiquette générale : deux \
-infos différentes = deux sujets. Le titre nomme l'événement précis (qui, quoi, où), pas une catégorie.
+Regroupe les articles qui parlent de la MÊME nouveauté (même modèle, même outil, même version, même \
+papier). Deux nouveautés différentes = deux sujets, jamais une catégorie fourre-tout. Le titre nomme la \
+nouveauté précise (éditeur + nom + ce qui change).
 
-ÉTAPE 2 — NOTER L'IMPACT (de 1 à 5), sans complaisance
-5 = change la donne : décision, rupture ou révélation qui modifie durablement un rapport de force, un marché, \
-une règle, une technologie ou ce que le lecteur peut faire (accord majeur, nouvelle loi, sanction, \
-krach, percée scientifique confirmée, changement de cap d'une grande puissance).
-4 = développement réellement nouveau et important, avec des conséquences au-delà de la journée, ou info \
-directement exploitable par le lecteur (opportunité, risque, décision à prendre).
-3 = notable mais sans conséquence claire ; bon pour une brève.
-2 = suite routinière d'une histoire en cours : une frappe de plus, un bilan de plus, une déclaration \
-attendue, un incident sans effet sur la trajectoire. C'est du BRUIT, même si c'est grave et même si \
-le thème intéresse le lecteur.
-1 = anecdotique, local, people, fait divers.
-Un sujet déjà traité ces derniers jours ne vaut 4 ou 5 QUE s'il y a un développement nouveau qui change \
-la situation. Le thème ne donne aucun point : la guerre en Ukraine ou le Proche-Orient n'ont pas de place \
-réservée. Un jour sans rien de majeur sur un thème = aucun sujet à 4 sur ce thème.
+ÉTAPE 2 — NOTER L'IMPACT (1 à 5), sans complaisance
+5 = change ce qu'on peut faire dès maintenant : nouveau modèle de premier plan ou modèle ouvert qui \
+bouscule le local, outil ou fonction majeure disponible, baisse de prix ou changement d'accès important, \
+technique qui ouvre un nouvel usage.
+4 = nouveauté réelle et utilisable : mise à jour notable d'un outil répandu, nouvel outil prometteur, \
+méthode ou tuto qui fait gagner du temps, résultat de recherche reproductible, retour d'usage solide, \
+décision réglementaire qui change les usages en Europe.
+3 = notable mais secondaire (petite mise à jour, levée de fonds importante, étude intéressante) : brève.
+2 = bruit : annonce vague sans date ni accès, rumeur sans source fiable, opinion, polémique, \
+correctif mineur de version, communiqué marketing sans nouveauté.
+1 = hors sujet ou putaclic.
+Règles :
+- Un sujet déjà traité ces derniers jours ne vaut 4 ou 5 QUE s'il y a du nouveau (sortie effective, \
+tests indépendants, baisse de prix…).
+- Le thème ne donne aucun point : un jour sans rien de neuf sur un thème = aucun sujet à 4 sur ce thème.
+- Les notes de version (GitHub) ne valent 4 ou 5 que si elles ajoutent une fonction utile ou un \
+modèle important ; sinon 2.
+- Une simple vidéo YouTube qui reprend une info : note l'info elle-même, pas la vidéo.
 
 ÉTAPE 3 — POUR CHAQUE SUJET
-- "theme" : geopolitique, economie, chine, russie, tech, science_histoire, sante, voyage, quotidien, idees, serendipite
+- "theme" : modeles, outils, local, agents, creatif, usages, recherche, industrie
 - "impact" : 1 à 5
-- "pourquoi" : une phrase qui dit ce que ça change concrètement (vide si impact ≤ 2)
-- "resume" : une phrase factuelle qui résume l'info
+- "pourquoi" : une phrase qui dit ce que ça permet concrètement de faire ou de changer (vide si impact ≤ 2)
+- "resume" : une phrase factuelle
 - "recherche" : 3 à 6 mots-clés EN ANGLAIS pour retrouver d'autres articles sur ce sujet
-Règles par thème :
-- quotidien : uniquement ce qui peut concrètement servir au lecteur (argent, droits, logement, santé \
-pratique, outils testés). Ce qui ne concerne qu'une autre région ou d'autres personnes = impact 1.
-- voyage : visas, exemptions, PVT, visas nomades, règles d'entrée, résidence et citoyenneté, fiscalité \
-des expatriés, vrais bons plans de vols au départ de la France. Le reste = impact 1.
-- serendipite : du créatif et du stimulant (art, design, architecture, inventions, idées étonnantes). Note \
-son intérêt intellectuel de 1 à 5. Pas de nécrologie ni d'actualité.
-- idees : essais et débats de fond ; note leur pouvoir d'éclairer l'actualité.
-Écarte partout : faits divers, sport, people, publicité. Vise 25 à 45 sujets au total.
+Vise 25 à 45 sujets au total.
 
 Réponds UNIQUEMENT en JSON :
 {"topics": [{"title": "...", "theme": "...", "items": [ids], "impact": 1-5, "pourquoi": "...", \
@@ -448,7 +443,7 @@ def select(topics, cfg):
         per_theme[t["theme"]] = per_theme.get(t["theme"], 0) + 1
     ids = {id(t) for t in chosen}
     breves = [t for t in topics if id(t) not in ids and t["importance"] >= cfg.get("breves_impact_min", 3)
-              and t["theme"] not in ("serendipite",)]
+              ]
     breves.sort(key=lambda t: t["score"], reverse=True)
     return chosen, breves[:cfg.get("max_breves", 12)]
 
@@ -498,126 +493,72 @@ def fetch_text(url, max_words):
         return ""
 
 
-FICHE_SYSTEM = """Tu écris un article d'un digest d'information pour un lecteur exigeant qui veut \
-se faire sa propre idée. Langue : français. Tu tutoies le lecteur. Ton : clair, précis, vivant, \
-sans remplissage ni jargon inutile. Écris en paragraphes rédigés (pas de liste à puces sauf pour \
-les versions en présence), intertitres en gras, aucun titre #.
+FICHE_SYSTEM = """Tu écris une fiche de veille IA pour un créateur de vidéos tech qui veut être en \
+avance et montrer à son public (passionnés et pros) comment utiliser les nouveautés. Langue : français. \
+Tu tutoies le lecteur. Ton : précis, concret, sans hype ni remplissage. Paragraphes courts, intertitres \
+en gras, listes seulement pour des étapes ou des comparaisons, aucun titre #.
 
 RÈGLES ABSOLUES
-- Les faits sur l'événement lui-même viennent des sources fournies, suivis de leur numéro : [1], [2]…
-- La « couverture complémentaire » donne les titres d'autres médias sur le sujet : sers-t'en pour \
-repérer d'autres angles et les mentionner en nommant le média, sans inventer ce que dit l'article.
-- N'invente jamais de chiffre, de prix, de date ni de citation. Ne prétends jamais avoir vérifié \
-quelque chose que tu n'as pas vu.
-- Pour le CONTEXTE (historique, acteurs, enjeux), tu peux t'appuyer sur des connaissances générales \
-solides et largement admises, mais jamais pour inventer un chiffre, une citation ou un fait récent.
-- Une source marquée « voix d'État » exprime une POSITION OFFICIELLE : écris « selon le gouvernement X », \
-jamais comme un fait établi.
-- Distingue toujours ce qui est confirmé par plusieurs sources indépendantes de ce qui est seulement affirmé.
-- Développe chaque position avec ses vrais arguments, assez pour que le lecteur puisse juger lui-même. \
-Pas de conclusion moralisatrice, pas d'avis personnel.
+- Les faits viennent des sources fournies, suivis de leur numéro : [1], [2]…
+- Une source marquée « source intéressée » (annonce d'un labo ou d'un éditeur) donne des AFFIRMATIONS : \
+écris « selon OpenAI », « d'après l'annonce ». Un benchmark publié par l'éditeur n'est pas un test indépendant.
+- Distingue toujours : annoncé / disponible maintenant / testé indépendamment.
+- N'invente JAMAIS un nom de modèle, un prix, un chiffre, une configuration matérielle, une commande ou \
+une étape d'installation. Si une info pratique manque, écris-le (« prix non communiqué », « pas encore \
+de version locale ») et dis où la trouver.
+- La « couverture complémentaire » donne les titres d'autres médias : sers-t'en pour signaler les réactions \
+et les angles, en nommant le média, sans inventer ce que dit l'article.
+- Tu peux t'appuyer sur des connaissances générales solides pour expliquer un concept technique, \
+jamais pour inventer une nouveauté.
 """
 
-FORMAT_LONG = """Longueur : 800 à 1100 mots. Structure :
-**En bref** : 3 ou 4 phrases sur ce qui se passe.
-**Pourquoi ça compte** : ce que ça change vraiment, pour qui, à quel horizon ; qui y gagne, qui y perd. \
-Si en réalité ça ne change pas grand-chose, dis-le franchement.
-**Contexte** : d'où vient la situation, les acteurs, leurs intérêts, ce qui s'est passé avant. \
-C'est la partie qui permet de comprendre ; ne répète pas l'En bref.
-**Les faits** : ce qui s'est passé précisément, avec dates, chiffres et déclarations. Signale ce qui \
-est confirmé et ce qui ne l'est pas.
-**Les versions en présence** : une puce par acteur ou camp, avec son raisonnement développé et la source.
-**Le meilleur argument de chaque côté** : la version la plus solide de chaque thèse (steelman), en \
-quelques phrases chacune, pas une caricature.
-**Angles morts et autres lectures** : ce que les sources ne disent pas, et 1 ou 2 explications alternatives.
-**Ce qui trancherait** : les données ou événements à surveiller pour savoir qui a raison.
-**Pistes à creuser** : les opportunités ou les risques que ça peut ouvrir (secteurs, marchés, métiers, \
-pays, compétences, décisions personnelles), présentés comme des pistes à vérifier, pas comme des conseils. \
-Omets cette partie s'il n'y en a pas de sérieuse.
-**Alerte rhétorique** : seulement si une source use d'un langage chargé, d'un chiffre sans source ou \
-d'un sophisme notable (sinon omets cette partie).
-**Ta question** : une question pour que tu examines ton propre a priori."""
+FORMAT_LONG = """Longueur : 700 à 1000 mots. Structure :
+**En bref** : ce qui sort, qui le sort, et pourquoi c'est important, en 3 phrases.
+**Ce qui est nouveau** : ce que ça fait de plus que l'existant (et que les concurrents), les chiffres \
+annoncés, et ce qui est vérifié ou non.
+**Disponibilité et prix** : où, pour qui, combien, depuis quand ; en local : taille, licence, matériel \
+nécessaire si les sources le donnent.
+**Comment t'en servir** : les étapes concrètes pour l'essayer aujourd'hui, et 2 ou 3 cas d'usage précis \
+(pour un passionné, pour un pro ou un entrepreneur).
+**Premiers retours** : tests indépendants, réactions de la communauté et des médias ; « trop tôt pour le dire » si rien.
+**Limites et pièges** : ce qui ne marche pas, coûts cachés, confidentialité, dépendance, licence.
+**Angle vidéo** : 2 ou 3 idées de titres, l'accroche, la démo à filmer, et l'urgence (« à faire cette \
+semaine » ou « sujet qui reste d'actualité »).
+**Fiabilité** : officiel / confirmé par des tests indépendants / rumeur, en une ligne."""
 
-FORMAT_MOYEN = """Longueur : 400 à 600 mots. Structure :
+FORMAT_MOYEN = """Longueur : 300 à 500 mots. Structure :
 **En bref** : 2 ou 3 phrases.
-**Pourquoi ça compte** : ce que ça change concrètement, et pour qui.
-**Contexte** : ce qu'il faut savoir pour comprendre.
-**L'idée ou les faits clés** : développés, avec les preuves ou données avancées.
-**Objections et limites** : la meilleure objection possible, et ce que la source ne dit pas.
-**Ta question** : une question pour aller plus loin."""
-
-FORMAT_VOYAGE = """Longueur : 250 à 450 mots. Structure :
-**En bref** : 2 phrases.
-**Ce qui change concrètement** : conditions, dates d'entrée en vigueur, coûts, durées, pour qui \
-(précise toujours si ça s'applique aux ressortissants français ou européens).
-**Ce que ça t'ouvre** : l'opportunité concrète pour un jeune Français qui voyage, étudie ou veut s'installer.
-**Pièges et limites** : conditions cachées, risques, ce qui n'est pas encore confirmé.
-**À vérifier** : si ta recherche web a trouvé la page officielle (gouvernement, ambassade, consulat) qui \
-confirme, dis-le et nomme-la. Sinon écris « Non vérifié » et indique où vérifier. N'affirme JAMAIS une \
-confirmation que tu n'as pas vue. Si la source est un cabinet ou un vendeur de services (citoyenneté par \
-investissement, fiscalité offshore), signale son intérêt commercial.
-Si le sujet est un bon plan de vol annoncé par une source : prix, aéroport, dates et validité, en 4 ou 5 \
-phrases au total. Ne donne JAMAIS d'estimation de prix ou d'itinéraire de ton propre chef."""
-
-FORMAT_COURT_PRATIQUE = """Longueur : 150 à 250 mots. Structure :
-**En bref** : 2 phrases.
-**Ce que ça change pour toi** : concrètement, au quotidien.
-**Statut** : « Validé » UNIQUEMENT si un test en laboratoire indépendant ou deux sources concordantes \
-le confirment ; sinon « À surveiller » ou « Promesse non vérifiée ». Dis pourquoi.
-**Limites** : prix, contraintes, ce qui n'est pas encore prouvé."""
-
-FORMAT_COURT_CREATIF = """Longueur : 120 à 220 mots. Structure :
-**En bref** : 2 phrases.
-**Pourquoi c'est intéressant** : ce que ça a de surprenant, de beau ou de stimulant.
-**Pour aller plus loin** : une piste (œuvre, idée, lecture) si elle découle naturellement du sujet."""
-
-
-def depth(theme, cfg):
-    d = cfg.get("profondeur", {})
-    for level in ("long", "moyen"):
-        if theme in d.get(level, []):
-            return level
-    return "court"
+**Ce qui est nouveau** : concrètement, avec ce qui est vérifié ou non.
+**Comment t'en servir** : comment l'essayer et 1 ou 2 cas d'usage précis.
+**Limites** : ce qui coince ou n'est pas encore prouvé.
+**Angle vidéo** : une idée de titre et la démo à filmer, ou « plutôt une brève dans une vidéo récap ».
+**Fiabilité** : officiel / confirmé / rumeur, en une ligne."""
 
 
 def prepare(topic, cfg):
-    """Récupère les textes et construit la consigne d'une fiche."""
-    level = "moyen" if topic["theme"] == "voyage" else depth(topic["theme"], cfg)
+    """Récupère les textes et construit la consigne d'une fiche. Impact 5 = fiche longue, 4 = moyenne."""
+    level = "long" if topic.get("importance", 4) >= cfg.get("fiche_longue_impact_min", 5) else "moyen"
     n_max = cfg["max_articles_per_fiche"] if level == "long" else 4
     arts = topic["articles"][:n_max]
-    words = cfg["max_words_per_article"] if level != "court" else 500
     with ThreadPoolExecutor(max_workers=6) as ex:
-        texts = list(ex.map(lambda a: fetch_text(a["link"], words), arts))
+        texts = list(ex.map(lambda a: fetch_text(a["link"], cfg["max_words_per_article"]), arts))
     blocks = []
     for i, (a, txt) in enumerate(zip(arts, texts), 1):
-        tag = " · voix d'État" if a["state"] else ""
+        tag = " · source intéressée" if a["state"] else ""
         body = txt if txt else f"(texte complet indisponible) {a['summary']}"
-        blocks.append(f"[{i}] {a['source']} ({a['origin']}, {a['line']}{tag})\n"
+        blocks.append(f"[{i}] {a['source']} ({a['line']}{tag})\n"
                       f"Titre : {a['title']}\n{body}")
-    pairs = {a["pair"] for a in arts if a.get("pair")} - {a["source"] for a in arts}
-    if topic["theme"] == "voyage":
-        fmt = FORMAT_VOYAGE
-    elif level == "long":
-        fmt = FORMAT_LONG
-    elif level == "moyen":
-        fmt = FORMAT_MOYEN
-    elif topic["theme"] == "serendipite":
-        fmt = FORMAT_COURT_CREATIF
-    else:
-        fmt = FORMAT_COURT_PRATIQUE
+    fmt = FORMAT_LONG if level == "long" else FORMAT_MOYEN
     note = ""
-    if pairs:
-        note = (f"\nNote : la ou les sources habituellement opposées ({', '.join(pairs)}) n'ont pas "
-                "traité ce sujet ; cherche leur point de vue si possible, sinon signale que le contrepoint manque.")
     if topic.get("pourquoi"):
         note += f"\nNote de la rédaction sur l'enjeu : {topic['pourquoi']}"
     topic["_arts"] = arts
     topic["_level"] = level
-    extra = enrich(topic, cfg) if level != "court" else []
+    extra = enrich(topic, cfg)
     if extra:
         note += "\n\nCouverture complémentaire (titres d'autres médias sur ce sujet) :\n" + "\n".join(extra)
     topic["_prompt"] = (f"Sujet : {topic['title']}\n\n{fmt}{note}\n\nSources "
-                        "(numérotées pour cet article) :\n\n" + "\n\n---\n\n".join(blocks))
+                        "(numérotées pour cette fiche) :\n\n" + "\n\n---\n\n".join(blocks))
 
 
 def render(topic, text, extra=()):
@@ -632,8 +573,9 @@ def render(topic, text, extra=()):
         refs += "\n\n**Recherche complémentaire** :\n\n" + "\n".join(more[:8])
     angle = ""
     if len(arts) > 1:
-        angle = (f"*{topic['n_sources']} sources · {topic['n_origins']} pays · "
-                 f"{topic['n_lines']} lignes éditoriales*\n\n")
+        angle = f"*{topic['n_sources']} sources · impact {topic['importance']}/5*\n\n"
+    else:
+        angle = f"*1 source · impact {topic['importance']}/5*\n\n"
     text = re.sub(r"^\s*={2,}.*?={2,}\s*$", "", text.strip(), flags=re.M).strip()
     return f"### {topic['title']}\n\n{angle}{text}\n\n<small>\n\n{refs}\n\n</small>\n"
 
@@ -642,10 +584,10 @@ def write_fiches(topics, cfg):
     """Une fiche par appel : plus long, avec recherche web pour les sujets de fond."""
     with ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(lambda t: prepare(t, cfg), topics))
-    tokens = {"long": 9000, "moyen": 5000, "court": 2500}
+    tokens = {"long": 9000, "moyen": 5000}
     out = {}
     for k, t in enumerate(topics):
-        search = cfg.get("recherche_web", False) and t["_level"] != "court"
+        search = cfg.get("recherche_web", False)
         try:
             LAST_SEARCH["links"] = []
             text = ai(cfg, "fiches", FICHE_SYSTEM, t["_prompt"], tokens[t["_level"]], search=search)
@@ -707,8 +649,8 @@ def update_feed(fiches_by_theme, broken, cfg, keep_today=False):
         for i in items)
     FEED_FILE.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-        "<title>Flux intelligent</title><link>https://tonio-nlc.github.io/flux-rss/</link>"
-        "<description>Digest critique multi-sources</description><language>fr</language>\n"
+        "<title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link>"
+        "<description>Veille IA quotidienne</description><language>fr</language>\n"
         + xml_items + "</channel></rss>\n", encoding="utf-8")
 
 
@@ -716,8 +658,8 @@ def build_digest(fiches_by_theme, n_items, n_sources, broken, chosen=(), breves=
     today = dt.date.today()
     date_fr = f"{today.day} {MOIS[today.month - 1]} {today.year}"
     n_fiches = sum(len(v) for v in fiches_by_theme.values())
-    parts = [f"# Digest du {date_fr}\n",
-             f"{n_fiches} sujets à fort impact retenus sur {n_items} articles de {n_sources} sources.\n"]
+    parts = [f"# Veille IA du {date_fr}\n",
+             f"{n_fiches} nouveautés à fort impact sur {n_items} articles de {n_sources} sources.\n"]
     top = [t for t in chosen if t.get("pourquoi")][:3]
     if top:
         parts.append("\n## À retenir aujourd'hui\n")

@@ -1,189 +1,96 @@
 # ─────────────────────────────────────────────────────────────
-#  SOURCES DU FLUX — une source par ligne.
+#  SOURCES DE LA VEILLE IA — une source par ligne.
 #
 #  AJOUTER une source : copie une ligne, change le nom et le site.
-#    "feed" est facultatif : sans lui, le script cherche le flux tout seul.
+#    "feed" est facultatif : sans lui, le script cherche le flux tout seul
+#    (une chaîne YouTube marche aussi : mets l'adresse de la chaîne dans "site").
 #  SUPPRIMER une source : efface la ligne (ou mets un # devant).
 #  METTRE EN PAUSE : ajoute  active: false
 #
-#  theme : geopolitique | economie | chine | russie | tech |
-#          science_histoire | sante | voyage | quotidien | idees | serendipite
-#  line  : ligne éditoriale (texte libre, sert à l'anti-bulle)
-#  state : true pour une voix d'État ou officielle
-#          (présentée comme « position officielle », jamais comme un fait)
+#  theme : modeles | outils | local | agents | creatif | usages | recherche | industrie
+#  line  : type de source (sert à juger la fiabilité et à croiser les angles)
+#  state : true pour une source intéressée (annonce officielle d'un labo ou d'un éditeur) :
+#          ses chiffres sont présentés comme des affirmations, jamais comme des faits vérifiés.
 # ─────────────────────────────────────────────────────────────
 
 sources:
 
-# 1. Géopolitique et conflits
-- {name: Reuters, site: https://www.reuters.com, feed: "https://news.google.com/rss/search?q=site:reuters.com/world+when:1d&hl=en-US&gl=US&ceid=US:en", theme: geopolitique, origin: Royaume-Uni, line: "Agence, factuel"}
-- {name: AP News, site: https://apnews.com, feed: "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en", theme: geopolitique, origin: États-Unis, line: "Agence, factuel"}
-- {name: Al Jazeera English, site: https://www.aljazeera.com, feed: https://www.aljazeera.com/xml/rss/all.xml, theme: geopolitique, origin: Qatar, line: "Sud global, financé par l'État qatari", state: true}
-- {name: South China Morning Post, site: https://www.scmp.com, feed: https://www.scmp.com/rss/91/feed, theme: geopolitique, origin: Hong Kong, line: "Centre, prudent envers Pékin"}
-- {name: Foreign Affairs, site: https://www.foreignaffairs.com, theme: geopolitique, origin: États-Unis, line: "Establishment (CFR)"}
-- {name: Responsible Statecraft, site: https://responsiblestatecraft.org, feed: https://responsiblestatecraft.org/feed/, theme: geopolitique, origin: États-Unis, line: "Réaliste, retenue"}
-- {name: War on the Rocks, site: https://warontherocks.com, feed: https://warontherocks.com/feed/, theme: geopolitique, origin: États-Unis, line: "Défense, pluraliste"}
-- {name: Le Grand Continent, site: https://legrandcontinent.eu/fr/, theme: geopolitique, origin: Europe, line: "Européiste, centre"}
-- {name: Conflits, site: https://www.revueconflits.com, feed: https://www.revueconflits.com/feed/, theme: geopolitique, origin: France, line: "Réaliste, droite souverainiste"}
-- {name: Le Monde diplomatique, site: https://www.monde-diplomatique.fr, feed: https://www.monde-diplomatique.fr/rss/, theme: geopolitique, origin: France, line: "Gauche"}
-- {name: IFRI, site: https://www.ifri.org/fr, theme: geopolitique, origin: France, line: "Académique"}
-- {name: International Crisis Group, site: https://www.crisisgroup.org, theme: geopolitique, origin: International, line: "Académique, terrain"}
-- {name: Chatham House, site: https://www.chathamhouse.org, theme: geopolitique, origin: Royaume-Uni, line: "Académique, atlantiste"}
-- {name: The National Interest, site: https://nationalinterest.org, theme: geopolitique, origin: États-Unis, line: "Réaliste, conservateur"}
-- {name: The Interpreter (Lowy Institute), site: https://www.lowyinstitute.org/the-interpreter, theme: geopolitique, origin: Australie, line: "Académique, Indo-Pacifique"}
-- {name: Observer Research Foundation, site: https://www.orfonline.org, theme: geopolitique, origin: Inde, line: "Regard indien, proche du pouvoir"}
-- {name: Asia Times, site: https://asiatimes.com, feed: https://asiatimes.com/feed/, theme: geopolitique, origin: Hong Kong, line: "Hétérodoxe"}
-- {name: The Africa Report, site: https://www.theafricareport.com, theme: geopolitique, origin: France / Afrique, line: "Regard africain, économique"}
+# 1. Modèles et labos — annonces officielles (la source la plus rapide, mais intéressée)
+- {name: OpenAI, site: https://openai.com/news/, feed: https://openai.com/news/rss.xml, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Anthropic, site: https://www.anthropic.com/news, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Google DeepMind, site: https://deepmind.google/discover/blog/, theme: modeles, origin: Royaume-Uni / États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Google AI (blog), site: https://blog.google/technology/ai/, feed: https://blog.google/technology/ai/rss/, theme: modeles, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
+- {name: Meta AI, site: https://ai.meta.com/blog/, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Mistral AI, site: https://mistral.ai/news, theme: modeles, origin: France, line: "Labo, annonce officielle", state: true}
+- {name: xAI, site: https://x.ai/news, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Qwen (Alibaba), site: https://qwenlm.github.io/blog/, theme: modeles, origin: Chine, line: "Labo, annonce officielle", state: true}
+- {name: DeepSeek, site: https://api-docs.deepseek.com/news/news1226, theme: modeles, origin: Chine, line: "Labo, annonce officielle", state: true}
+- {name: Microsoft AI, site: https://blogs.microsoft.com/ai/, feed: https://blogs.microsoft.com/ai/feed/, theme: modeles, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
+- {name: Apple Machine Learning, site: https://machinelearning.apple.com, feed: https://machinelearning.apple.com/rss.xml, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
+- {name: Hugging Face (blog), site: https://huggingface.co/blog, feed: https://huggingface.co/blog/feed.xml, theme: modeles, origin: France / États-Unis, line: "Plateforme open source"}
 
-# 2. Économie et commerce international
-- {name: Financial Times, site: https://www.ft.com, feed: "https://www.ft.com/world?format=rss", theme: economie, origin: Royaume-Uni, line: "Centre libéral"}
-- {name: The Economist, site: https://www.economist.com, feed: https://www.economist.com/finance-and-economics/rss.xml, theme: economie, origin: Royaume-Uni, line: "Libéral classique"}
-- {name: Alternatives Économiques, site: https://www.alternatives-economiques.fr, theme: economie, origin: France, line: "Gauche"}
-- {name: Project Syndicate, site: https://www.project-syndicate.org, feed: https://www.project-syndicate.org/rss, theme: economie, origin: International, line: "Pluraliste (tribunes)"}
-- {name: VoxEU, site: https://cepr.org/voxeu, theme: economie, origin: Europe, line: "Académique"}
-- {name: Bruegel, site: https://www.bruegel.org, theme: economie, origin: Belgique, line: "Centre, pro-européen"}
-- {name: PIIE, site: https://www.piie.com, theme: economie, origin: États-Unis, line: "Libre-échangiste"}
-- {name: CEPII, site: https://www.cepii.fr, theme: economie, origin: France, line: "Académique (public)"}
-- {name: Global Trade Alert, site: https://www.globaltradealert.org, theme: economie, origin: Suisse, line: "Académique"}
-- {name: Chartbook (Adam Tooze), site: https://adamtooze.substack.com, feed: https://adamtooze.substack.com/feed, theme: economie, origin: États-Unis, line: "Centre-gauche", pair: Marginal Revolution}
-- {name: Marginal Revolution, site: https://marginalrevolution.com, feed: https://marginalrevolution.com/feed, theme: economie, origin: États-Unis, line: "Libertarien", pair: "Chartbook (Adam Tooze)"}
-- {name: OMC, site: https://www.wto.org, feed: https://www.wto.org/library/rss/latest_news_e.xml, theme: economie, origin: International, line: "Officiel", state: true}
-- {name: BCE, site: https://www.ecb.europa.eu, feed: https://www.ecb.europa.eu/rss/press.html, theme: economie, origin: UE, line: "Officiel", state: true}
-- {name: Réserve fédérale (Fed), site: https://www.federalreserve.gov, feed: https://www.federalreserve.gov/feeds/press_all.xml, theme: economie, origin: États-Unis, line: "Officiel", state: true}
-- {name: Apricitas Economics, site: https://www.apricitas.io, feed: https://www.apricitas.io/feed, theme: economie, origin: États-Unis, line: "Analyse de données économiques"}
-- {name: Noahpinion, site: https://www.noahpinion.blog, feed: https://www.noahpinion.blog/feed, theme: economie, origin: États-Unis, line: "Centre, pro-croissance"}
-- {name: Follow the Money (Brad Setser), site: https://www.cfr.org/blog/follow-the-money, theme: economie, origin: États-Unis, line: "Flux commerciaux et financiers"}
-- {name: Semafor, site: https://www.semafor.com, theme: economie, origin: États-Unis, line: "Centre, multi-points de vue"}
-- {name: Exponential View, site: https://www.exponentialview.co, feed: https://www.exponentialview.co/feed, theme: tech, origin: Royaume-Uni, line: "Tendances technologiques et économiques"}
+# 2. Évaluations indépendantes et benchmarks (pour vérifier les promesses)
+- {name: Artificial Analysis, site: https://artificialanalysis.ai, theme: modeles, origin: Australie / États-Unis, line: "Benchmarks indépendants"}
+- {name: LMArena, site: https://blog.lmarena.ai, theme: modeles, origin: États-Unis, line: "Classement par votes humains"}
+- {name: Epoch AI, site: https://epoch.ai/blog, theme: recherche, origin: International, line: "Données et tendances, indépendant"}
 
-# 3. Chine
-- {name: Xinhua, site: https://english.news.cn, theme: chine, origin: Chine, line: "État, agence officielle", state: true}
-- {name: Global Times, site: https://www.globaltimes.cn, feed: https://www.globaltimes.cn/rss/outbrain.xml, theme: chine, origin: Chine, line: "État, nationaliste", state: true}
-- {name: MAE chinois, site: https://www.fmprc.gov.cn/eng/, theme: chine, origin: Chine, line: "Officiel", state: true}
-- {name: Caixin Global, site: https://www.caixinglobal.com, theme: chine, origin: Chine, line: "Indépendant (dans les limites)"}
-- {name: Sixth Tone, site: https://www.sixthtone.com, theme: chine, origin: Chine, line: "Média d'État, société", state: true}
-- {name: Pekingnology, site: https://www.pekingnology.com, feed: https://www.pekingnology.com/feed, theme: chine, origin: Chine / États-Unis, line: "Passeur (débats chinois traduits)"}
-- {name: China Media Project, site: https://chinamediaproject.org, feed: https://chinamediaproject.org/feed/, theme: chine, origin: Hong Kong / Taïwan, line: "Critique, académique"}
-- {name: MERICS, site: https://merics.org/en, theme: chine, origin: Allemagne, line: "Académique, critique"}
-- {name: ChinaTalk, site: https://www.chinatalk.media, feed: https://www.chinatalk.media/feed, theme: chine, origin: États-Unis, line: "Pluraliste, tech"}
-- {name: The Diplomat, site: https://thediplomat.com, feed: https://thediplomat.com/feed/, theme: chine, origin: Asie-Pacifique, line: "Centre"}
-- {name: Asialyst, site: https://asialyst.com/fr/, theme: chine, origin: France, line: "Indépendant"}
+# 3. Praticiens et analystes (les plus fiables pour « est-ce que ça marche vraiment »)
+- {name: Simon Willison, site: https://simonwillison.net, feed: https://simonwillison.net/atom/everything/, theme: outils, origin: Royaume-Uni, line: "Praticien, teste tout lui-même"}
+- {name: Latent Space, site: https://www.latent.space, feed: https://www.latent.space/feed, theme: agents, origin: États-Unis, line: "Ingénieurs IA, podcast et analyses"}
+- {name: Interconnects (Nathan Lambert), site: https://www.interconnects.ai, feed: https://www.interconnects.ai/feed, theme: modeles, origin: États-Unis, line: "Chercheur, modèles ouverts"}
+- {name: Ahead of AI (Sebastian Raschka), site: https://magazine.sebastianraschka.com, feed: https://magazine.sebastianraschka.com/feed, theme: recherche, origin: États-Unis, line: "Chercheur, pédagogique"}
+- {name: One Useful Thing (Ethan Mollick), site: https://www.oneusefulthing.org, feed: https://www.oneusefulthing.org/feed, theme: usages, origin: États-Unis, line: "Usages pro, recherche en management"}
+- {name: The Batch (DeepLearning.AI), site: https://www.deeplearning.ai/the-batch/, theme: recherche, origin: États-Unis, line: "Newsletter d'Andrew Ng"}
+- {name: Import AI (Jack Clark), site: https://importai.substack.com, feed: https://importai.substack.com/feed, theme: recherche, origin: États-Unis, line: "Newsletter recherche et politique de l'IA"}
+- {name: Don't Worry About the Vase (Zvi), site: https://thezvi.substack.com, feed: https://thezvi.substack.com/feed, theme: modeles, origin: États-Unis, line: "Synthèses exhaustives, critique"}
+- {name: Every (Chain of Thought), site: https://every.to/chain-of-thought, theme: usages, origin: États-Unis, line: "Tests d'outils par des utilisateurs pros"}
+- {name: Exponential View, site: https://www.exponentialview.co, feed: https://www.exponentialview.co/feed, theme: industrie, origin: Royaume-Uni, line: "Tendances technologiques et économiques"}
 
-# 4. Russie et espace post-soviétique
-- {name: TASS, site: https://tass.com, feed: https://tass.com/rss/v2.xml, theme: russie, origin: Russie, line: "État, agence officielle", state: true}
-- {name: Kremlin, site: http://en.kremlin.ru, feed: http://en.kremlin.ru/events/all/feed, theme: russie, origin: Russie, line: "Officiel", state: true}
-- {name: MID russe, site: https://mid.ru/en/, theme: russie, origin: Russie, line: "Officiel", state: true}
-- {name: Russia in Global Affairs, site: https://eng.globalaffairs.ru, theme: russie, origin: Russie, line: "Establishment russe"}
-- {name: Meduza, site: https://meduza.io/en, feed: https://meduza.io/rss/en/all, theme: russie, origin: Lettonie (exil), line: "Opposition libérale"}
-- {name: Novaya Gazeta Europe, site: https://novayagazeta.eu, theme: russie, origin: Exil, line: "Opposition"}
-- {name: The Insider, site: https://theins.ru/en, theme: russie, origin: Exil, line: "Opposition, enquête"}
-- {name: Riddle Russia, site: https://ridl.io, feed: https://ridl.io/feed/, theme: russie, origin: Exil / international, line: "Indépendant, analytique"}
-- {name: "Re:Russia", site: https://re-russia.net/en/, theme: russie, origin: Exil, line: "Académique"}
-- {name: Carnegie Politika, site: https://carnegieendowment.org/russia-eurasia/politika, theme: russie, origin: Allemagne / États-Unis, line: "Académique"}
-- {name: Kyiv Independent, site: https://kyivindependent.com, feed: https://kyivindependent.com/rss/, theme: russie, origin: Ukraine, line: "Pro-ukrainien"}
-- {name: ISW, site: https://www.understandingwar.org, theme: russie, origin: États-Unis, line: "Faucon", pair: Russia Matters}
-- {name: Russia Matters, site: https://www.russiamatters.org, theme: russie, origin: États-Unis, line: "Académique, réaliste", pair: ISW}
-- {name: bne IntelliNews, site: https://www.intellinews.com, theme: russie, origin: International, line: "Économique"}
-- {name: Eurasianet, site: https://eurasianet.org, feed: https://eurasianet.org/rss, theme: russie, origin: États-Unis, line: "Indépendant (Asie centrale, Caucase)"}
-- {name: Valdai Club, site: https://valdaiclub.com, theme: russie, origin: Russie, line: "Establishment russe, proche du Kremlin"}
+# 4. IA locale et open source (versions publiées = info de première main)
+- {name: r/LocalLLaMA, site: https://www.reddit.com/r/LocalLLaMA/, feed: "https://old.reddit.com/r/LocalLLaMA/top/.rss?t=day", theme: local, origin: International, line: "Communauté, premiers retours"}
+- {name: Ollama (versions), site: https://github.com/ollama/ollama, feed: https://github.com/ollama/ollama/releases.atom, theme: local, origin: États-Unis, line: "Outil open source, notes de version"}
+- {name: LM Studio (blog), site: https://lmstudio.ai/blog, theme: local, origin: États-Unis, line: "Outil local, annonce officielle", state: true}
+- {name: MLX (versions), site: https://github.com/ml-explore/mlx, feed: https://github.com/ml-explore/mlx/releases.atom, theme: local, origin: États-Unis, line: "Apple, open source"}
+- {name: vLLM (versions), site: https://github.com/vllm-project/vllm, feed: https://github.com/vllm-project/vllm/releases.atom, theme: local, origin: International, line: "Open source, notes de version"}
+- {name: Open WebUI (versions), site: https://github.com/open-webui/open-webui, feed: https://github.com/open-webui/open-webui/releases.atom, theme: local, origin: International, line: "Open source, notes de version"}
+- {name: Unsloth (blog), site: https://unsloth.ai/blog, theme: local, origin: États-Unis, line: "Fine-tuning et quantisation"}
 
-# 5. Tech et industrie
-- {name: Ars Technica, site: https://arstechnica.com, feed: https://feeds.arstechnica.com/arstechnica/index, theme: tech, origin: États-Unis, line: "Rigoureux, technique"}
-- {name: MIT Technology Review, site: https://www.technologyreview.com, feed: https://www.technologyreview.com/feed/, theme: tech, origin: États-Unis, line: "Académique"}
-- {name: IEEE Spectrum, site: https://spectrum.ieee.org, feed: https://spectrum.ieee.org/feeds/feed.rss, theme: tech, origin: International, line: "Ingénieurs"}
-- {name: Next, site: https://next.ink, feed: https://next.ink/feed/, theme: tech, origin: France, line: "Indépendant"}
-- {name: The Register, site: https://www.theregister.com, feed: https://www.theregister.com/headlines.atom, theme: tech, origin: Royaume-Uni, line: "Critique"}
-- {name: Simon Willison, site: https://simonwillison.net, feed: https://simonwillison.net/atom/everything/, theme: tech, origin: États-Unis, line: "Praticien IA"}
-- {name: Rest of World, site: https://restofworld.org, feed: https://restofworld.org/feed/latest, theme: tech, origin: International, line: "Indépendant"}
-- {name: Hacker News (300+ points), site: https://news.ycombinator.com, feed: "https://hnrss.org/frontpage?points=300", theme: tech, origin: États-Unis, line: "Communauté"}
-- {name: DroneXL, site: https://dronexl.co, feed: https://dronexl.co/feed/, theme: tech, origin: États-Unis, line: "Spécialisé drones"}
-- {name: The War Zone, site: https://www.twz.com, feed: https://www.twz.com/feed, theme: tech, origin: États-Unis, line: "Défense"}
-- {name: Asianometry, site: https://www.youtube.com/@Asianometry, theme: tech, origin: Taïwan / États-Unis, line: "Analytique (vidéo)"}
+# 5. Agents, code et automatisation
+- {name: Model Context Protocol (blog), site: https://blog.modelcontextprotocol.io, theme: agents, origin: International, line: "Standard ouvert, annonce officielle", state: true}
+- {name: LangChain (blog), site: https://blog.langchain.com, theme: agents, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
+- {name: n8n (blog), site: https://blog.n8n.io, theme: agents, origin: Allemagne, line: "Automatisation, annonce officielle", state: true}
+- {name: Cursor (changelog), site: https://cursor.com/changelog, theme: agents, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
+- {name: GitHub Blog (IA), site: https://github.blog/ai-and-ml/, feed: https://github.blog/ai-and-ml/feed/, theme: agents, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
 
-# 6. Science et histoire
-- {name: Quanta Magazine, site: https://www.quantamagazine.org, feed: https://www.quantamagazine.org/feed/, theme: science_histoire, origin: États-Unis, line: "Vulgarisation exigeante"}
-- {name: Nature, site: https://www.nature.com, feed: https://www.nature.com/nature.rss, theme: science_histoire, origin: Royaume-Uni, line: "Académique"}
-- {name: Pour la Science, site: https://www.pourlascience.fr, theme: science_histoire, origin: France, line: "Vulgarisation exigeante"}
-- {name: The Conversation France, site: https://theconversation.com/fr, feed: https://theconversation.com/fr/articles.atom, theme: science_histoire, origin: France, line: "Académique"}
-- {name: CNRS Le Journal, site: https://lejournal.cnrs.fr, theme: science_histoire, origin: France, line: "Officiel, académique"}
-- {name: L'Histoire, site: https://www.lhistoire.fr, theme: science_histoire, origin: France, line: "Académique"}
-- {name: History Today, site: https://www.historytoday.com, theme: science_histoire, origin: Royaume-Uni, line: "Académique"}
-- {name: ANE Today (ASOR), site: https://www.asor.org/anetoday/, theme: science_histoire, origin: États-Unis, line: "Académique"}
-- {name: Bible History Daily, site: https://www.biblicalarchaeology.org, feed: https://www.biblicalarchaeology.org/feed/, theme: science_histoire, origin: États-Unis, line: "Plutôt maximaliste", pair: The Bible and Interpretation}
-- {name: The Bible and Interpretation, site: https://bibleinterp.arizona.edu, theme: science_histoire, origin: États-Unis, line: "Plutôt critique", pair: Bible History Daily}
-- {name: Archaeology Magazine, site: https://www.archaeology.org, theme: science_histoire, origin: États-Unis, line: "Académique (AIA)"}
+# 6. Création : image, vidéo, audio
+- {name: r/StableDiffusion, site: https://www.reddit.com/r/StableDiffusion/, feed: "https://old.reddit.com/r/StableDiffusion/top/.rss?t=day", theme: creatif, origin: International, line: "Communauté, premiers retours"}
+- {name: ComfyUI (versions), site: https://github.com/comfyanonymous/ComfyUI, feed: https://github.com/comfyanonymous/ComfyUI/releases.atom, theme: creatif, origin: International, line: "Open source, notes de version"}
+- {name: Black Forest Labs, site: https://bfl.ai/blog, theme: creatif, origin: Allemagne, line: "Labo image, annonce officielle", state: true}
+- {name: Runway, site: https://runwayml.com/news, theme: creatif, origin: États-Unis, line: "Vidéo IA, annonce officielle", state: true}
+- {name: ElevenLabs, site: https://elevenlabs.io/blog, theme: creatif, origin: États-Unis / Pologne, line: "Audio IA, annonce officielle", state: true}
 
-# 6 bis. Santé
-- {name: Cochrane, site: https://www.cochrane.org, theme: sante, origin: International, line: "Méta-analyses indépendantes"}
-- {name: The BMJ, site: https://www.bmj.com, theme: sante, origin: Royaume-Uni, line: "Revue médicale, critique de l'industrie"}
-- {name: The Lancet, site: https://www.thelancet.com, theme: sante, origin: Royaume-Uni, line: "Revue médicale"}
-- {name: Nature Medicine, site: https://www.nature.com/nm, feed: https://www.nature.com/nm.rss, theme: sante, origin: Royaume-Uni, line: "Recherche"}
-- {name: STAT News, site: https://www.statnews.com, feed: https://www.statnews.com/feed/, theme: sante, origin: États-Unis, line: "Journalisme santé et biotech"}
-- {name: KFF Health News, site: https://kffhealthnews.org, theme: sante, origin: États-Unis, line: "Santé publique, enquête"}
-- {name: Prescrire, site: https://www.prescrire.org, theme: sante, origin: France, line: "Indépendant de l'industrie"}
-- {name: Inserm, site: https://www.inserm.fr, theme: sante, origin: France, line: "Recherche publique", state: true}
-- {name: HAS, site: https://www.has-sante.fr, theme: sante, origin: France, line: "Officiel", state: true}
-- {name: OMS, site: https://www.who.int, theme: sante, origin: International, line: "Officiel", state: true}
-- {name: Science-Based Medicine, site: https://sciencebasedmedicine.org, feed: https://sciencebasedmedicine.org/feed/, theme: sante, origin: États-Unis, line: "Sceptique"}
-- {name: Sensible Medicine, site: https://www.sensible-med.com, theme: sante, origin: États-Unis, line: "Médecins à contre-courant", pair: Ground Truths (Eric Topol)}
-- {name: Ground Truths (Eric Topol), site: https://erictopol.substack.com, feed: https://erictopol.substack.com/feed, theme: sante, origin: États-Unis, line: "Optimiste, médecine et tech", pair: Sensible Medicine}
-- {name: Your Local Epidemiologist, site: https://yourlocalepidemiologist.substack.com, feed: https://yourlocalepidemiologist.substack.com/feed, theme: sante, origin: États-Unis, line: "Santé publique, vulgarisation"}
-- {name: Examine, site: https://examine.com, theme: sante, origin: États-Unis, line: "Nutrition et compléments, fondé sur les preuves"}
-- {name: Stronger by Science, site: https://www.strongerbyscience.com, feed: https://www.strongerbyscience.com/feed/, theme: sante, origin: États-Unis, line: "Entraînement et nutrition, fondé sur les preuves"}
+# 7. Médias tech (recoupement, réactions, enquêtes)
+- {name: The Verge (IA), site: https://www.theverge.com/ai-artificial-intelligence, feed: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml, theme: outils, origin: États-Unis, line: "Média tech grand public"}
+- {name: Ars Technica (IA), site: https://arstechnica.com/ai/, feed: https://arstechnica.com/ai/feed/, theme: outils, origin: États-Unis, line: "Média tech, critique et technique"}
+- {name: TechCrunch (IA), site: https://techcrunch.com/category/artificial-intelligence/, feed: https://techcrunch.com/category/artificial-intelligence/feed/, theme: industrie, origin: États-Unis, line: "Média startups et levées de fonds"}
+- {name: MIT Technology Review (IA), site: https://www.technologyreview.com/topic/artificial-intelligence/, feed: https://www.technologyreview.com/topic/artificial-intelligence/feed, theme: recherche, origin: États-Unis, line: "Média académique"}
+- {name: VentureBeat (IA), site: https://venturebeat.com/category/ai/, feed: https://venturebeat.com/category/ai/feed/, theme: usages, origin: États-Unis, line: "Média IA en entreprise"}
+- {name: IEEE Spectrum (IA), site: https://spectrum.ieee.org/topic/artificial-intelligence/, theme: recherche, origin: International, line: "Ingénieurs"}
+- {name: Hacker News (150+ points), site: https://news.ycombinator.com, feed: "https://hnrss.org/frontpage?points=150", theme: outils, origin: États-Unis, line: "Communauté d'ingénieurs"}
+- {name: SemiAnalysis, site: https://semianalysis.com, theme: industrie, origin: États-Unis, line: "Puces et infrastructure, analyse"}
 
-# 6 ter. Voyage et mobilité
-- {name: France Diplomatie (conseils aux voyageurs), site: https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/, theme: voyage, origin: France, line: "Officiel", state: true}
-- {name: PVTistes, site: https://pvtistes.net, theme: voyage, origin: France, line: "Communauté PVT et vacances-travail"}
-- {name: China Briefing, site: https://www.china-briefing.com, theme: voyage, origin: Chine / international, line: "Cabinet de conseil, visas et fiscalité en Chine"}
-- {name: Schengen News, site: https://schengen.news, theme: voyage, origin: Europe, line: "Spécialisé visas et frontières"}
-- {name: VisaGuide.World, site: https://visaguide.world, theme: voyage, origin: International, line: "Spécialisé visas"}
-- {name: Le Petit Journal, site: https://lepetitjournal.com, theme: voyage, origin: France (expatriés), line: "Presse des Français de l'étranger"}
-- {name: Henley & Partners, site: https://www.henleyglobal.com, theme: voyage, origin: Royaume-Uni, line: "Vendeur de citoyenneté par investissement (intéressé)"}
-- {name: IMI Daily, site: https://www.imidaily.com, theme: voyage, origin: International, line: "Presse du secteur migration par investissement"}
-- {name: Nomad Capitalist, site: https://nomadcapitalist.com, theme: voyage, origin: International, line: "Conseil offshore, libertarien (intéressé)"}
-- {name: Simple Flying, site: https://simpleflying.com, feed: https://simpleflying.com/feed/, theme: voyage, origin: International, line: "Aviation, nouvelles lignes"}
-- {name: Voyages Pirates, site: https://www.voyagespirates.fr, theme: voyage, origin: France, line: "Bons plans au départ de la France"}
-- {name: Fly4free, site: https://www.fly4free.com, theme: voyage, origin: Europe, line: "Bons plans de vols en Europe"}
-- {name: Secret Flying, site: https://www.secretflying.com, theme: voyage, origin: International, line: "Tarifs erreurs et promotions"}
+# 8. En français (ce que voit déjà ton public, et l'angle européen)
+- {name: Korben, site: https://korben.info, feed: https://korben.info/feed, theme: outils, origin: France, line: "Blog tech, outils et tutos"}
+- {name: ActuIA, site: https://www.actuia.com, theme: industrie, origin: France, line: "Média spécialisé IA"}
+- {name: Next, site: https://next.ink, feed: https://next.ink/feed/, theme: industrie, origin: France, line: "Média indépendant, régulation"}
+- {name: Underscore_ (YouTube), site: https://www.youtube.com/@Underscore_, theme: outils, origin: France, line: "Créateur tech FR"}
 
-# 7. Vie quotidienne : maison, tech, produits
-- {name: UFC-Que Choisir, site: https://www.quechoisir.org, theme: quotidien, origin: France, line: "Association, tests labo"}
-- {name: 60 Millions de consommateurs, site: https://www.60millions-mag.com, theme: quotidien, origin: France, line: "Public (INC), tests"}
-- {name: Consumer Reports, site: https://www.consumerreports.org, theme: quotidien, origin: États-Unis, line: "Association, tests labo"}
-- {name: "Which?", site: https://www.which.co.uk, theme: quotidien, origin: Royaume-Uni, line: "Association, tests labo"}
-- {name: RTINGS, site: https://www.rtings.com, theme: quotidien, origin: Canada, line: "Mesures labo publiées"}
-- {name: Les Numériques, site: https://www.lesnumeriques.com, theme: quotidien, origin: France, line: "Tests labo"}
-- {name: Wirecutter, site: https://www.nytimes.com/wirecutter/, theme: quotidien, origin: États-Unis, line: "Comparatifs"}
-- {name: Frandroid, site: https://www.frandroid.com, feed: https://www.frandroid.com/feed, theme: quotidien, origin: France, line: "Grand public"}
-- {name: The Verge, site: https://www.theverge.com, feed: https://www.theverge.com/rss/index.xml, theme: quotidien, origin: États-Unis, line: "Grand public"}
-- {name: ADEME Agir, site: https://agirpourlatransition.ademe.fr/particuliers/, theme: quotidien, origin: France, line: "Officiel", state: true}
-- {name: Low-tech Lab, site: https://lowtechlab.org/fr, theme: quotidien, origin: France, line: "Associatif"}
-- {name: Service-Public.fr, site: https://www.service-public.fr, theme: quotidien, origin: France, line: "Officiel (droits, aides, démarches)", state: true}
+# 9. Créateurs anglophones (repérer ce qui buzze et les angles déjà pris)
+- {name: AI Explained (YouTube), site: https://www.youtube.com/@aiexplained-official, theme: modeles, origin: Royaume-Uni, line: "Créateur, analyses de modèles"}
+- {name: Two Minute Papers (YouTube), site: https://www.youtube.com/@TwoMinutePapers, theme: recherche, origin: Hongrie, line: "Créateur, vulgarisation de papiers"}
+- {name: Sam Witteveen (YouTube), site: https://www.youtube.com/@samwitteveenai, theme: agents, origin: Singapour, line: "Créateur, tutos pratiques"}
+- {name: Matt Wolfe (YouTube), site: https://www.youtube.com/@mreflow, theme: outils, origin: États-Unis, line: "Créateur, outils IA (enthousiaste)"}
 
-# 8. Idées et réflexion
-- {name: Aeon, site: https://aeon.co, feed: https://aeon.co/feed.rss, theme: idees, origin: Royaume-Uni / Australie, line: "Académique"}
-- {name: Psyche, site: https://psyche.co, feed: https://psyche.co/feed.rss, theme: idees, origin: Royaume-Uni / Australie, line: "Académique"}
-- {name: Noema, site: https://www.noemamag.com, feed: https://www.noemamag.com/feed/, theme: idees, origin: États-Unis, line: "Centre-gauche, prospectif"}
-- {name: Philosophie Magazine, site: https://www.philomag.com, theme: idees, origin: France, line: "Pluraliste"}
-- {name: AOC, site: https://aoc.media, theme: idees, origin: France, line: "Plutôt à gauche"}
-- {name: Esprit, site: https://esprit.presse.fr, theme: idees, origin: France, line: "Centre-gauche, humaniste"}
-- {name: Works in Progress, site: https://worksinprogress.co, theme: idees, origin: Royaume-Uni, line: "Libéral, pro-progrès"}
-- {name: Persuasion, site: https://www.persuasion.community, feed: https://www.persuasion.community/feed, theme: idees, origin: États-Unis, line: "Centre libéral"}
-- {name: UnHerd, site: https://unherd.com, feed: https://unherd.com/feed/, theme: idees, origin: Royaume-Uni, line: "Hétérodoxe"}
-- {name: Quillette, site: https://quillette.com, feed: https://quillette.com/feed/, theme: idees, origin: Australie, line: "Hétérodoxe, plutôt à droite", pair: Boston Review}
-- {name: Boston Review, site: https://www.bostonreview.net, feed: https://www.bostonreview.net/feed/, theme: idees, origin: États-Unis, line: "Gauche", pair: Quillette}
-- {name: Astral Codex Ten, site: https://www.astralcodexten.com, feed: https://www.astralcodexten.com/feed, theme: idees, origin: États-Unis, line: "Rationaliste"}
-- {name: Farnam Street, site: https://fs.blog, feed: https://fs.blog/feed/, theme: idees, origin: Canada, line: "Modèles mentaux"}
-
-# 9. Sérendipité
-- {name: Courrier international, site: https://www.courrierinternational.com, theme: serendipite, origin: France, line: "Presse mondiale traduite"}
-- {name: The Browser, site: https://thebrowser.com, theme: serendipite, origin: Royaume-Uni, line: "Curation"}
-- {name: Longreads, site: https://longreads.com, feed: https://longreads.com/feed/, theme: serendipite, origin: États-Unis, line: "Curation"}
-- {name: Nautilus, site: https://nautil.us, feed: https://nautil.us/feed/, theme: serendipite, origin: États-Unis, line: "Vulgarisation"}
-- {name: Atlas Obscura, site: https://www.atlasobscura.com, theme: serendipite, origin: États-Unis, line: "Curiosités"}
-- {name: The Public Domain Review, site: https://publicdomainreview.org, theme: serendipite, origin: Royaume-Uni, line: "Culturel"}
-- {name: Wikipédia (article du jour), site: https://en.wikipedia.org, feed: "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", theme: serendipite, origin: International, line: "Encyclopédique"}
-- {name: Colossal, site: https://www.thisiscolossal.com, feed: https://www.thisiscolossal.com/feed/, theme: serendipite, origin: États-Unis, line: "Art et artisanat"}
-- {name: Dezeen, site: https://www.dezeen.com, feed: https://www.dezeen.com/feed/, theme: serendipite, origin: Royaume-Uni, line: "Design et architecture"}
-- {name: Open Culture, site: https://www.openculture.com, feed: https://www.openculture.com/feed, theme: serendipite, origin: États-Unis, line: "Culture et savoirs"}
-- {name: The Marginalian, site: https://www.themarginalian.org, feed: https://www.themarginalian.org/feed/, theme: serendipite, origin: États-Unis, line: "Littérature, philosophie, science"}
+# 10. Régulation et industrie
+- {name: Commission européenne (IA), site: https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence, theme: industrie, origin: UE, line: "Officiel, AI Act", state: true}
+- {name: CNIL, site: https://www.cnil.fr, theme: industrie, origin: France, line: "Officiel, données personnelles", state: true}
