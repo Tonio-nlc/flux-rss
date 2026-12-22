@@ -5,17 +5,7 @@ Chaque matin, ce repo :
 1. lit les flux de toutes les sources de `sources.yaml` (labos, notes de version, praticiens, communautés, médias tech) ;
 2. regroupe les articles par nouveauté et les note de 1 à 5 selon leur impact ;
 3. écrit une fiche pour chaque nouveauté à fort impact : ce qui est nouveau, comment s'en servir, premiers retours, limites, angle vidéo, fiabilité ;
-4. publie les fiches dans `feed.xml`, un flux RSS que tu lis dans Inoreader, et les archive dans `digests/`.
-
-## Lire dans Inoreader
-
-Dans Inoreader, ajoute un abonnement avec cette adresse :
-
-`https://tonio-nlc.github.io/flux-rss/feed.xml`
-
-(GitHub Pages doit être activé : Settings → Pages → Deploy from a branch → main → / (root) → Save.)
-
-(Le repo doit être public pour qu'Inoreader puisse lire le flux. Tes clés restent privées dans les secrets.)
+4. publie le tout sur le site https://tonio-nlc.github.io/flux-rss/ (et dans `feed.xml`), et l'archive dans `digests/`.
 
 ## Ajouter ou supprimer une source (depuis le téléphone)
 
