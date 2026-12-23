@@ -7,7 +7,8 @@
 #  SUPPRIMER une source : efface la ligne (ou mets un # devant).
 #  METTRE EN PAUSE : ajoute  active: false
 #
-#  theme : modeles | outils | local | agents | creatif | usages | recherche | industrie
+#  theme : modeles | outils | local | agents | dev | image_video | musique | business | finance |
+#          usages | recherche | industrie
 #  line  : type de source (sert à juger la fiabilité et à croiser les angles)
 #  state : true pour une source intéressée (annonce officielle d'un labo ou d'un éditeur) :
 #          ses chiffres sont présentés comme des affirmations, jamais comme des faits vérifiés.
@@ -59,15 +60,15 @@ sources:
 - {name: Model Context Protocol (blog), site: https://blog.modelcontextprotocol.io, theme: agents, origin: International, line: "Standard ouvert, annonce officielle", state: true}
 - {name: LangChain (blog), site: https://blog.langchain.com, theme: agents, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
 - {name: n8n (blog), site: https://blog.n8n.io, theme: agents, origin: Allemagne, line: "Automatisation, annonce officielle", state: true}
-- {name: Cursor (changelog), site: https://cursor.com/changelog, theme: agents, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
-- {name: GitHub Blog (IA), site: https://github.blog/ai-and-ml/, feed: https://github.blog/ai-and-ml/feed/, theme: agents, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
+- {name: Cursor (changelog), site: https://cursor.com/changelog, theme: dev, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
+- {name: GitHub Blog (IA), site: https://github.blog/ai-and-ml/, feed: https://github.blog/ai-and-ml/feed/, theme: dev, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
 
-# 6. Création : image, vidéo, audio
-- {name: r/StableDiffusion, site: https://www.reddit.com/r/StableDiffusion/, feed: "https://old.reddit.com/r/StableDiffusion/top/.rss?t=day", theme: creatif, origin: International, line: "Communauté, premiers retours"}
-- {name: ComfyUI (versions), site: https://github.com/comfyanonymous/ComfyUI, feed: https://github.com/comfyanonymous/ComfyUI/releases.atom, theme: creatif, origin: International, line: "Open source, notes de version"}
-- {name: Black Forest Labs, site: https://bfl.ai/blog, theme: creatif, origin: Allemagne, line: "Labo image, annonce officielle", state: true}
-- {name: Runway, site: https://runwayml.com/news, theme: creatif, origin: États-Unis, line: "Vidéo IA, annonce officielle", state: true}
-- {name: ElevenLabs, site: https://elevenlabs.io/blog, theme: creatif, origin: États-Unis / Pologne, line: "Audio IA, annonce officielle", state: true}
+# 6. Image, vidéo et audio
+- {name: r/StableDiffusion, site: https://www.reddit.com/r/StableDiffusion/, feed: "https://old.reddit.com/r/StableDiffusion/top/.rss?t=day", theme: image_video, origin: International, line: "Communauté, premiers retours"}
+- {name: ComfyUI (versions), site: https://github.com/comfyanonymous/ComfyUI, feed: https://github.com/comfyanonymous/ComfyUI/releases.atom, theme: image_video, origin: International, line: "Open source, notes de version"}
+- {name: Black Forest Labs, site: https://bfl.ai/blog, theme: image_video, origin: Allemagne, line: "Labo image, annonce officielle", state: true}
+- {name: Runway, site: https://runwayml.com/news, theme: image_video, origin: États-Unis, line: "Vidéo IA, annonce officielle", state: true}
+- {name: ElevenLabs, site: https://elevenlabs.io/blog, theme: musique, origin: États-Unis / Pologne, line: "Audio IA, annonce officielle", state: true}
 
 # 7. Médias tech (recoupement, réactions, enquêtes)
 - {name: The Verge (IA), site: https://www.theverge.com/ai-artificial-intelligence, feed: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml, theme: outils, origin: États-Unis, line: "Média tech grand public"}
@@ -94,3 +95,59 @@ sources:
 # 10. Régulation et industrie
 - {name: Commission européenne (IA), site: https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence, theme: industrie, origin: UE, line: "Officiel, AI Act", state: true}
 - {name: CNIL, site: https://www.cnil.fr, theme: industrie, origin: France, line: "Officiel, données personnelles", state: true}
+
+# 11. SaaS et dev : IDE, assistants de code, app builders (notes de version = première main)
+- {name: Claude Code (versions), site: https://github.com/anthropics/claude-code, feed: https://github.com/anthropics/claude-code/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
+- {name: OpenAI Codex (versions), site: https://github.com/openai/codex, feed: https://github.com/openai/codex/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
+- {name: Gemini CLI (versions), site: https://github.com/google-gemini/gemini-cli, feed: https://github.com/google-gemini/gemini-cli/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
+- {name: Windsurf (changelog), site: https://windsurf.com/changelog, theme: dev, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
+- {name: Zed (blog), site: https://zed.dev/blog, theme: dev, origin: États-Unis, line: "Éditeur de code, officiel", state: true}
+- {name: Replit (blog), site: https://blog.replit.com, theme: dev, origin: États-Unis, line: "App builder, officiel", state: true}
+- {name: Lovable (blog), site: https://lovable.dev/blog, theme: dev, origin: Suède, line: "App builder, officiel", state: true}
+- {name: Bolt / StackBlitz (blog), site: https://blog.stackblitz.com, theme: dev, origin: États-Unis, line: "App builder, officiel", state: true}
+- {name: Vercel (changelog), site: https://vercel.com/changelog, theme: dev, origin: États-Unis, line: "Plateforme, officiel", state: true}
+- {name: Supabase (blog), site: https://supabase.com/blog, theme: dev, origin: Singapour / international, line: "Plateforme, officiel", state: true}
+- {name: The Pragmatic Engineer, site: https://newsletter.pragmaticengineer.com, feed: https://newsletter.pragmaticengineer.com/feed, theme: dev, origin: Pays-Bas, line: "Analyste, ingénierie logicielle"}
+
+# 12. Agents et automatisation (en plus de MCP, LangChain, n8n)
+- {name: Zapier (blog), site: https://zapier.com/blog/, theme: agents, origin: États-Unis, line: "Automatisation, officiel", state: true}
+- {name: Make (blog), site: https://www.make.com/en/blog, theme: agents, origin: République tchèque, line: "Automatisation, officiel", state: true}
+- {name: CrewAI (blog), site: https://blog.crewai.com, theme: agents, origin: États-Unis, line: "Agents, officiel", state: true}
+- {name: Cole Medin (YouTube), site: https://www.youtube.com/@ColeMedin, theme: agents, origin: États-Unis, line: "Créateur, tutos agents et n8n"}
+
+# 13. Image et vidéo (en plus de ComfyUI, BFL, Runway)
+- {name: Midjourney (mises à jour), site: https://updates.midjourney.com, theme: image_video, origin: États-Unis, line: "Image, officiel", state: true}
+- {name: Stability AI, site: https://stability.ai/news, theme: image_video, origin: Royaume-Uni, line: "Image et vidéo, officiel", state: true}
+- {name: Luma AI, site: https://lumalabs.ai/blog, theme: image_video, origin: États-Unis, line: "Vidéo, officiel", state: true}
+- {name: fal.ai (blog), site: https://blog.fal.ai, theme: image_video, origin: États-Unis, line: "Hébergeur de modèles, nouveautés rapides"}
+- {name: Replicate (blog), site: https://replicate.com/blog, theme: image_video, origin: États-Unis, line: "Hébergeur de modèles, nouveautés rapides"}
+- {name: Curious Refuge, site: https://curiousrefuge.com/blog, theme: image_video, origin: États-Unis, line: "Cinéma IA, pédagogique"}
+- {name: Theoretically Media (YouTube), site: https://www.youtube.com/@TheoreticallyMedia, theme: image_video, origin: États-Unis, line: "Créateur, tests d'outils vidéo"}
+- {name: Olivio Sarikas (YouTube), site: https://www.youtube.com/@OlivioSarikas, theme: image_video, origin: Allemagne, line: "Créateur, tutos ComfyUI"}
+
+# 14. Musique et audio
+- {name: Suno (blog), site: https://suno.com/blog, theme: musique, origin: États-Unis, line: "Génération musicale, officiel", state: true}
+- {name: Udio (blog), site: https://www.udio.com/blog, theme: musique, origin: États-Unis, line: "Génération musicale, officiel", state: true}
+- {name: Music Business Worldwide, site: https://www.musicbusinessworldwide.com, feed: https://www.musicbusinessworldwide.com/feed/, theme: musique, origin: Royaume-Uni, line: "Média industrie musicale (droits, accords)"}
+- {name: Music Ally, site: https://musically.com, feed: https://musically.com/feed/, theme: musique, origin: Royaume-Uni, line: "Média musique et tech"}
+- {name: CDM (Create Digital Music), site: https://cdm.link, feed: https://cdm.link/feed/, theme: musique, origin: Allemagne, line: "Média production musicale"}
+
+# 15. Business : e-commerce, publicité, growth, design, branding
+- {name: Shopify (news), site: https://www.shopify.com/news, theme: business, origin: Canada, line: "E-commerce, officiel", state: true}
+- {name: Modern Retail, site: https://www.modernretail.co, feed: https://www.modernretail.co/feed/, theme: business, origin: États-Unis, line: "Média e-commerce et retail"}
+- {name: Practical Ecommerce, site: https://www.practicalecommerce.com, feed: https://www.practicalecommerce.com/feed, theme: business, origin: États-Unis, line: "Média e-commerce pratique"}
+- {name: Google Ads & Commerce (blog), site: https://blog.google/products/ads-commerce/, feed: https://blog.google/products/ads-commerce/rss/, theme: business, origin: États-Unis, line: "Publicité, officiel", state: true}
+- {name: Search Engine Land, site: https://searchengineland.com, feed: https://searchengineland.com/feed, theme: business, origin: États-Unis, line: "Média SEO et publicité"}
+- {name: Search Engine Roundtable, site: https://www.seroundtable.com, feed: https://www.seroundtable.com/feed, theme: business, origin: États-Unis, line: "Changements Google au jour le jour"}
+- {name: Social Media Today, site: https://www.socialmediatoday.com, theme: business, origin: États-Unis, line: "Média réseaux sociaux et publicité"}
+- {name: Digiday, site: https://digiday.com, feed: https://digiday.com/feed/, theme: business, origin: États-Unis, line: "Média publicité et médias"}
+- {name: Lenny's Newsletter, site: https://www.lennysnewsletter.com, feed: https://www.lennysnewsletter.com/feed, theme: business, origin: États-Unis, line: "Produit et growth"}
+- {name: Figma (blog), site: https://www.figma.com/blog/, theme: business, origin: États-Unis, line: "Design, officiel", state: true}
+- {name: Canva (newsroom), site: https://www.canva.com/newsroom/news/, theme: business, origin: Australie, line: "Design, officiel", state: true}
+- {name: Creative Bloq, site: https://www.creativebloq.com, theme: business, origin: Royaume-Uni, line: "Média design et création"}
+
+# 16. Finance et IA
+- {name: Stripe (blog), site: https://stripe.com/blog, feed: https://stripe.com/blog/feed.rss, theme: finance, origin: États-Unis / Irlande, line: "Paiements, officiel", state: true}
+- {name: Finextra, site: https://www.finextra.com, theme: finance, origin: Royaume-Uni, line: "Média fintech et banque"}
+- {name: Fintech Brainfood, site: https://www.fintechbrainfood.com, feed: https://www.fintechbrainfood.com/feed, theme: finance, origin: Royaume-Uni, line: "Analyste fintech"}
+- {name: CNBC Tech, site: https://www.cnbc.com/technology/, feed: "https://www.cnbc.com/id/19854910/device/rss/rss.html", theme: finance, origin: États-Unis, line: "Média marchés et tech"}

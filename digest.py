@@ -32,9 +32,13 @@ THEME_LABELS = {
     "modeles": "Nouveaux modèles et labos",
     "outils": "Outils et produits",
     "local": "IA locale et open source",
-    "agents": "Agents, code et automatisation",
-    "creatif": "Création : image, vidéo, audio",
-    "usages": "Usages pro et business",
+    "agents": "Agents et automatisation",
+    "dev": "SaaS et dev : IDE, app builders, no-code",
+    "image_video": "Image et vidéo",
+    "musique": "Musique et audio",
+    "business": "Business : e-commerce, ads, growth, design, branding",
+    "finance": "Finance et IA",
+    "usages": "Usages pro",
     "recherche": "Recherche et techniques",
     "industrie": "Industrie, puces et régulation",
 }
@@ -360,9 +364,17 @@ tests indépendants, baisse de prix…).
 - Les notes de version (GitHub) ne valent 4 ou 5 que si elles ajoutent une fonction utile ou un \
 modèle important ; sinon 2.
 - Une simple vidéo YouTube qui reprend une info : note l'info elle-même, pas la vidéo.
+- Une info qui ne vient QUE d'une communauté (Reddit, forum) ou d'un créateur, sans source officielle ni \
+média ni test indépendant : 4 au maximum.
+- Les versions modifiées par la communauté pour supprimer les refus (« uncensored », « abliterated », \
+« unbound ») : 3 au maximum. Un modèle n'appartient à un labo que si le labo l'a publié lui-même.
+- Un modèle géant (plus de ~120 milliards de paramètres) n'est pas « utilisable en local » sur une \
+machine grand public : ne le présente pas ainsi.
 
 ÉTAPE 3 — POUR CHAQUE SUJET
-- "theme" : modeles, outils, local, agents, creatif, usages, recherche, industrie
+- "theme" : modeles, outils, local, agents, dev, image_video, musique, business, finance, usages, \
+recherche, industrie (business = e-commerce, publicité, growth, design et branding avec l'IA ; \
+finance = IA appliquée à l'investissement, la banque, la compta, et les mouvements de marché liés à l'IA)
 - "impact" : 1 à 5
 - "pourquoi" : une phrase qui dit ce que ça permet concrètement de faire ou de changer (vide si impact ≤ 2)
 - "resume" : une phrase factuelle
@@ -413,9 +425,21 @@ def save_recent(chosen):
     RECENT_FILE.write_text(json.dumps(new + old, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+COMMUNITY_MARKERS = ("communauté", "créateur")
+
+
+def is_community_only(topic):
+    return all(any(m in a["line"].lower() for m in COMMUNITY_MARKERS) for a in topic["articles"])
+
+
 def select(topics, cfg):
     """Classement global par impact. Les quotas par thème sont des plafonds, jamais des cases à remplir."""
     multi = set(cfg["multi_source_themes"])
+    for t in topics:
+        if is_community_only(t):
+            t["importance"] = min(t["importance"], 4)
+        if re.search(r"uncensor|abliterat|unbound|sans refus|jailbreak", t["title"], re.I):
+            t["importance"] = min(t["importance"], 3)
     seuils = cfg.get("importance_min", {})
     seuil_global = seuils.get("defaut", 4)
     for t in topics:
@@ -471,6 +495,9 @@ def enrich(topic, cfg):
             continue
         if any(x.split(".")[0] in src.lower().replace(" ", "") for x in excl):
             continue
+        fiables = [m.lower() for m in cfg.get("couverture_medias_fiables", [])]
+        if fiables and not any(m == src.lower() or m in src.lower() for m in fiables):
+            continue
         seen.add(src)
         extra.append(f"- {src} : {title}")
         if len(extra) >= cfg.get("couverture_complementaire", 10):
@@ -510,6 +537,18 @@ de version locale ») et dis où la trouver.
 et les angles, en nommant le média, sans inventer ce que dit l'article.
 - Tu peux t'appuyer sur des connaissances générales solides pour expliquer un concept technique, \
 jamais pour inventer une nouveauté.
+- Entre crochets, mets UNIQUEMENT les numéros des sources fournies ([1] à [N]). Jamais un nom de média, \
+jamais un numéro qui n'existe pas.
+- Aucune caractéristique matérielle (VRAM, carte graphique, RAM, vitesse) qui ne soit pas écrite dans les sources.
+- Pas de hype. Formules interdites : « révolutionne », « change la donne », « redéfinit les standards », \
+« incontournable », « la communauté s'enflamme », « game changer », « monstre », « ultime », \
+« brique majeure », « bluffant ». Décris, ne vends pas.
+- Fiabilité : « officiel » si l'éditeur l'annonce lui-même ; « confirmé » seulement si un média reconnu \
+ou un test indépendant parmi les sources numérotées le confirme ; « annonce communautaire non confirmée » \
+si ça ne vient que de Reddit, d'un forum ou d'un créateur ; « rumeur » sinon. Les titres de la couverture \
+complémentaire ne suffisent pas à confirmer.
+- Jamais d'angle vidéo qui consiste à contourner les protections d'un modèle, à pirater ou à enfreindre \
+les règles d'une plateforme.
 """
 
 FORMAT_LONG = """Longueur : 700 à 1000 mots. Structure :
@@ -526,6 +565,11 @@ nécessaire si les sources le donnent.
 semaine » ou « sujet qui reste d'actualité »).
 **Fiabilité** : officiel / confirmé par des tests indépendants / rumeur, en une ligne."""
 
+FORMAT_COURT = """Longueur : 80 à 180 mots, SANS intertitres sauf les deux derniers. Dis seulement ce que \
+disent les sources, en 2 à 4 phrases, puis :
+**À vérifier avant d'en parler** : ce qu'il faudrait confirmer (source officielle, test) et où regarder.
+**Fiabilité** : en une ligne."""
+
 FORMAT_MOYEN = """Longueur : 300 à 500 mots. Structure :
 **En bref** : 2 ou 3 phrases.
 **Ce qui est nouveau** : concrètement, avec ce qui est vérifié ou non.
@@ -538,18 +582,31 @@ FORMAT_MOYEN = """Longueur : 300 à 500 mots. Structure :
 def prepare(topic, cfg):
     """Récupère les textes et construit la consigne d'une fiche. Impact 5 = fiche longue, 4 = moyenne."""
     level = "long" if topic.get("importance", 4) >= cfg.get("fiche_longue_impact_min", 5) else "moyen"
-    n_max = cfg["max_articles_per_fiche"] if level == "long" else 4
+    n_max = cfg["max_articles_per_fiche"]
     arts = topic["articles"][:n_max]
     with ThreadPoolExecutor(max_workers=6) as ex:
         texts = list(ex.map(lambda a: fetch_text(a["link"], cfg["max_words_per_article"]), arts))
+    matiere = sum(len(t.split()) for t in texts)
+    if matiere < cfg.get("matiere_min_fiche_longue", 600) and level == "long":
+        level = "moyen"
+    if matiere < cfg.get("matiere_min_fiche", 200):
+        level = "court"
+    topic["_matiere"] = matiere
+    community = is_community_only(topic)
     blocks = []
     for i, (a, txt) in enumerate(zip(arts, texts), 1):
         tag = " · source intéressée" if a["state"] else ""
         body = txt if txt else f"(texte complet indisponible) {a['summary']}"
         blocks.append(f"[{i}] {a['source']} ({a['line']}{tag})\n"
                       f"Titre : {a['title']}\n{body}")
-    fmt = FORMAT_LONG if level == "long" else FORMAT_MOYEN
+    fmt = {"long": FORMAT_LONG, "moyen": FORMAT_MOYEN, "court": FORMAT_COURT}[level]
     note = ""
+    if level == "court":
+        note += ("\nATTENTION : les sources ne donnent presque que des titres. Écris UNIQUEMENT ce qu'ils "
+                 "disent, sans rien extrapoler ni compléter de mémoire.")
+    if community:
+        note += ("\nATTENTION : cette info ne vient que d'une communauté ou d'un créateur, sans confirmation "
+                 "officielle ni test indépendant. Fiabilité = « annonce communautaire non confirmée ».")
     if topic.get("pourquoi"):
         note += f"\nNote de la rédaction sur l'enjeu : {topic['pourquoi']}"
     topic["_arts"] = arts
@@ -559,6 +616,16 @@ def prepare(topic, cfg):
         note += "\n\nCouverture complémentaire (titres d'autres médias sur ce sujet) :\n" + "\n".join(extra)
     topic["_prompt"] = (f"Sujet : {topic['title']}\n\n{fmt}{note}\n\nSources "
                         "(numérotées pour cette fiche) :\n\n" + "\n\n---\n\n".join(blocks))
+
+
+def clean_citations(text, n):
+    """Supprime les références inventées : numéros hors liste et noms de médias entre crochets."""
+    def fix(m):
+        nums = [x for x in re.findall(r"\d+", m.group(1)) if 1 <= int(x) <= n]
+        return f"[{', '.join(nums)}]" if nums else ""
+    text = re.sub(r"\[((?:\d+\s*[,;]?\s*)+)\](?!\()", fix, text)
+    text = re.sub(r"\s?\[(?!\d)[^\]\n]{2,40}\](?!\()", "", text)
+    return re.sub(r" +([.,;:])", r"\1", text)
 
 
 def render(topic, text, extra=()):
@@ -577,6 +644,9 @@ def render(topic, text, extra=()):
     else:
         angle = f"*1 source · impact {topic['importance']}/5*\n\n"
     text = re.sub(r"^\s*={2,}.*?={2,}\s*$", "", text.strip(), flags=re.M).strip()
+    text = clean_citations(text, len(arts))
+    if topic.get("_level") == "court":
+        angle = angle.replace("*\n\n", " · à confirmer*\n\n")
     return f"### {topic['title']}\n\n{angle}{text}\n\n<small>\n\n{refs}\n\n</small>\n"
 
 
@@ -584,7 +654,7 @@ def write_fiches(topics, cfg):
     """Une fiche par appel : plus long, avec recherche web pour les sujets de fond."""
     with ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(lambda t: prepare(t, cfg), topics))
-    tokens = {"long": 9000, "moyen": 5000}
+    tokens = {"long": 9000, "moyen": 5000, "court": 1500}
     out = {}
     for k, t in enumerate(topics):
         search = cfg.get("recherche_web", False)

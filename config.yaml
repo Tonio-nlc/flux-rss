@@ -18,14 +18,18 @@ max_items_per_source: 12       # pour éviter qu'une source noie les autres
 
 # On ne garde que les nouveautés à fort impact, classées tous thèmes confondus.
 # Les quotas sont des PLAFONDS par thème, jamais des cases à remplir.
-max_fiches: 10
+max_fiches: 12
 quotas:
   modeles: 3
-  outils: 3
+  outils: 2
   local: 2
   agents: 2
-  creatif: 2
-  usages: 2
+  dev: 2
+  image_video: 2
+  musique: 1
+  business: 2
+  finance: 1
+  usages: 1
   recherche: 1
   industrie: 1
 
@@ -34,6 +38,11 @@ importance_min:
   defaut: 4
 # Impact à partir duquel la fiche est longue (700-1000 mots) ; en dessous : 300-500 mots
 fiche_longue_impact_min: 5
+# Longueur selon la matière réelle (mots de texte d'article récupérés) :
+# moins que ça = fiche moyenne au lieu de longue
+matiere_min_fiche_longue: 600
+# moins que ça = fiche courte marquée « à confirmer » (on n'écrit pas 800 mots sur un titre)
+matiere_min_fiche: 200
 
 # Brèves : les nouveautés notables (impact 3) en une ligne, en fin de veille
 max_breves: 15
@@ -57,11 +66,23 @@ couverture_complementaire: 10
 # Sites jamais utilisés (ex. fermes à contenu)
 medias_exclus: []
 
+# Couverture complémentaire : seuls ces médias peuvent être cités en renfort (nom tel qu'affiché
+# par Google Actualités). Les autres (blogs à référencement, fermes à contenu) sont ignorés.
+couverture_medias_fiables: [Reuters, Bloomberg, Financial Times, The Wall Street Journal, The New York Times,
+  The Verge, Ars Technica, TechCrunch, WIRED, Wired, VentureBeat, The Information, MIT Technology Review,
+  The Register, ZDNET, Engadget, Tom's Hardware, Tom's Guide, 9to5Mac, 9to5Google, MacRumors, Axios, Semafor,
+  CNBC, Business Insider, Fortune, Forbes, The Decoder, IEEE Spectrum, Nature, Science, New Scientist,
+  Hugging Face, GitHub, Simon Willison, Les Numériques, Numerama, Frandroid, Next, 01net, Le Monde Informatique,
+  Siècle Digital, BFM, Korben, Les Echos, Journal du Geek, Music Business Worldwide, Music Ally, Billboard,
+  Search Engine Land, Search Engine Journal, Modern Retail, Digiday, Adweek, Marketing Brew, Finextra,
+  American Banker, The Block, CoinDesk]
+
 # Sert à choisir et noter les nouveautés. Écris-le comme tu veux.
 # (Ce fichier est public : n'y mets rien de personnel.)
 profil_lecteur: |
   Créateur de vidéos francophone sur l'IA, pour un public de passionnés tech et de professionnels
-  ou entrepreneurs. Veut être en avance sur les nouveaux modèles (fermés et ouverts), les outils
+  ou entrepreneurs. Couvre aussi l'IA appliquée : e-commerce, publicité et growth, design et branding,
+  musique (génération, voix), image et vidéo, création de SaaS (IDE, app builders, no-code), finance. Veut être en avance sur les nouveaux modèles (fermés et ouverts), les outils
   utilisables au quotidien, l'IA locale (Ollama, LM Studio, llama.cpp, MLX, quantisation, matériel
   grand public), les agents et l'automatisation (MCP, n8n, assistants de code), la création
   (image, vidéo, voix), et les usages qui font gagner du temps ou de l'argent.
