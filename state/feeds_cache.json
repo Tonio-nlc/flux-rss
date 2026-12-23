@@ -44,5 +44,19 @@
  "Voyages Pirates": "https://www.voyagespirates.fr/feed",
  "Fly4free": "https://www.fly4free.com/feed/",
  "Inserm": "https://www.inserm.fr/feed",
- "Semafor": "https://www.semafor.com/rss.xml"
+ "Semafor": "https://www.semafor.com/rss.xml",
+ "Google DeepMind": "https://deepmind.google/discover/blog/feed",
+ "Mistral AI": "https://mistral.ai/news/rss",
+ "Qwen (Alibaba)": "https://qwenlm.github.io/blog/index.xml",
+ "Epoch AI": "https://epoch.ai/atom.xml",
+ "Every (Chain of Thought)": "https://every.to/chain-of-thought/feed",
+ "Model Context Protocol (blog)": "https://blog.modelcontextprotocol.io/index.xml",
+ "LangChain (blog)": "https://blog.langchain.com/rss.xml",
+ "n8n (blog)": "https://blog.n8n.io/rss/",
+ "Cursor (changelog)": "https://cursor.com/changelog/rss.xml",
+ "ElevenLabs": "https://elevenlabs.io/blog/rss.xml",
+ "IEEE Spectrum (IA)": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+ "SemiAnalysis": "https://semianalysis.com/feed/",
+ "ActuIA": "https://www.actuia.com/feed/",
+ "CNIL": "https://www.cnil.fr/rss"
 }

@@ -1,5 +1,253 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Flux intelligent</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Digest critique multi-sources</description><language>fr</language>
+<rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>Nouveaux modèles et labos · Anthropic Claude Opus 5.6 &amp; Sonnet 5.6</title><link>https://news.google.com/rss/articles/CBMimAFBVV95cUxNTHdQdmxfajU1MF9rYlF6V3BOR2JWZEpiX2dGMkFCTTF3cm5Zal9lakJwTlc1aFJ6TFhSNEhUenljNERmeURnUGZvd2RJNUxxaEJ2Znkxcjk2OFBjRmJ1V1hjXzVlZEFJaGF2LXlQb3hsX2lpNmdBanZ2WHM0bUk3bE5DVVljUjdvZW1fM1k1WlhUXzRnNElNcw?oc=5</link><guid isPermaLink="false">2026-12-23-c96aa136b06a</guid><pubDate>Wed, 23 Dec 2026 07:08:09 +0000</pubDate><description><![CDATA[<p><em>3 sources · impact 5/5</em></p>
+<p><strong>En bref</strong><br />
+Anthropic lance ses nouveaux modèles phares, Claude Opus 5.6 et Claude Sonnet 5.6, le même jour que les annonces de ses concurrents [Yahoo Finance]. Ces versions redéfinissent les standards en matière de raisonnement et de code, avec une intégration immédiate dans les écosystèmes de développement majeurs. C'est une mise à jour incontournable pour automatiser tes workflows techniques et booster ta productivité.</p>
+<p><strong>Ce qui est nouveau</strong><br />
+Selon l'annonce d'Anthropic, ces modèles apportent des gains majeurs, notamment en matière de capacités de « computer use » signalées par Visual Studio Magazine. D'après le System Card analysé par Zvi Mowshowitz [6], des mesures de sécurité strictes ont été implémentées, incluant des limites sur les compétences de piratage de Claude Opus 5.6 d'après Help Net Security. </p>
+<p>Du côté des comparatifs indépendants, Artificial Analysis positionne ces nouveautés face à différents acteurs du marché : Claude Sonnet 5.6 est comparé à Nova 2.0 Pro Preview [1] ainsi qu'à Gemini 4 Carbon [3], tandis que Claude Opus 5.6 est évalué face à NVIDIA Nemotron 3 Nano 30B A3B [2] et GLM-5.4 [4]. Les chiffres précis de performance pure dépendent des benchmarks de chaque plateforme, mais le positionnement vise clairement le sommet des modèles de pointe.</p>
+<p><strong>Disponibilité et prix</strong><br />
+Les modèles Claude Opus 5.6 et Claude Sonnet 5.6 sont disponibles dès maintenant via plusieurs canaux officiels :
+- Directement sur l'API et les plateformes d'Anthropic.
+- Sur Amazon Web Services (AWS), selon l'annonce d'Amazon Web Services.
+- Intégrés dans la plateforme GitLab Duo Agent Platform, d'après GitLab.
+- Accessibles dans GitHub Copilot, relayé par The GitHub Blog.
+- Dans VS Code avec des gains notables sur le « computer use » [Visual Studio Magazine].
+- Côté outils de praticiens, l'outil <code>llm-anthropic</code> (version 0.32) intègre ces modèles depuis le 22 décembre 2026, sous réserve qu'Anthropic autorise leur accès, comme le note Simon Willison [5].</p>
+<p>Les prix exacts par million de tokens ne sont pas détaillés dans les sources fournies ; il faut consulter directement la grille tarifaire d'Anthropic ou de tes cloud providers (AWS). S'agissant de modèles propriétaires distribués en API, il n'y a pas de version locale open source à télécharger.</p>
+<p><strong>Comment t'en servir</strong><br />
+Pour exploiter ces nouveautés dès aujourd'hui dans tes projets :
+1. Active les nouveaux modèles dans ton IDE de prédilection (VS Code via les extensions compatibles ou GitHub Copilot).
+2. Mets à jour tes intégrations CLI ou tes scripts Python, à l'image du package de Simon Willison si tu passes par la ligne de commande [5].
+3. Ajuste tes prompts en suivant le nouveau guide de prompt engineering publié par Anthropic, décortiqué par The Decoder.</p>
+<p>Cas d'usage précis :
+- Pour le pro ou l'entrepreneur : déléguer des tâches complexes d'architecture logicielle et d'automatisation de bureau grâce aux progrès du « computer use » dans VS Code [Visual Studio Magazine].
+- Pour le passionné de tech : tester les limites du raisonnement logique et du codage autonome en branchant les modèles sur tes agents de développement via GitLab Duo [GitLab] ou GitHub [The GitHub Blog].</p>
+<p><strong>Premiers retours</strong><br />
+Les réactions médiatiques soulignent une concurrence frontale, l'annonce coïncidant avec celle d'OpenAI selon CNBC et Yahoo Finance. Les analyses de sécurité, comme celles de Zvi Mowshowitz sur le System Card [6], montrent qu'Anthropic encadre étroitement les usages sensibles (notamment le piratage, tel que rapporté par Help Net Security). Pour ce qui est des benchmarks détaillés de latence et de coût par token, il faut se référer aux tableaux de bord continus d'Artificial Analysis [1, 2, 3, 4].</p>
+<p><strong>Limites et pièges</strong><br />
+L'utilisation de ces modèles repose entièrement sur le cloud et les infrastructures des partenaires (AWS, plateformes de dev), ce qui implique une dépendance vis-à-vis des conditions de service d'Anthropic. Des barrières de sécurité strictes (« guardrails ») limitent certaines actions offensives ou de code jugées à risque, comme le note Help Net Security. Enfin, les coûts d'API pour des volumes massifs de requêtes sur des modèles de cette envergure nécessitent une surveillance étroite de ta consommation.</p>
+<p><strong>Angle vidéo</strong><br />
+Idées de titres pour ta chaîne :
+- J'ai testé Claude 5.6 : Le nouveau roi du code et de l'IA ?
+- Claude Opus 5.6 &amp; Sonnet 5.6 : Enfin le fossé creusé avec la concurrence ?
+- Comment utiliser les nouveaux Claude 5.6 dans ton workflow de dev dès aujourd'hui.</p>
+<p>Accroche : « Anthropic sort Claude 5.6 en plein boum des annonces de fin d'année. Est-ce que ces modèles surpassent vraiment tout ce qu'on connaît en matière de code et d'agentique ? On vérifie tout de suite. »
+Démo à filmer : Une session en direct dans VS Code ou GitHub Copilot montrant une tâche complexe de « computer use » ou de refactoring massif de code, comparée aux versions précédentes.
+Urgence : À faire cette semaine pour tester l'impact de ces nouveaux modèles sur tes propres cas d'usage avant la démocratisation massive des tutoriels.</p>
+<p><strong>Fiabilité</strong><br />
+Annonces officielles confirmées par les éditeurs et intégrateurs (Anthropic, AWS, GitLab, GitHub), et évaluées par des benchmarks indépendants en cours (Artificial Analysis) et des retours de praticiens (Simon Willison, Zvi Mowshowitz).</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNTHdQdmxfajU1MF9rYlF6V3BOR2JWZEpiX2dGMkFCTTF3cm5Zal9lakJwTlc1aFJ6TFhSNEhUenljNERmeURnUGZvd2RJNUxxaEJ2Znkxcjk2OFBjRmJ1V1hjXzVlZEFJaGF2LXlQb3hsX2lpNmdBanZ2WHM0bUk3bE5DVVljUjdvZW1fM1k1WlhUXzRnNElNcw?oc=5">Artificial Analysis — Claude Sonnet 5.6 vs. Nova 2.0 Pro Preview – Vergleich von Intelligenz, Leistung und Preis der Veröffentlichungen - Artificial Analysis</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQQ2VSamlMU3FKMlZTZjBEWXNJbWVkbEtuaGFmTjVrRVVQcW10NjU1cXk3cjVHOUhyV0RBVEhOZGgxUHNzbUdCWmVtTTZRV3pzWUNUZ2hldV9qZTJKS0tzWFNUZ0s2OTh6ZU9xcmg3S21XNlcwWndLRjZJZl9GRlIweEFlOE9mUUdtUERHdEcxMXJiQXZiSTh5X0xGVXgtYnFNRWtB?oc=5">Artificial Analysis — Claude Opus 5.6 vs. NVIDIA Nemotron 3 Nano 30B A3B：リリースの知能・性能・料金の比較 - Artificial Analysis</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPbTNKaVQ4S1lsckY3NHlDLUFFZzFwSUJFeWNHSjBkUTNhRV9xNWN3d0owZ0lLMXpjNVlTRUtqenZSbmhPUGVWbTVoWl9sX3Y2N1pVZmF6MDkzbkFJSjJYMmVEajBPbjhQYUIyaFU4Y2RkWmJ4VFBxYVk3dmN0Q0N0M1ljUU9wYzhhaEsydTM0cTNEQQ?oc=5">Artificial Analysis — Claude Sonnet 5.6 vs. Gemini 4 Carbon：リリースの知能・性能・料金の比較 - Artificial Analysis</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOS2JrakF2ZEM1U0NGaHZ5V3NQQlVSTmU4eXlyMm5HaENEMzJyXzdCQk13SWJLWV8xOWU3b3NxWTlVd1pncmYtd2F0NGU4eHFESHRvLWtvdk1MMmRmOEtwU1JHMlp4LWFfZ1BUbnFxOEFjcnZiRi1KSUdkNWRTRF8wNTg2NVk?oc=5">Artificial Analysis — Claude Opus 5.6 vs. GLM-5.4：リリースの知能・性能・料金の比較 - Artificial Analysis</a></li>
+<li><a href="https://simonwillison.net/2026/Dec/22/llm-anthropic/">Simon Willison — llm-anthropic 0.32</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1PelV3a3Q2LUhSbjhhUVA4czBMODdSN1h6a3gxekFIWllJazhISWc5N3I5a1pORzMwekNMRUpGdTdoMkJRZlctMFhxQ0FwMG5fNWxxbzNtS1BnZzFHRTZYZzYxR3NGZHdNYklQT0lDWQ?oc=5">Don't Worry About the Vase (Zvi) — Claude Opus 5.6 and Sonnet 5.6: The System Card - Don't Worry About the Vase | Zvi Mowshowitz</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Outils et produits · OpenRouter 'Verified ZDR'</title><link>https://openrouter.ai/blog/announcements/verified-zdr/</link><guid isPermaLink="false">2026-12-23-036fba410933</guid><pubDate>Wed, 23 Dec 2026 07:07:09 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+OpenRouter lance « Verified ZDR », un nouveau niveau de Zero Data Retention (ZDR) pour ses appels API [1]. Cette option garantit aux développeurs et professionnels que leurs données ne sont pas conservées par les fournisseurs d'inférence [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Jusqu'ici, les fournisseurs d'inférence signaient des accords ZDR de bonne foi, sans garantie technique sur ce que font réellement leurs serveurs [1]. Avec Verified ZDR, OpenRouter ajoute des exigences vérifiées et affiche clairement les critères validés pour chaque point de terminaison [1]. 
+Pour obtenir ce label, les fournisseurs doivent soit passer un audit de sécurité indépendant tous les trimestres (comme Modal, premier qualifié), soit satisfaire aux évaluations de Stripe (comme Google Vertex, Amazon Bedrock et OpenAI) [1]. OpenRouter complète ces audits par des tests continus de type <em>canary</em> et <em>fingerprinting</em> [1]. Le système couvre 127 modèles dès son lancement [1]. </p>
+<p><strong>Comment t'en servir</strong>
+- Active l'option Verified ZDR dans les paramètres de routage d'OpenRouter pour filtrer tes requêtes.
+- Cas d'usage 1 : Traitement de données médicales ou financières sensibles en entreprise via l'API, sans risque de fuite dans les logs des fournisseurs.
+- Cas d'usage 2 : Utilisation de modèles open source ou propriétaires sans autoriser l'entraînement sur tes prompts.
+<em>Note technique : prix non communiqué, à vérifier directement sur la plateforme OpenRouter.</em></p>
+<p><strong>Limites</strong>
+Un audit reste une photographie à un instant T, même s'il est renouvelé tous les trimestres [1]. De plus, les grands acteurs cloud (Vertex, Bedrock, OpenAI) ne s'ouvrent pas aux audits externes directs et passent par l'évaluation des fournisseurs de Stripe [1]. </p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Annoncé par OpenRouter et confirmé par plusieurs médias tech [1, Emergent, remio].</p>
+<p><small></p>
+<ol>
+<li><a href="https://openrouter.ai/blog/announcements/verified-zdr/">Hacker News (150+ points) — OpenRouter Introduces "Verified ZDR"</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Outils et produits · Cognition amène Devin sur iOS</title><link>https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/</link><guid isPermaLink="false">2026-12-23-959d6c0cb697</guid><pubDate>Wed, 23 Dec 2026 07:06:09 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Cognition porte son agent de code Devin sur iOS avec une application pour iPhone et iPad [1]. Côté presse, <em>TechCrunch</em> et <em>TechGig</em> soulignent l'accès mobile, tandis que <em>AI Weekly</em> précise le tarif de la formule Pro sur l'App Store [1]. Cet outil permet de piloter et valider ses projets sans ouvrir son ordinateur [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce de Cognition, l'application iOS officielle est désormais disponible sur l'App Store après une phase de bêta sur liste d'attente [1]. L'agent s'exécute dans le cloud et continue de travailler en arrière-plan même si tu fermes l'application [1]. Tu reçois des notifications push dès que l'agent a besoin de ton input [1]. L'interface intègre une section « Needs » pour centraliser les décisions et les Pull Requests (PR) à valider, ainsi que des sessions vocales en direct pour parler à l'assistant en mains libres [1]. L'application propose aussi un canal de discussion avec des bots permanents — l'entreprise affirmant d'ailleurs qu'un bot de Devin a servi à concevoir sa propre application Android [1]. </p>
+<p><strong>Comment t'en servir</strong>
+Télécharge l'application gratuitement sur l'App Store [1]. Pour l'utiliser, il faut souscrire un abonnement payant via des achats intégrés : la formule Pro est affichée à 25,99 $ par mois et la formule Max à 259,99 $ par mois (des tarifs légèrement supérieurs au site web pour couvrir les frais de l'App Store) [1]. 
+Cas d'usage 1 : Lancer une tâche de correction de bug simple depuis les transports en commun et dicter tes instructions en vocal.
+Cas d'usage 2 : Recevoir une notification push pour valider, relire et fusionner une PR directement depuis ton iPhone pendant une pause.</p>
+<p><strong>Limites</strong>
+L'application dépend d'une connexion cloud et d'un abonnement payant distinct. Les performances réelles de l'IA sur des tâches de code complexes en conditions nomades restent à éprouver par des tests indépendants, hors des déclarations de l'éditeur.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel / confirmé par le lancement sur l'App Store [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch (IA) — Cognition brings its AI coding agent Devin to iPhone and iPad</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Outils et produits · GPT-6.2 Cyber : Détection et exploitation de failles</title><link>https://korben.info/openai-gpt-6-2-cyber-binaires.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal</link><guid isPermaLink="false">2026-12-23-ebd1554d6540</guid><pubDate>Wed, 23 Dec 2026 07:05:09 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+OpenAI a lancé GPT-6.2 Cyber, un modèle spécialisé capable de trouver, d'exploiter et de corriger des failles de sécurité à partir d'un simple logiciel compilé, sans avoir besoin du code source [1]. Selon l'annonce de l'entreprise, il atteint 93,3 % de réussite sur le test Binary ExploitBench en comparant deux versions d'un binaire [1]. </p>
+<p><strong>Ce qui est nouveau</strong>
+D'après la documentation officielle relayée par Korben, le bond en avant est massif face au précédent GPT-6 Cyber (qui plafonnait à 21,7 % sur le même test) [1]. Le modèle analyse les différences entre une version vulnérable et une version corrigée pour reconstituer l'exploit [1]. Les médias spécialisés rapportent qu'il peut réaliser du "vibe hacking" pour briser le firmware d'un routeur avec une intervention humaine minime. </p>
+<p>Attention toutefois : ces chiffres proviennent uniquement des données communiquées par OpenAI. Il faudra attendre des audits et des tests indépendants pour confirmer ces performances en conditions réelles [1]. </p>
+<p><strong>Comment t'en servir</strong>
+Pour l'instant, l'accès au modèle est strictement restreint. Il est réservé aux organisations admises dans le palier Red de l'offre Daybreak d'OpenAI, et nécessite en plus une validation de sécurité supplémentaire [1]. Si tu y as accès, l'usage mis en avant consiste à soumettre deux versions d'un binaire pour auditer la robustesse d'un correctif avant son déploiement, ou à tester la sécurité de vieux matériels abandonnés par leurs fabricants [1]. </p>
+<p>Note de la rédaction sur l'enjeu : C'est un outil de pointe conçu pour les experts en cybersécurité afin d'auditer automatiquement les correctifs de code binaire.</p>
+<p><strong>Limites</strong>
+Le modèle complet n'est pas accessible au grand public [1]. De plus, les scores affichés reposent sur une source intéressée (OpenAI) [1]. Même si des indices montrent que le modèle généraliste GPT-6.3 Astra dépasse aussi les 90 % sur le même test, ce dernier oppose encore des refus stricts sur certaines tâches offensives [1]. </p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Annoncé par l'éditeur / Chiffres non vérifiés indépendamment [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://korben.info/openai-gpt-6-2-cyber-binaires.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal">Korben — GPT-6.2 Cyber retrouve les failles corrigées</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Mistral 5 Flash &amp; Nano Unbound</title><link>https://news.google.com/rss/articles/CBMipAFBVV95cUxPR2xIamxRUjlrMi15N2RUOVVmc09hdS1FUzZISDZIY2Y0b3Fnd01FbVp3bW9ubVZrR2p3b2ZZUmlybHZTT24xdF9zenpKamg0U2pNakRKYlZ3S1hsWnp1bkxBekt6Zi1rZkttT0w0MWY0eEZTYzJzdjZhYWdWTEtqQV9oR2ZiUk02SDRFNFByTnFlQ2pvRGQtWXpUVVd4YU1PN2NCeg?oc=5</link><guid isPermaLink="false">2026-12-23-26f25030e6a3</guid><pubDate>Wed, 23 Dec 2026 07:04:09 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 5/5</em></p>
+<p><strong>En bref</strong>
+La communauté de l'IA open source annonce la sortie non officielle de Mistral 5 Flash (422B) et Nano (95B) Unbound, des versions modifiées conçues pour maximiser l'utilité tout en éliminant les refus [1]. Ces modèles se distinguent par une disponibilité immédiate au format GGUF et un support natif pour l'accélération Basalt dès leur sortie [1]. C'est une avancée notable pour les utilisateurs cherchant à faire tourner des architectures massives en local avec un contrôle total.</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon les informations partagées sur r/LocalLLaMA, ces versions "Unbound" de Mistral 5 Flash (422B) et Nano (95B) apportent des modifications structurelles importantes par rapport aux modèles de base [1]. </p>
+<p>Ce qui change par rapport à l'existant :
+- <strong>Suppression des barrières :</strong> Ces variantes "ablitérées" (dont les filtres de refus ont été neutralisés) visent à offrir une obéissance maximale aux instructions de l'utilisateur [1].
+- <strong>Classement sur UnboundBench :</strong> D'après les annonces de la communauté, les deux modèles se positionnent à la première place combinant taux de refus minimal et utilité sur le benchmark spécifique UnboundBench, devançant les autres versions modifiées du marché [1].
+- <strong>Écosystème :</strong> Ils intègrent un support Day 1 pour le format GGUF et l'architecture Basalt [1].</p>
+<p>Ce qui reste à vérifier : les méthodologies exactes d'évaluation derrière UnboundBench et la stabilité réelle de ces mastodontes de 95B et 422B en conditions de production prolongées.</p>
+<p><strong>Disponibilité et prix</strong>
+Ces modèles sont disponibles dès maintenant pour la communauté [1]. 
+- <strong>Où :</strong> Les fichiers au format GGUF sont accessibles directement via les canaux communautaires habituels (notamment sur Hugging Face ou relayés sur r/LocalLLaMA).
+- <strong>Prix :</strong> Gratuit (open source / communautaire).
+- <strong>Matériel nécessaire :</strong> Le texte source ne précise pas la configuration matérielle exacte. Toutefois, avec des tailles de 95B et 422B paramètres, faire tourner ces modèles en local nécessite des configurations musclées (plusieurs cartes GPU haut de gamme ou un système optimisé pour le déchargement de couches en RAM/VRAM), surtout pour la version Flash à 422 milliards de paramètres. Le prix et la licence précise ne sont pas explicitement détaillés dans la source unique.</p>
+<p><strong>Comment t'en servir</strong>
+Pour tester ces modèles dès aujourd'hui, voici les étapes générales basées sur l'écosystème GGUF habituel :
+- Télécharge le fichier GGUF correspondant (Nano 95B ou Flash 422B) depuis la plateforme de partage.
+- Utilise un client compatible GGUF (comme LM Studio, llama.cpp ou text-generation-webui) qui prend en charge le support Basalt mentionné.
+- Charge le modèle sur ton matériel en ajustant le nombre de couches sur le GPU selon ta VRAM disponible.</p>
+<p>Cas d'usage précis :
+- <strong>Pour le passionné de tech :</strong> Tester les limites des capacités de raisonnement d'un modèle non censuré de très grande taille (95B) en local pour comparer sa liberté de ton et sa créativité face aux géants propriétaires.
+- <strong>Pour le pro ou l'entrepreneur :</strong> Évaluer la version Nano (95B) pour automatiser des tâches complexes de traitement de texte ou de code sans aucun filtre de refus, en vérifiant au préalable la conformité juridique et sécuritaire de l'usage en interne.</p>
+<p><strong>Premiers retours</strong>
+La source disponible se limite à l'annonce initiale sur le forum r/LocalLLaMA [1]. Il est donc trop tôt pour disposer de tests indépendants rigoureux ou de retours d'expérience à grande échelle concernant la latence réelle, la consommation énergétique ou la pertinence effective sur des cas d'usage métiers.</p>
+<p><strong>Limites et pièges</strong>
+- <strong>Matériel démesuré :</strong> Faire tourner du 95B et surtout du 422B en local représente un défi matériel colossal. Le risque de goulet d'étranglement mémoire est élevé.
+- <strong>Absence de filtres :</strong> La nature "unbound" (sans refus) signifie que le modèle ne possède plus de garde-fous intégrés. Il peut générer des contenus problématiques, erronés ou biaisés sans avertissement.
+- <strong>Manque de documentation officielle :</strong> S'agissant d'un travail communautaire, le support technique formel est absent.</p>
+<p><strong>Angle vidéo</strong>
+- <strong>Idées de titres :</strong> 
+  1. J'ai testé le monstre open source de 422 milliards de paramètres (Mistral 5 Flash Unbound).
+  2. Enfin un LLM sans filtre et géant en local ? Ce que vaut Mistral 5 Nano Unbound.
+- <strong>L'accroche :</strong> "Et si tu pouvais faire tourner un modèle IA massif de 422 milliards de paramètres chez toi, sans aucun filtre de refus ? C'est la promesse de Mistral 5 Flash et Nano Unbound."
+- <strong>La démo à filmer :</strong> Montrer le chargement du fichier GGUF dans l'interface, lancer une requête complexe qui déclenche habituellement un refus sur les modèles commerciaux, et analyser la réponse en direct.
+- <strong>Urgence :</strong> Sujet d'actualité brûlant pour les passionnés de hardware et d'open source qui suivent l'évolution des poids libres de très grande taille.</p>
+<p><strong>Fiabilité</strong>
+Annonce communautaire non vérifiée par des tests indépendants [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPR2xIamxRUjlrMi15N2RUOVVmc09hdS1FUzZISDZIY2Y0b3Fnd01FbVp3bW9ubVZrR2p3b2ZZUmlybHZTT24xdF9zenpKamg0U2pNakRKYlZ3S1hsWnp1bkxBekt6Zi1rZkttT0w0MWY0eEZTYzJzdjZhYWdWTEtqQV9oR2ZiUk02SDRFNFByTnFlQ2pvRGQtWXpUVVd4YU1PN2NCeg?oc=5">r/LocalLLaMA — Announcing Mistral 5 Flash (422B) &amp; Nano (95B) Unbound with Day 1 GGUF + Basalt support -- both models rank #1 in terms of refusals + usefulness on UnboundBench (vs. other abliterated versions availab</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Muse Glimmer 1.5 30B pour l'IA locale</title><link>https://news.google.com/rss/articles/CBMihwFBVV95cUxPMG1qajQtUVBybi1TM1RVb1JUb1pEUUNwQU9CZ3BZZjZSMllSbUpkY09UY2pwTEN3NXdpSlNsZGxBTjFBbWNMaHlONERvOXZaRzd0d2pfcmNHRm5BQnowakpESzhNcGFrMkNiU3YtaW1jRWU4RV8tOVZyTHlBRDNrRC11YXZYNU0?oc=5</link><guid isPermaLink="false">2026-12-23-a7196ff42683</guid><pubDate>Wed, 23 Dec 2026 07:03:09 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 5/5</em></p>
+<p><strong>En bref</strong>
+Le modèle Muse Glimmer 1.5 30B vient de sortir, propulsé sur la scène de l'IA locale par des discussions nourries sur les forums spécialisés. Il promet de faire tourner une architecture de 30 milliards de paramètres avec des performances de pointe sur du matériel grand public. C'est une brique majeure pour les créateurs et développeurs qui veulent s'affranchir du cloud sans sacrifier la vitesse ni la taille du contexte.</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon les premiers retours de la communauté sur Reddit, Muse Glimmer 1.5 30B se positionne comme une alternative sérieuse face aux modèles de taille comparable, éclipsant l'attente autour d'autres poids lourds du secteur [2]. Les utilisateurs rapportent des vitesses d'exécution impressionnantes, atteignant plus de 220 tokens par seconde, couplées à une grande fenêtre de contexte de 262K [3]. </p>
+<p>Du côté des médias spécialisés, GIGAZINE indique que ce modèle haute performance est distribué gratuitement et surpasse des concurrents équivalents dans la classe des 30B. Il faut toutefois noter que ces chiffres proviennent d'annonces et d'utilisateurs sur les réseaux, en attendant des benchmarks normalisés et indépendants. D'autres pistes d'optimisation émergent, comme le signale OrcaRouter sur la compatibilité avec vLLM, tandis que des versions quantifiées (GGUF) sont proposées par des contributeurs comme Pasquale Pillitteri pour affiner les choix de fichiers selon ton matériel.</p>
+<p><strong>Disponibilité et prix</strong>
+Le modèle est disponible dès maintenant gratuitement en open source, notamment via des plateformes comme Hugging Face et des partages de quantifications communautaires. Pour le faire tourner en local, la configuration matérielle fait grand bruit : des utilisateurs signalent des résultats optimaux sur des cartes graphiques récentes de type RTX 5080 ou RTX 5090 avec 16 Go de VRAM [1, 3], bien que les détails exacts de la licence et les contraintes logicielles précises restent à consolider selon les dépôts officiels.</p>
+<p><strong>Comment t'en servir</strong>
+Pour l'essayer dès aujourd'hui, voici les étapes concrètes à suivre :
+1. Rends-toi sur Hugging Face ou sur les espaces communautaires dédiés pour récupérer le modèle (attention à choisir la quantification GGUF adaptée à ta configuration, comme le suggèrent les discussions de Pasquale Pillitteri).
+2. Installe ou mets à jour ton runner local habituel (assure-toi d'utiliser une version compatible avec les dernières optimisations, en gardant un œil sur les évolutions de vLLM ou d'autres moteurs d'inférence).
+3. Charge le modèle en configurant la gestion de la VRAM pour exploiter la grande fenêtre de contexte.</p>
+<p>Pour un passionné, ce modèle est parfait pour tester le raisonnement poussé et l'analyse de documents massifs en direct sur sa machine. Pour un pro ou un entrepreneur, c'est l'outil idéal pour prototyper un assistant interne ultra-rapide garantissant une stricte confidentialité des données, sans aucun coût d'API au token.</p>
+<p><strong>Premiers retours</strong>
+La communauté s'enflamme : sur le canal r/LocalLLaMA, les utilisateurs partagent des tests comparatifs face à d'autres architectures comme Qwen4-35B-A3B, saluant des résultats encourageants lors de tests analytiques en aveugle [4]. Les publications d'explainx.ai sur les leaderboards locaux confirment l'intérêt grandissant pour ces quantifications optimisées. Cependant, il est encore trop tôt pour crier au miracle : il manque des audits de sécurité formels et des tests de robustesse à grande échelle réalisés par des laboratoires indépendants.</p>
+<p><strong>Limites et pièges</strong>
+Faire tourner un modèle de 30B avec une telle vitesse et un tel contexte sur une carte de 16 Go de VRAM implique des compromis. Les pièges classiques incluent le choix de la mauvaise quantification (qui dégrade la logique du modèle) ou l'oubli de paramètres d'optimisation dans ton moteur d'inférence, ce qui peut saturer ta mémoire vidéo. N'oublie pas non plus de vérifier la licence exacte du modèle si tu prévois une exploitation commerciale directe, et garde à l'esprit que les performances exceptionnelles rapportées dépendent fortement de ta configuration matérielle exacte.</p>
+<p><strong>Angle vidéo</strong>
+Pour ta prochaine vidéo tech, voici de quoi structurer ton contenu :
+- Idées de titres : "J'ai testé l'IA locale ultime : 220 tokens/sec sur une seule carte !", "Muse Glimmer 1.5 30B : la fin des abonnements cloud ?", "Le nouveau roi du local ? On a poussé Muse Glimmer dans ses retranchements."
+- Accroche : "Et si tu pouvais faire tourner une IA de 30 milliards de paramètres, plus rapide que le cloud, directement sur ton PC, sans envoyer une seule donnée sur Internet ?"
+- Démo à filmer : Une capture d'écran en direct montrant le chargement du modèle, un test de vitesse de génération (le compteur de tokens qui s'affole à plus de 200 t/s), et l'injection d'un document géant pour tester la fenêtre de contexte de 262K.
+- Urgence : Sujet chaud à traiter cette semaine pour capter le pic d'intérêt de la communauté avant la sortie des prochaines mises à jour logicielles.</p>
+<p><strong>Fiabilité</strong>
+Annoncé par les créateurs et confirmé par de nombreux retours d'utilisateurs indépendants sur les forums, mais en attente de benchmarks institutionnels standardisés.</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPMG1qajQtUVBybi1TM1RVb1JUb1pEUUNwQU9CZ3BZZjZSMllSbUpkY09UY2pwTEN3NXdpSlNsZGxBTjFBbWNMaHlONERvOXZaRzd0d2pfcmNHRm5BQnowakpESzhNcGFrMkNiU3YtaW1jRWU4RV8tOVZyTHlBRDNrRC11YXZYNU0?oc=5">r/LocalLLaMA — Muse Glimmer 1.5 on RTX-5090 - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQMm9ld1lleHRWUkdaTERGZUdyMDlnS0Zqa0F0RzZQaE15Tm5ZZ2pmbVNkbGQ1RWwwNWFzLW80Nm1nOW5aQTJFcXhWelVyYnBBTmNyX1MxZWlULUJacGNMa0JpSkZiXzBPLTRHRlZmano5dDVFSXJ5WEhjcDNfXzc5SHg0OWF2VVJQSUtIeF9hdVJwSUpJVTVqaDFnNExhVFpUYUljcw?oc=5">r/LocalLLaMA — Why wait on Qwen 27B when Muse Glimmer 1.5 30B is now here? - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOOEctaFk5d2ltQWJBRE9UeHpuWDZWTHpXd1ZUenFEdk14c2tnQXlhdFdZX21lOHhUdGM5Z0ZDT05PZExoeER0U3hqY21xUlpwM1M1VjB3c3RfOFdmZ0ZQcmx5elFteTgwWTU1MGpfZ3JocmM0NE1lZy1TRzg4YzBTTjhnZ3BKamtVa1gwS2E5N0ZXaTlXRmhXQmd6cFIyYnlxZ0E?oc=5">r/LocalLLaMA — Muse Glimmer 1.5 30B 220t/s and 262K ctx in 16GB VRAM (RTX 5080) - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNZ1VNN1VRRy1mQzNsOU9rZUZlZW9ub0RWMmpUMjJxOGc5YVBDLVY4eVQyWWlMY2tYZ08zdjktLW84WlZyUF93cVhWRnZhejlhb2M2Zi16ejJidWFKdFFCMDBnTHQ2aEVWdFA1ejlzaTFYMlRyeDRjRWwtR29MNWdRZFAzOXhIbVJDSUpzaURNelJETEdTVkFMVg?oc=5">r/LocalLLaMA — Muse Glimmer 1.5 30B vs. Qwen4-35B-A3B: Some encouraging results from blind analytical reliability testing on an R9700. - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Agents, code et automatisation · LangChain : Création d'agents persistants et de code</title><link>https://www.langchain.com/blog/building-persistent-agents</link><guid isPermaLink="false">2026-12-23-b91fa7565008</guid><pubDate>Wed, 23 Dec 2026 07:02:09 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5</em></p>
+<p><strong>En bref</strong>
+LangChain introduit une architecture pour des « agents persistants », capables de travailler en arrière-plan sur de longues périodes et de gérer des objectifs continus [1]. L'éditeur propose aussi un guide pour déployer un agent de code partagé capable d'ouvrir des pull requests via LangSmith Managed Agents [2].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce de LangChain, ces agents dits « persistants » se distinguent par leur autonomie au long cours, s'exécutant en continu, apprenant des exécutions passées et fonctionnant au sein d'équipes [1]. 
+Côté code, le tutoriel officiel détaille la création d'un agent de développement mutualisé via la plateforme LangSmith Managed Agents [2]. L'architecture repose sur une structure de dossiers modulaire :
+- <code>agent.py</code> : configuration du modèle et du <em>harness</em> (cadre d'exécution) [2].
+- <code>instructions.md</code> : définition des règles et du prompt système [2].
+- <code>skills/</code> : dossiers de compétences spécifiques chargés à la demande pour éviter la saturation du contexte [2].
+- <code>sandbox/</code> et <code>channels/</code> : environnements isolés et intégration avec des outils comme Slack [2].</p>
+<p><strong>Comment t'en servir</strong>
+Tu peux initialiser un projet d'agent géré en utilisant l'outil CLI <code>mda</code> dans ton terminal [2] :
+1. Crée le projet : <code>uvx --from managed-deepagents mda init coding-agent</code> [2].
+2. Configure tes clés API (fournisseur de modèle et LangSmith) dans un fichier <code>.env</code> à la racine [2].
+3. Définis tes instructions de code et connecte ton dépôt (comme GitHub) pour automatiser la création de pull requests à partir d'une requête sur Slack [2].</p>
+<p><strong>Limites</strong>
+L'infrastructure présentée repose entièrement sur l'écosystème LangSmith Managed Agents, une solution propriétaire de l'éditeur [2]. Les aspects liés à la sécurité des identifiants, aux permissions granulaires et à la validation humaine obligatoire pour les actions sensibles nécessitent un paramétrage rigoureux non totalement automatisé par le framework.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Annonce officielle (source intéressée) / Code et tutoriel documentés par l'éditeur [1], [2].</p>
+<p><small></p>
+<ol>
+<li><a href="https://www.langchain.com/blog/building-persistent-agents">LangChain (blog) — Building Persistent Agents</a></li>
+<li><a href="https://www.langchain.com/blog/how-to-build-a-company-coding-agent">LangChain (blog) — How to Build a Company Coding Agent with LangSmith</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Création : image, vidéo, audio · MiniMax H3 : Génération vidéo open-source sur Mac et PC</title><link>https://news.google.com/rss/articles/CBMilgFBVV95cUxPeGt2bkYxd1dEMGpBNEU0c3prSFdJdFl2X0hYVWRpU1hRdTJIb01DSzQ2SVJUVlBVMXF2NEJFYnhsa28zZU1taUhkSC1UV3VEaldkaW1zdkJtdG1CYWctZ2FYdmtPVmdGU24zZVhYczhqeUNzTHdlZzVDZF9vQk5mZjMya2FUa0M5RXlfeWVmaWIzdzk0WVE?oc=5</link><guid isPermaLink="false">2026-12-23-f414eb6584cf</guid><pubDate>Wed, 23 Dec 2026 07:01:09 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 5/5</em></p>
+<p><strong>En bref</strong>
+MiniMax H3 est un nouveau modèle open-source de génération de vidéo avec son spatial, conçu pour tourner directement en local sur PC et sur Mac. Il marque un tournant pour la création de contenu en combinant l'image et l'audio dans un seul flux exécutable sur le matériel grand public. C'est l'outil à surveiller pour s'affranchir des contraintes des solutions cloud propriétaires.</p>
+<p><strong>Ce qui est nouveau</strong>
+La grande nouveauté de MiniMax H3 réside dans sa capacité à générer simultanément de la vidéo et du son stéréo (ou spatial) sans passer par des pipelines de post-synchronisation complexes [5]. Contrairement aux outils actuels qui se contentent d'animer des images muettes, ce modèle intègre la dimension sonore dès la conception de la séquence. </p>
+<p>Du côté des performances techniques rapportées par la communauté, le modèle s'adapte remarquablement bien aux architectures unifiées d'Apple grâce au framework MLX [5]. C'est un net avantage concurrentiel pour les créateurs équipés en matériel Apple Silicon, évitant la location de serveurs distants onéreux.</p>
+<p><strong>Disponibilité et prix</strong>
+Le modèle est open-source et disponible dès maintenant pour les développeurs et les passionnés souhaitant l'exécuter en local [5]. </p>
+<p>Concernant le matériel nécessaire et les configurations testées, les retours communautaires mentionnent des résultats probants sur les puces Apple Silicon : une génération de 5 secondes de vidéo avec son stéréo prend environ 18 secondes sur un M5 Ultra, et environ 85 secondes sur une configuration M6 dotée de 24 Go de mémoire unifiée [5]. La licence exacte et les tailles précises des fichiers de poids ne sont pas détaillées dans les sources actuelles ; il convient de consulter le dépôt officiel du projet pour vérifier ces prérequis techniques avant téléchargement.</p>
+<p><strong>Comment t'en servir</strong>
+Pour tester MiniMax H3 dès aujourd'hui, voici les étapes à suivre :
+1. Rends-toi sur le dépôt open-source du projet pour récupérer les codes sources et les poids du modèle.
+2. Prépare ton environnement local, en privilégiant un Mac compatible avec le framework MLX pour optimiser les temps de calcul [5].
+3. Rédige un prompt textuel ou utilise une image de référence pour initier la génération, en testant l'intégration conjointe de la vidéo et de l'audio.</p>
+<p>Pour un passionné, c'est l'outil parfait pour expérimenter la génération de clips courts rythmés et sonorisés sans aucune ligne de code complexe. Pour un pro ou un entrepreneur, l'intégration native du son change la donne pour prototyper rapidement des storyboards publicitaires ou des micro-contenus pour les réseaux sociaux, tout en conservant la confidentialité totale des données en local.</p>
+<p><strong>Premiers retours</strong>
+Les retours de la communauté (notamment sur r/StableDiffusion) sont très enthousiastes et montrent des cas d'usage créatifs variés [1, 2, 3, 4, 5]. Les utilisateurs partagent leurs premiers essais de projets plus longs [3], ainsi que des expérimentations poussées sur les rendus visuels, comme l'application de différents looks de films en alimentant simplement le modèle avec une image de référence colorimétrique dès le départ [4]. Certains qualifient l'outil de véritable électrochoc dans leurs habitudes de création [2]. Les tests indépendants confirment la viabilité de son exécution locale sur Mac via MLX, avec des temps de rendu mesurés et très honorables selon la machine utilisée [5].</p>
+<p><strong>Limites et pièges</strong>
+Même si les résultats initiaux séduisent, le modèle nécessite encore des ajustements pour des productions d'envergure, certains utilisateurs soulignant que leurs projets demandent encore du travail de finition [3]. Le principal piège technique réside dans la configuration matérielle : posséder une machine sous architecture Apple Silicon récente ou un PC musclé est impératif pour obtenir des temps de génération acceptables. Enfin, s'agissant d'un modèle open-source, la gestion de la licence d'utilisation commerciale et les coûts cachés liés à la consommation électrique locale ou à l'achat de matériel de pointe doivent être anticipés.</p>
+<p><strong>Angle vidéo</strong>
+- Idées de titres : « J'ai testé le générateur vidéo open-source qui intègre le son ! », « MiniMax H3 sur Mac : la claque locale ? », « Remplacer Midjourney et Sora en local ? Mon test de MiniMax H3. »
+- Accroche : « Et si tu pouvais générer des vidéos avec le son, directement sur ton Mac, sans envoyer tes données dans le cloud ? C'est ce que promet MiniMax H3. »
+- Démo à filmer : Montrer le lancement d'une génération sous MLX sur Mac, afficher le chronomètre (autour de 18 secondes sur une machine haut de gamme), puis lancer la lecture du résultat final avec la vidéo et le son stéréo synchronisés [5].
+- Urgence : Sujet d'actualité forte à tourner cette semaine pour capter l'intérêt des early adopters de l'IA locale.</p>
+<p><strong>Fiabilité</strong>
+Confirmé par des tests indépendants et des retours de la communauté open-source [5].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPeGt2bkYxd1dEMGpBNEU0c3prSFdJdFl2X0hYVWRpU1hRdTJIb01DSzQ2SVJUVlBVMXF2NEJFYnhsa28zZU1taUhkSC1UV3VEaldkaW1zdkJtdG1CYWctZ2FYdmtPVmdGU24zZVhYczhqeUNzTHdlZzVDZF9vQk5mZjMya2FUa0M5RXlfeWVmaWIzdzk0WVE?oc=5">r/StableDiffusion — [Minimax H3] Patrick to the rescue - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQX0pPSzhhOEFMampRcVJPLW82ZkZuZmM5a0FyTEFsQmRqSEJKLVY3d0tzNzc2TGpELXIwcldHYW13UG5ibGlMRFJ3ZTlleGF1cl9XRGJBeTVMOUcya3dic3FYQjVYOUNveTZkR2hBWmFURWxIT29LVnpGQURGQmJZUHZWdw?oc=5">r/StableDiffusion — [Minimax H3] I'm Done... - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPTFFFUzFwcFFOMElXVk92WHZpTm1TZzAwUTNkdk8tRjdvWUxDRTBqUXNVdHJVUWdIMFQ3Q2dlUHZBUDV6YVpnVGM1Z3JSakNQeS0zT29Fa09YZldJX1FUWWtTTzM5TFVCSUU4endnTWlNNHRWc2NxV0RTcW5VdndRdFdCZW9pOThfdVpwMVRkeHhjYkZ6WlhnSTJKS2ZxbnhfX0RKY1AyWmdKekV6?oc=5">r/StableDiffusion — My First H3 (a bit longer) project - still needs work, but not unhappy with result - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObGwwRHZFUXNOeEd2RjJ5REdSRFJ3a1oxUUc5RjRVbXRzVElWRVRvSm5tejEybDJTM2dZRkpUOFQ2bC1TeGQyVlp3MjZ6ZlNYVjFBQWo2QmxUTjR4b1B1aEJxdFBNdmh1T2VUanpia2xycHJOTzNEdmptaFRROFNQdEQtRzlOV1hDY1ZkcE05NUZWYWlTUENyeWlJQ1AzcFhGd1A2b2dR?oc=5">r/StableDiffusion — Five film looks in MiniMax H3 with no colour grade: put the colour in the room picture first - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOd0p2U1haVGNsWlJLeHpaeTh2QTFaZVFuLUJ1WW5QbW9NTkZyZ1Q1RjFwWHNJNUF0djhhMGV6X1dCM3ZVeGVUZ2RYUVRRRXk0UzF6SlBXeDdKeUZabG9qSTZ4YWJtblVCVjNtYjhrTnloS1d6Uk5qR01KMjJFS1Z6Z1c3Rll1ZDhkbDJVYlhDWmRWU0liX3BKclV2TGV1V2VaWDF5Tkp3?oc=5">r/StableDiffusion — MiniMax H3 on a Mac: 5 s of video with stereo sound in 18 s on an M5 Ultra, 85 s on a 24 GB M6 (MLX, open source) - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>Géopolitique et conflits · Frappe ukrainienne majeure sur la section ferroviaire du pont de Crimée</title><link>https://meduza.io/en/feature/2026/12/21/ukrainian-strikes-bring-traffic-across-the-crimean-bridge-to-a-complete-halt-with-both-road-and-rail-links-now-out-of-service</link><guid isPermaLink="false">2026-12-22-ca4e8734bd2a</guid><pubDate>Tue, 22 Dec 2026 07:32:18 +0000</pubDate><description><![CDATA[<p><em>3 sources · 2 pays · 3 lignes éditoriales</em></p>
 <p><strong>En bref</strong></p>
 <p>Une frappe ukrainienne majeure a ciblé la section ferroviaire du pont de Crimée, combinant l'utilisation de missiles et de plus de deux cents drones [1]. Selon l'état-major ukrainien, la structure a subi plus de vingt impacts directs, fragilisant la jonction de l'arc et rendant la voie inutilisable [1]. Les autorités russes et les opérateurs locaux confirment la suspension du trafic ferroviaire [1], tout en engageant des opérations de réparation [2] et le report d'une partie du transport de passagers vers des liaisons maritimes par ferry [1].</p>
