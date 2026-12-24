@@ -58,5 +58,22 @@
  "IEEE Spectrum (IA)": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
  "SemiAnalysis": "https://semianalysis.com/feed/",
  "ActuIA": "https://www.actuia.com/feed/",
- "CNIL": "https://www.cnil.fr/rss"
+ "CNIL": "https://www.cnil.fr/rss",
+ "Windsurf (changelog)": "https://docs.devin.ai/desktop/changelog/rss.xml",
+ "Zed (blog)": "https://zed.dev/blog.rss",
+ "Replit (blog)": "https://replit.com/blog/feed.xml",
+ "Lovable (blog)": "https://lovable.dev/blog/rss.xml",
+ "Bolt / StackBlitz (blog)": "https://blog.stackblitz.com/rss.xml",
+ "Vercel (changelog)": "https://vercel.com/changelog/feed",
+ "Supabase (blog)": "https://supabase.com/rss.xml",
+ "Zapier (blog)": "https://zapier.com/blog/feeds/latest/",
+ "CrewAI (blog)": "https://blog.crewai.com/rss/",
+ "Stability AI": "https://stability.ai/news-updates?format=rss",
+ "fal.ai (blog)": "https://blog.fal.ai/rss/",
+ "Replicate (blog)": "https://replicate.com/blog/rss",
+ "Curious Refuge": "https://curiousrefuge.com/blog?format=rss",
+ "Suno (blog)": "https://suno.com/blog/rss.xml",
+ "Shopify (news)": "https://www.shopify.com/news/feed",
+ "Figma (blog)": "https://www.figma.com/blog/feed/atom.xml",
+ "Creative Bloq": "https://www.creativebloq.com/feeds.xml"
 }

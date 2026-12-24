@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Veille IA">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>Veille IA du 24 décembre 2026</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#6b6f76;--line:#e6e2da;--accent:#2a5d84;--card:#fff;--chip:#eef3f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--fg:#e8e6e1;--muted:#9a9ea5;--line:#2a2c30;--accent:#8ab8e0;--card:#1a1b1e;--chip:#22262c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+header.top{font-family:-apple-system,system-ui,sans-serif;margin-bottom:22px}
+header.top .kicker{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+header.top h1{font-size:30px;line-height:1.2;margin:4px 0 6px}
+header.top .meta{color:var(--muted);font-size:14px}
+nav.toc{font-family:-apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 28px}
+nav.toc h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+nav.toc h2:first-child{margin-top:0}
+nav.toc a{display:block;color:var(--fg);text-decoration:none;padding:6px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+nav.toc h2+a{border-top:0}
+nav.toc .len{color:var(--muted);font-size:12px;white-space:nowrap}
+section.theme>h2{font-family:-apple-system,system-ui,sans-serif;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:40px 0 0;padding-top:10px;border-top:2px solid var(--accent)}
+article{padding:18px 0 26px;border-bottom:1px solid var(--line)}
+article h3{font-family:-apple-system,system-ui,sans-serif;font-size:23px;line-height:1.25;margin:6px 0 8px}
+.angle{font-family:-apple-system,system-ui,sans-serif;display:inline-block;background:var(--chip);color:var(--muted);font-size:12.5px;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+article p{margin:0 0 14px}
+article strong{font-family:-apple-system,system-ui,sans-serif;font-size:.92em}
+article ul{padding-left:20px;margin:0 0 14px}article li{margin-bottom:8px}
+details{font-family:-apple-system,system-ui,sans-serif;font-size:14px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details summary{cursor:pointer;color:var(--muted)}
+details ol,details ul{padding-left:20px;margin:8px 0}details li{margin-bottom:6px;line-height:1.4}
+a{color:var(--accent)}
+.back{font-family:-apple-system,system-ui,sans-serif;font-size:13px;display:inline-block;margin-top:10px;color:var(--muted);text-decoration:none}
+footer{font-family:-apple-system,system-ui,sans-serif;color:var(--muted);font-size:13px;margin-top:36px}
+footer a{color:var(--muted)}
+.box{font-family:-apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 4px;margin:0 0 22px}
+.box h2{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
+.box ul{list-style:none;padding:0;margin:0}.box li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.box li:first-child{border-top:0}.box a{color:var(--fg)}.box li a[href^="#"]{text-decoration:none}
+.box.top{border-left:4px solid var(--accent)}
+.days a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);font-family:-apple-system,system-ui,sans-serif}
+.days .n{color:var(--muted);font-size:13px}
+</style></head>
+<body><div class="wrap"><header class="top" id="top"><div class="kicker">Veille IA</div><h1>24 décembre 2026</h1><div class="meta">6 nouveautés à fort impact sur 186 articles de 104 sources.</div></header><div class="box top"><h2>À retenir aujourd&#x27;hui</h2><ul>
+<li><a href="#f5"><strong>Suno Spin : modification de chansons par curseurs</strong></a> — Permet de modifier finement des morceaux générés par IA via des curseurs de paramètres plutôt que de tout régénérer par texte.</li>
+<li><a href="#f4"><strong>ComfyUI v0.50.0 : optimisation des poids quantisés</strong></a> — Améliore l'exécution locale des flux de génération d'images en optimisant les poids quantisés pour GEMM.</li>
+<li><a href="#f1"><strong>Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer</strong></a> — Permet de tester et d'exécuter localement le nouveau modèle Muse Glimmer avec un meilleur support des appels de fonctions (tool calling).</li>
+</ul></div><nav class="toc"><h2>IA locale et open source</h2><a href="#f1">Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer <span class="len">· 1 min</span></a><h2>SaaS et dev : IDE, app builders, no-code</h2><a href="#f2">Vercel : accès aux Vercel Drives sans sandbox <span class="len">· 1 min</span></a><a href="#f3">Vercel : observabilité MCP avec taille des réponses <span class="len">· 1 min</span></a><h2>Image et vidéo</h2><a href="#f4">ComfyUI v0.50.0 : optimisation des poids quantisés <span class="len">· 1 min</span></a><h2>Musique et audio</h2><a href="#f5">Suno Spin : modification de chansons par curseurs <span class="len">· 1 min</span></a><h2>Business : e-commerce, ads, growth, design, branding</h2><a href="#f6">Google Ads : remplacement des campagnes Smart par Performance Max <span class="len">· 1 min</span></a></nav><section class="theme"><h2>IA locale et open source</h2><article id="f1"><h3>Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer</h3><div class="angle">1 sources · impact 4/5</div><p><strong>En bref</strong>
+La version v0.40.26-rc0 d'Ollama déploie une refonte du support de Muse Glimmer, notamment sur l'analyse et l'exécution des appels de fonctions (<em>tool calling</em>). Cette pré-version intègre aussi des ajustements pour la gestion des agents et du streaming OpenAI [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+D'après les notes de version officielles d'Ollama, le correctif principal concerne les analyseurs (<em>parsers</em>) avec une réécriture du support des appels d'outils pour Muse Glimmer et la préservation explicite des appels vers des outils non déclarés [1]. S'ajoutent à cela l'ajout d'un runtime natif pour les agents et une mise à jour de la commande <code>ollama run -x</code> pour sauvegarder et charger des conversations au format JSON [1]. Le comportement exact du modèle Muse Glimmer sur cette version dépend de son intégration, les performances et limitations précises du modèle n'étant pas détaillées dans ces notes de version.</p>
+<p><strong>Comment t'en servir</strong>
+Tu peux télécharger ou tester cette pré-version via le dépôt officiel d'Ollama pour vérifier l'intégration de tes workflows locaux. Un cas d'usage précis consiste à tester l'automatisation de tâches via le <em>tool calling</em> en local, en demandant au modèle d'interagir avec des API ou des scripts définis sans passer par un serveur distant. Un second cas d'usage concerne l'expérimentation de la nouvelle commande de sauvegarde de sessions en JSON pour reprendre un historique de discussion technique. Les étapes d'installation exactes suivent le processus habituel des versions pré-publiées d'Ollama (rc).</p>
+<p><strong>Limites</strong>
+Il s'agit d'une version préliminaire (Release Candidate), ce qui implique de potentielles instabilités. Les notes de version ne précisent pas les configurations matérielles requises ni les performances comparatives de Muse Glimmer face à d'autres architectures. Les prix et spécifications détaillées du modèle ne sont pas fournis dans les sources.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel [1].</p><details><summary>Sources</summary><ol>
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1">Ollama (versions) — v0.40.26</a></li>
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0">Ollama (versions) — v0.40.26-rc0</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article></section><section class="theme"><h2>SaaS et dev : IDE, app builders, no-code</h2><article id="f2"><h3>Vercel : accès aux Vercel Drives sans sandbox</h3><p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Vercel permet désormais d'accéder directement aux Vercel Drives par ses API et SDK, sans avoir à lancer de sandbox [1]. Cette mise à jour simplifie la manipulation de fichiers distants pour le développement d'applications et la préparation de flux de travail [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce officielle de Vercel, il est maintenant possible de lire, écrire, lister des répertoires et vérifier la taille ou le type de fichiers dans un disque distant sans passer par un environnement sandbox [1]. </p>
+<p>Les interactions s'effectuent via une API REST, la CLI Vercel, ou les SDK JavaScript (<code>@vercel/drives</code>) et Python (<code>vercel-drives</code>) [1]. En JavaScript, l'objet <code>drive.fs</code> propose des méthodes similaires à <code>node:fs/promises</code> ou <code>sandbox.fs</code> [1]. En Python, les opérations synchrones et asynchrones sont gérées, avec un système de validation automatique des modifications à la sortie d'un bloc <code>async with</code> [1]. De plus, sous Linux avec FUSE 3, la CLI permet de monter un instantané (snapshot) de disque sous forme de dossier local en lecture seule [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour tester cette nouveauté, tu peux initialiser ou récupérer un disque via le SDK, puis y écrire et lire des données directement dans ton code [1]. </p>
+<p>Cas d'usage concrets:
+- Déposer des fichiers de configuration ou des données initiales dans un disque avant qu'un agent autonome ne s'exécute [1].
+- Récupérer et sauvegarder les résultats produits par un agent ou un script distant directement depuis ton environnement local via les outils de ligne de commande et les SDK [1].</p>
+<p><strong>Limites</strong>
+Le montage de dossiers locaux est restreint aux environnements Linux équipés de FUSE 3, selon la documentation fournie [1]. Les détails sur les performances à grande échelle, les quotas de stockage et la tarification précise ne sont pas explicitement détaillés dans la source [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (source intéressée) [1].</p><details><summary>Sources</summary><ol>
+<li><a href="https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox">Vercel (changelog) — Vercel Drives are now accessible without a Sandbox</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article><article id="f3"><h3>Vercel : observabilité MCP avec taille des réponses</h3><p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Vercel ajoute le suivi de la taille des réponses dans son outil d'observabilité pour le Model Context Protocol (MCP) [1]. Cette nouveauté permet de mesurer le volume de données renvoyé par un serveur MCP pour surveiller l'utilisation de la fenêtre de contexte des agents [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+L'onglet MCP de l'observabilité Vercel intègre de nouvelles métriques pour analyser les flux de données [1]. Selon l'annonce de Vercel, il est désormais possible de consulter la taille des réponses des appels d'outils avec les percentiles P50 et P95, d'identifier les outils les plus volumineux au total, et de suivre les méthodes MCP (comme <code>tools/list</code> ou <code>initialize</code>) via un nouveau tableau dédié [1]. Ces données proviennent de l'attribut <code>vercel.rpc.response.size</code> [1]. Cette fonctionnalité est disponible en version bêta publique sur les plans Hobby, Pro et Enterprise [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour l'essayer, tu dois mettre à jour ta bibliothèque avec la commande <code>pnpm i mcp-handler@latest</code> (version 2.6.0 minimum requise), qui enregistre automatiquement la taille des réponses en octets sans stocker le contenu des arguments ou des résultats [1]. Si tu utilises tes propres spans MCP, tu dois configurer manuellement l'attribut <code>vercel.rpc.response.size</code> [1]. Tu peux aussi interroger ces métriques via la ligne de commande Vercel avec <code>vercel.rpc.response_size_bytes</code> et <code>vercel.rpc.request_size_bytes</code> [1].
+- Cas d'usage: identifier quel outil renvoie trop de texte brut non structuré pour éviter de saturer inutilement la mémoire de ton agent IA.
+- Cas d'usage: auditer la fréquence et le poids des requêtes d'initialisation avant qu'un agent n'exécute la moindre action.</p>
+<p><strong>Limites</strong>
+L'outil mesure le volume en octets mais ne lit pas le contenu pour des raisons de confidentialité, ce qui signifie qu'il faut aller inspecter le code pour comprendre <em>pourquoi</em> une réponse est lourde [1]. De plus, la fonctionnalité est actuellement en version bêta publique [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (source intéressée) [1].</p><details><summary>Sources</summary><ol>
+<li><a href="https://vercel.com/changelog/mcp-observability-now-shows-response-sizes">Vercel (changelog) — MCP Observability now shows response sizes</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article></section><section class="theme"><h2>Image et vidéo</h2><article id="f4"><h3>ComfyUI v0.50.0 : optimisation des poids quantisés</h3><p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+La version 0.50.0 de ComfyUI apporte des améliorations notables pour l'exécution locale, notamment l'optimisation des poids quantisés pour les opérations GEMM [1]. Cette mise à jour intègre également le support de nouveaux modèles et divers correctifs [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+La mise à jour introduit officiellement l'optimisation des poids résidents quantisés pour le calcul matriciel GEMM, signée par le contributeur @rattus128 [1]. Du côté de l'écosystème, on note le support de Kandinsky ImageSR 2.0 par kijai, ainsi que l'ajout de nodes pour des modèles tiers et partenaires [1]. Le comportement de certains tokens et la gestion de la mémoire pour le remesh ont également été ajustés [1]. Les gains exacts de performance liés à l'optimisation GEMM ne sont pas détaillés par des chiffres chiffrés dans les notes de version.</p>
+<p><strong>Comment t'en servir</strong>
+Pour en profiter, mets à jour ton installation ComfyUI vers la version 0.50.0 via ton gestionnaire habituel ou en récupérant les dernières sources du dépôt officiel. 
+- Cas d'usage 1: Exécuter des modèles lourds quantisés pour réduire l'empreinte mémoire en local.
+- Cas d'usage 2: Tester l'upscaling d'images avec le nouveau support de Kandinsky ImageSR 2.0 [1].</p>
+<p><strong>Limites</strong>
+Les notes de version ne fournissent pas de benchmarks indépendants mesurant l'impact précis de l'optimisation GEMM sur la vitesse globale de génération ou sur l'économie de ressources selon les cartes graphiques. </p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel [1].</p><details><summary>Sources</summary><ol>
+<li><a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0">ComfyUI (versions) — v0.50.0</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article></section><section class="theme"><h2>Musique et audio</h2><article id="f5"><h3>Suno Spin : modification de chansons par curseurs</h3><p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p><strong>Suno Spin: modification de chansons par curseurs</strong></p>
+<p>Selon Music Business Worldwide, Suno lance une fonctionnalité nommée Spin [1]. Celle-ci permet aux utilisateurs de remodeler des chansons générées par IA à l'aide de curseurs plutôt que par de simples descriptions textuelles [1]. Spin enchaîne de nouveaux morceaux au fur et à mesure que l'utilisateur modifie ses paramètres, et un morceau déjà présent sur Suno peut servir d'inspiration ou de base pour une reprise [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: Il faudrait confirmer l'interface exacte de ces curseurs, la disponibilité de la fonction pour tous les types de comptes et les conditions d'utilisation des reprises générées. Pour cela, il faut regarder les annonces officielles de l'éditeur Suno et les documentations d'aide de la plateforme.</p>
+<p><strong>Fiabilité</strong>: Annonce officielle relayée par un média spécialisé [1].</p><details><summary>Sources</summary><ol>
+<li><a href="https://www.musicbusinessworldwide.com/suno-launches-spin-letting-users-reshape-ai-generated-songs-with-sliders-instead-of-prompts/">Music Business Worldwide — Suno launches Spin, letting users reshape AI-generated songs with sliders instead of prompts</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article></section><section class="theme"><h2>Business : e-commerce, ads, growth, design, branding</h2><article id="f6"><h3>Google Ads : remplacement des campagnes Smart par Performance Max</h3><p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Selon Search Engine Land, Google Ads remplace les campagnes Smart par Performance Max pour les nouvelles campagnes [1]. Cette évolution modifie la stratégie publicitaire automatisée pour les annonceurs et e-commerçants avec l'imposition de nouveaux formats pilotés par l'IA.</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer les dates exactes de déploiement et l'impact sur les campagnes existantes en consultant directement la documentation officielle de Google Ads et les annonces de l'éditeur.</p>
+<p><strong>Fiabilité</strong>: Officiel (basé sur l'annonce relayée par un média spécialisé).</p><details><summary>Sources</summary><ol>
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPczcwcm9CTFdlams0bnlBbnZDbWJvcnFtYVdXd2NmbVAwcDVFVHFDQ21PN2RYZVlsYmVxeXEwVWRxM25kdlozTEpKcndEUjFEVktnVlAyX3BpZl9sRzZLR3E3OWEwOTVuUWxCYmhoWS1hdXJDa2tJc0ZRR0RIXzFXd0JYWG96elNXbnc2anFZemMzUHF3MFZVUkhmRDg1NVFkLWVmbEQ4TzQxa3FnVFZZ?oc=5">Search Engine Land — Google Ads replaces Smart campaigns with Performance Max for new campaigns - Search Engine Land</a></li>
+</ol></details><a class="back" href="#top">↑ Sommaire</a></article></section><div class="box"><h2>Les autres infos en bref</h2><ul>
+<li><strong>ElevenLabs : API de transcription longue pour audio et vidéo</strong> — ElevenLabs long audio video transcription API <a href="https://elevenlabs.io/blog/transcribe-long-audio-video-files">ElevenLabs</a></li>
+<li><strong>Stripe : intégration du système Swish en Europe</strong> — Stripe Swish payment integration <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOckhST2JvcEJnSTY1VUNuLURiLXVxaXdCSUVNcG9LZ2ZvdkEyMThERHdjU3o0WjlMZldlanhXWERra2M2dFZ0U0tRTER4aEpZQlRzeV9maEVCM01ETHVJaG13NGE0N0NKRjRxcDU5WXhtOE5ERDBucDhubVNPTEpXTWVoVzdLclJTa0JHdHk5dXlCdXRO?oc=5">Finextra</a></li>
+</ul></div><footer><p><a href="../archives.html">Toutes les veilles</a></p><details><summary>Infos techniques</summary><p><small>Recherche web : {'demandée': 0, 'refusée': 0, 'utilisée': 0}</small></p>
+<p><small>Usage IA : 20,188 tokens en entrée, 3,331 en sortie.</small></p></details></footer></div></body></html>

@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-24",
+  "title": "Suno Spin : modification de chansons par curseurs"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "ComfyUI v0.50.0 : optimisation des poids quantisés"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Vercel : accès aux Vercel Drives sans sandbox"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Vercel : observabilité MCP avec taille des réponses"
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Google Ads : remplacement des campagnes Smart par Performance Max"
+ },
+ {
   "date": "2026-12-23",
   "title": "Anthropic Claude Opus 5.6 & Sonnet 5.6"
  },

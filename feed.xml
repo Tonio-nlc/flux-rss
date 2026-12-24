@@ -1,5 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>IA locale et open source · Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer</title><link>https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1</link><guid isPermaLink="false">2026-12-24-c7a7fbfb23de</guid><pubDate>Thu, 24 Dec 2026 07:17:35 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5</em></p>
+<p><strong>En bref</strong>
+La version v0.40.26-rc0 d'Ollama déploie une refonte du support de Muse Glimmer, notamment sur l'analyse et l'exécution des appels de fonctions (<em>tool calling</em>). Cette pré-version intègre aussi des ajustements pour la gestion des agents et du streaming OpenAI [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+D'après les notes de version officielles d'Ollama, le correctif principal concerne les analyseurs (<em>parsers</em>) avec une réécriture du support des appels d'outils pour Muse Glimmer et la préservation explicite des appels vers des outils non déclarés [1]. S'ajoutent à cela l'ajout d'un runtime natif pour les agents et une mise à jour de la commande <code>ollama run -x</code> pour sauvegarder et charger des conversations au format JSON [1]. Le comportement exact du modèle Muse Glimmer sur cette version dépend de son intégration, les performances et limitations précises du modèle n'étant pas détaillées dans ces notes de version.</p>
+<p><strong>Comment t'en servir</strong>
+Tu peux télécharger ou tester cette pré-version via le dépôt officiel d'Ollama pour vérifier l'intégration de tes workflows locaux. Un cas d'usage précis consiste à tester l'automatisation de tâches via le <em>tool calling</em> en local, en demandant au modèle d'interagir avec des API ou des scripts définis sans passer par un serveur distant. Un second cas d'usage concerne l'expérimentation de la nouvelle commande de sauvegarde de sessions en JSON pour reprendre un historique de discussion technique. Les étapes d'installation exactes suivent le processus habituel des versions pré-publiées d'Ollama (rc).</p>
+<p><strong>Limites</strong>
+Il s'agit d'une version préliminaire (Release Candidate), ce qui implique de potentielles instabilités. Les notes de version ne précisent pas les configurations matérielles requises ni les performances comparatives de Muse Glimmer face à d'autres architectures. Les prix et spécifications détaillées du modèle ne sont pas fournis dans les sources.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1">Ollama (versions) — v0.40.26</a></li>
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0">Ollama (versions) — v0.40.26-rc0</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · Vercel : accès aux Vercel Drives sans sandbox</title><link>https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox</link><guid isPermaLink="false">2026-12-24-3bd1b70531d2</guid><pubDate>Thu, 24 Dec 2026 07:16:35 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Vercel permet désormais d'accéder directement aux Vercel Drives par ses API et SDK, sans avoir à lancer de sandbox [1]. Cette mise à jour simplifie la manipulation de fichiers distants pour le développement d'applications et la préparation de flux de travail [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce officielle de Vercel, il est maintenant possible de lire, écrire, lister des répertoires et vérifier la taille ou le type de fichiers dans un disque distant sans passer par un environnement sandbox [1]. </p>
+<p>Les interactions s'effectuent via une API REST, la CLI Vercel, ou les SDK JavaScript (<code>@vercel/drives</code>) et Python (<code>vercel-drives</code>) [1]. En JavaScript, l'objet <code>drive.fs</code> propose des méthodes similaires à <code>node:fs/promises</code> ou <code>sandbox.fs</code> [1]. En Python, les opérations synchrones et asynchrones sont gérées, avec un système de validation automatique des modifications à la sortie d'un bloc <code>async with</code> [1]. De plus, sous Linux avec FUSE 3, la CLI permet de monter un instantané (snapshot) de disque sous forme de dossier local en lecture seule [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour tester cette nouveauté, tu peux initialiser ou récupérer un disque via le SDK, puis y écrire et lire des données directement dans ton code [1]. </p>
+<p>Cas d'usage concrets:
+- Déposer des fichiers de configuration ou des données initiales dans un disque avant qu'un agent autonome ne s'exécute [1].
+- Récupérer et sauvegarder les résultats produits par un agent ou un script distant directement depuis ton environnement local via les outils de ligne de commande et les SDK [1].</p>
+<p><strong>Limites</strong>
+Le montage de dossiers locaux est restreint aux environnements Linux équipés de FUSE 3, selon la documentation fournie [1]. Les détails sur les performances à grande échelle, les quotas de stockage et la tarification précise ne sont pas explicitement détaillés dans la source [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (source intéressée) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox">Vercel (changelog) — Vercel Drives are now accessible without a Sandbox</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · Vercel : observabilité MCP avec taille des réponses</title><link>https://vercel.com/changelog/mcp-observability-now-shows-response-sizes</link><guid isPermaLink="false">2026-12-24-1225d713d813</guid><pubDate>Thu, 24 Dec 2026 07:15:35 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Vercel ajoute le suivi de la taille des réponses dans son outil d'observabilité pour le Model Context Protocol (MCP) [1]. Cette nouveauté permet de mesurer le volume de données renvoyé par un serveur MCP pour surveiller l'utilisation de la fenêtre de contexte des agents [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+L'onglet MCP de l'observabilité Vercel intègre de nouvelles métriques pour analyser les flux de données [1]. Selon l'annonce de Vercel, il est désormais possible de consulter la taille des réponses des appels d'outils avec les percentiles P50 et P95, d'identifier les outils les plus volumineux au total, et de suivre les méthodes MCP (comme <code>tools/list</code> ou <code>initialize</code>) via un nouveau tableau dédié [1]. Ces données proviennent de l'attribut <code>vercel.rpc.response.size</code> [1]. Cette fonctionnalité est disponible en version bêta publique sur les plans Hobby, Pro et Enterprise [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour l'essayer, tu dois mettre à jour ta bibliothèque avec la commande <code>pnpm i mcp-handler@latest</code> (version 2.6.0 minimum requise), qui enregistre automatiquement la taille des réponses en octets sans stocker le contenu des arguments ou des résultats [1]. Si tu utilises tes propres spans MCP, tu dois configurer manuellement l'attribut <code>vercel.rpc.response.size</code> [1]. Tu peux aussi interroger ces métriques via la ligne de commande Vercel avec <code>vercel.rpc.response_size_bytes</code> et <code>vercel.rpc.request_size_bytes</code> [1].
+- Cas d'usage: identifier quel outil renvoie trop de texte brut non structuré pour éviter de saturer inutilement la mémoire de ton agent IA.
+- Cas d'usage: auditer la fréquence et le poids des requêtes d'initialisation avant qu'un agent n'exécute la moindre action.</p>
+<p><strong>Limites</strong>
+L'outil mesure le volume en octets mais ne lit pas le contenu pour des raisons de confidentialité, ce qui signifie qu'il faut aller inspecter le code pour comprendre <em>pourquoi</em> une réponse est lourde [1]. De plus, la fonctionnalité est actuellement en version bêta publique [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (source intéressée) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://vercel.com/changelog/mcp-observability-now-shows-response-sizes">Vercel (changelog) — MCP Observability now shows response sizes</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · ComfyUI v0.50.0 : optimisation des poids quantisés</title><link>https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0</link><guid isPermaLink="false">2026-12-24-01d2d6bff31b</guid><pubDate>Thu, 24 Dec 2026 07:14:35 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+La version 0.50.0 de ComfyUI apporte des améliorations notables pour l'exécution locale, notamment l'optimisation des poids quantisés pour les opérations GEMM [1]. Cette mise à jour intègre également le support de nouveaux modèles et divers correctifs [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+La mise à jour introduit officiellement l'optimisation des poids résidents quantisés pour le calcul matriciel GEMM, signée par le contributeur @rattus128 [1]. Du côté de l'écosystème, on note le support de Kandinsky ImageSR 2.0 par kijai, ainsi que l'ajout de nodes pour des modèles tiers et partenaires [1]. Le comportement de certains tokens et la gestion de la mémoire pour le remesh ont également été ajustés [1]. Les gains exacts de performance liés à l'optimisation GEMM ne sont pas détaillés par des chiffres chiffrés dans les notes de version.</p>
+<p><strong>Comment t'en servir</strong>
+Pour en profiter, mets à jour ton installation ComfyUI vers la version 0.50.0 via ton gestionnaire habituel ou en récupérant les dernières sources du dépôt officiel. 
+- Cas d'usage 1: Exécuter des modèles lourds quantisés pour réduire l'empreinte mémoire en local.
+- Cas d'usage 2: Tester l'upscaling d'images avec le nouveau support de Kandinsky ImageSR 2.0 [1].</p>
+<p><strong>Limites</strong>
+Les notes de version ne fournissent pas de benchmarks indépendants mesurant l'impact précis de l'optimisation GEMM sur la vitesse globale de génération ou sur l'économie de ressources selon les cartes graphiques. </p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0">ComfyUI (versions) — v0.50.0</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Musique et audio · Suno Spin : modification de chansons par curseurs</title><link>https://www.musicbusinessworldwide.com/suno-launches-spin-letting-users-reshape-ai-generated-songs-with-sliders-instead-of-prompts/</link><guid isPermaLink="false">2026-12-24-895645ef8134</guid><pubDate>Thu, 24 Dec 2026 07:13:35 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p><strong>Suno Spin: modification de chansons par curseurs</strong></p>
+<p>Selon Music Business Worldwide, Suno lance une fonctionnalité nommée Spin [1]. Celle-ci permet aux utilisateurs de remodeler des chansons générées par IA à l'aide de curseurs plutôt que par de simples descriptions textuelles [1]. Spin enchaîne de nouveaux morceaux au fur et à mesure que l'utilisateur modifie ses paramètres, et un morceau déjà présent sur Suno peut servir d'inspiration ou de base pour une reprise [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: Il faudrait confirmer l'interface exacte de ces curseurs, la disponibilité de la fonction pour tous les types de comptes et les conditions d'utilisation des reprises générées. Pour cela, il faut regarder les annonces officielles de l'éditeur Suno et les documentations d'aide de la plateforme.</p>
+<p><strong>Fiabilité</strong>: Annonce officielle relayée par un média spécialisé [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://www.musicbusinessworldwide.com/suno-launches-spin-letting-users-reshape-ai-generated-songs-with-sliders-instead-of-prompts/">Music Business Worldwide — Suno launches Spin, letting users reshape AI-generated songs with sliders instead of prompts</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Business : e-commerce, ads, growth, design, branding · Google Ads : remplacement des campagnes Smart par Performance Max</title><link>https://news.google.com/rss/articles/CBMirwFBVV95cUxPczcwcm9CTFdlams0bnlBbnZDbWJvcnFtYVdXd2NmbVAwcDVFVHFDQ21PN2RYZVlsYmVxeXEwVWRxM25kdlozTEpKcndEUjFEVktnVlAyX3BpZl9sRzZLR3E3OWEwOTVuUWxCYmhoWS1hdXJDa2tJc0ZRR0RIXzFXd0JYWG96elNXbnc2anFZemMzUHF3MFZVUkhmRDg1NVFkLWVmbEQ4TzQxa3FnVFZZ?oc=5</link><guid isPermaLink="false">2026-12-24-b2e1e2553e6f</guid><pubDate>Thu, 24 Dec 2026 07:12:35 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Selon Search Engine Land, Google Ads remplace les campagnes Smart par Performance Max pour les nouvelles campagnes [1]. Cette évolution modifie la stratégie publicitaire automatisée pour les annonceurs et e-commerçants avec l'imposition de nouveaux formats pilotés par l'IA.</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer les dates exactes de déploiement et l'impact sur les campagnes existantes en consultant directement la documentation officielle de Google Ads et les annonces de l'éditeur.</p>
+<p><strong>Fiabilité</strong>: Officiel (basé sur l'annonce relayée par un média spécialisé).</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPczcwcm9CTFdlams0bnlBbnZDbWJvcnFtYVdXd2NmbVAwcDVFVHFDQ21PN2RYZVlsYmVxeXEwVWRxM25kdlozTEpKcndEUjFEVktnVlAyX3BpZl9sRzZLR3E3OWEwOTVuUWxCYmhoWS1hdXJDa2tJc0ZRR0RIXzFXd0JYWG96elNXbnc2anFZemMzUHF3MFZVUkhmRDg1NVFkLWVmbEQ4TzQxa3FnVFZZ?oc=5">Search Engine Land — Google Ads replaces Smart campaigns with Performance Max for new campaigns - Search Engine Land</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>Nouveaux modèles et labos · Anthropic Claude Opus 5.6 &amp; Sonnet 5.6</title><link>https://news.google.com/rss/articles/CBMimAFBVV95cUxNTHdQdmxfajU1MF9rYlF6V3BOR2JWZEpiX2dGMkFCTTF3cm5Zal9lakJwTlc1aFJ6TFhSNEhUenljNERmeURnUGZvd2RJNUxxaEJ2Znkxcjk2OFBjRmJ1V1hjXzVlZEFJaGF2LXlQb3hsX2lpNmdBanZ2WHM0bUk3bE5DVVljUjdvZW1fM1k1WlhUXzRnNElNcw?oc=5</link><guid isPermaLink="false">2026-12-23-c96aa136b06a</guid><pubDate>Wed, 23 Dec 2026 07:08:09 +0000</pubDate><description><![CDATA[<p><em>3 sources · impact 5/5</em></p>
 <p><strong>En bref</strong><br />
 Anthropic lance ses nouveaux modèles phares, Claude Opus 5.6 et Claude Sonnet 5.6, le même jour que les annonces de ses concurrents [Yahoo Finance]. Ces versions redéfinissent les standards en matière de raisonnement et de code, avec une intégration immédiate dans les écosystèmes de développement majeurs. C'est une mise à jour incontournable pour automatiser tes workflows techniques et booster ta productivité.</p>
