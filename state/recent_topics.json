@@ -1,5 +1,37 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "Latent Space : Greptile et la validation automatique des pull requests"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "r/LocalLLaMA : Exécution locale d'un modèle Qwen 3.8 27B ternaire sur smartphone"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Ollama v0.40.26 : Support amélioré pour Muse Glimmer et cache MLX"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "StableDiffusion / r/StableDiffusion : MiniMax-H3 couplé à AmaFloat pour réduire la VRAM"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Things : Intégration officielle avec ChatGPT et Claude"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Korben : Kassis 1.2 avec prise en charge de modèles locaux légers"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Vercel : Intégration du modèle GLM 5.4 de Z.ai via Token Pass"
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Vercel : Sortie de Nitro v3 pour le développement d'API et d'agents"
+ },
+ {
   "date": "2026-12-24",
   "title": "Suno Spin : modification de chansons par curseurs"
  },

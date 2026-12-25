@@ -1,5 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>Outils et produits · Things : Intégration officielle avec ChatGPT et Claude</title><link>https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/</link><guid isPermaLink="false">2026-12-25-801d856ebecd</guid><pubDate>Fri, 25 Dec 2026 07:35:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+L'application de gestion de tâches Things intègre le Model Context Protocol (MCP), permettant aux utilisateurs de piloter leur to-do list directement depuis des assistants comme ChatGPT et Claude [1]. Cette mise à jour est annoncée par l'éditeur Cultured Code [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce officielle, l'application prend en charge le MCP en version bêta publique via deux serveurs distincts [1]. Le premier s'exécute localement sur Mac et donne à l'assistant un accès complet aux données de l'application [1]. Le second fonctionne dans le cloud pour permettre la saisie de tâches en déplacement depuis des applications mobiles ou des agents comme ChatGPT, sans pouvoir lire les données existantes [1]. Cette nouveauté nécessite la version 3.26 de Things [1]. D'autres médias, comme TechCrunch et MacRumors, soulignent l'adoption de ce protocole sur l'écosystème Apple [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour essayer cette intégration, mets à jour l'application vers la version 3.26, puis suis les instructions de configuration pour le serveur local ou cloud selon tes besoins [1]. 
+- Cas d'usage 1: Demander à ChatGPT ou Claude de structurer un projet complexe en cours de discussion, puis de créer automatiquement les tâches et en-têtes associés dans Things [1].
+- Cas d'usage 2: Ajouter des rappels et planifier sa semaine à venir par dictée ou par message textuel via un assistant mobile [1].</p>
+<p><strong>Limites</strong>
+Le serveur cloud ne peut pas lire le contenu de tes notes ou listes actuelles, il sert uniquement à ajouter ou modifier des données [1]. Les détails précis sur la configuration exacte et les prérequis de sécurité ne sont pas entièrement documentés dans les sources fournies.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/">TechCrunch (IA) — Popular to-do app Things now works with ChatGPT and Claude</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Outils et produits · Korben : Kassis 1.2 avec prise en charge de modèles locaux légers</title><link>https://korben.info/kassis-1-2-dictee-vocale-mac.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal</link><guid isPermaLink="false">2026-12-25-fa5d28b17edd</guid><pubDate>Fri, 25 Dec 2026 07:34:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Kassis passe en version 1.2 et met à jour son application de dictée vocale 100 % locale sur Mac [1]. Cette mise à jour intègre de nouveaux moteurs de transcription et de traduction plus légers, ainsi qu'une interface entièrement redessinée [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+L'application adopte un design inspiré des Réglages Système de macOS avec une barre latérale translucide et un overlay flottant modernisé [1]. 
+Côté modèles, plusieurs ajouts font leur apparition sur les Mac Apple Silicon:
+- Cohere Transcribe 2 et sa version Nano (465 Mo) passent en mode stable via un runtime MLX isolé [1].
+- Whisper Large v3 Turbo arrive en version Q5 pour un poids de 574 Mo [1].
+- Tencent Hy-MT3 1.8B remplace TranslateGemma 4B pour la traduction locale de 102 langues [1].
+- Qwen 3.5 4B remplace la version précédente pour l'assistant et la reformulation, en évitant d'afficher les réflexions internes [1].</p>
+<p>La mise à jour ajoute également des profils par application (pour adapter ton, style et ponctuation selon le logiciel utilisé), une recherche d'historique insensible aux accents et un outil de test du micro avec VU-mètre [1].</p>
+<p><strong>Comment t'en servir</strong>
+L'application est disponible sur le Mac App Store [1]. 
+- <strong>Cas d'usage 1</strong>: Configurer les profils par application pour adapter automatiquement la ponctuation et le ton entre un message informel sur Slack et un texte structuré sur Notion [1].
+- <strong>Cas d'usage 2</strong>: Utiliser la transcription locale avec Whisper Large v3 Turbo (Q5) pour transcrire de l'audio sans surcharger le stockage de ton Mac [1].</p>
+<p><strong>Limites</strong>
+Le choix des modèles peut s'avérer complexe vu la variété des tailles proposées (de 465 Mo à 2,9 Go), même si l'application intègre un système de recommandation selon la machine [1]. Certains modèles expérimentaux, comme Qwen3-ASR 1.7B, restent cachés derrière un code spécifique dans le Model Lab [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (annonce directe du développeur sur son blog) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://korben.info/kassis-1-2-dictee-vocale-mac.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal">Korben — Kassis 1.2 - Nouveau look et des modèles locaux plus légers</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · r/LocalLLaMA : Exécution locale d'un modèle Qwen 3.8 27B ternaire sur smartphone</title><link>https://news.google.com/rss/articles/CBMipgFBVV95cUxQTWZDZm85S3BFVlU3N19TdDNQRW5nbk9YbWNNa1dMN1g0eDNkeXFPZ2ZDT3lTbklGcm9fZ1JsRFBzaW80elYzUzlRTmpadGtTWjdKS1A3Mm9UVEpDVnBqTVozdDRDQ3lfWnpoclA3eVl5T0FiVXpiM2RFa29PTDBxY0JRbUwtdV9OZHpNaVBTeTJNRlpfX1FJdk15ZjA1RlBNcDJsdy1B?oc=5</link><guid isPermaLink="false">2026-12-25-dede472c68d9</guid><pubDate>Fri, 25 Dec 2026 07:33:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Un retour issu de la communauté Reddit indique qu'un modèle Qwen 3.8 27B en version ternaire de 6,2 Go serait exécuté sur un smartphone équipé d'un processeur Snapdragon 870, directement « bare metal » sans Android ni Linux [1]. </p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer la réalité de cette exécution hors système d'exploitation et obtenir des mesures de performance précises (vitesse de génération, consommation). Pour cela, il convient de suivre les publications techniques sur le sous-reddit r/LocalLLaMA et les dépôts de code associés.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQTWZDZm85S3BFVlU3N19TdDNQRW5nbk9YbWNNa1dMN1g0eDNkeXFPZ2ZDT3lTbklGcm9fZ1JsRFBzaW80elYzUzlRTmpadGtTWjdKS1A3Mm9UVEpDVnBqTVozdDRDQ3lfWnpoclA3eVl5T0FiVXpiM2RFa29PTDBxY0JRbUwtdV9OZHpNaVBTeTJNRlpfX1FJdk15ZjA1RlBNcDJsdy1B?oc=5">r/LocalLLaMA — Qwen 3.8 27B (ternary, 6.2 GB) running bare metal on a Snapdragon 870 phone: no Android, no Linux - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Ollama v0.40.26 : Support amélioré pour Muse Glimmer et cache MLX</title><link>https://github.com/ollama/ollama/releases/tag/v0.40.26</link><guid isPermaLink="false">2026-12-25-47229d1e3bc7</guid><pubDate>Fri, 25 Dec 2026 07:32:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Ollama publie la version v0.40.26, qui apporte un support amélioré pour les appels d'outils avec Muse Glimmer (versions 1.0 et 1.5) ainsi qu'un cache de prompt conservé sur le runner MLX lors des modifications de réponses par le client pour Claude Code [1]. Cette mise à jour accélère également le streaming de réponses longues via l'API compatible OpenAI et corrige divers bugs, dont l'absence d'erreur sur les appels d'outils avec arguments vides et un problème d'installation sous macOS [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut tester concrètement le gain de vitesse sur Claude Code avec le cache MLX et la stabilité des appels d'outils Muse Glimmer. Pour cela, consulte le dépôt GitHub officiel d'Ollama et les notes de version de la v0.40.26 [1].</p>
+<p><strong>Fiabilité</strong>: Officiel (basé sur les notes de version de l'éditeur) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama (versions) — v0.40.26</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Agents et automatisation · Latent Space : Greptile et la validation automatique des pull requests</title><link>https://latent.space/p/greptile/</link><guid isPermaLink="false">2026-12-25-1d0dae4fa416</guid><pubDate>Fri, 25 Dec 2026 07:31:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Certains clients de Greptile autorisent désormais des agents autonomes à fusionner des pull requests en production sans intervention humaine, selon les déclarations du PDG Daksh Gupta [1]. L'outil v6 et sa boucle de correction automatique marquent un tournant dans l'automatisation de la validation du code [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+L'usage des bots de revue a évolué vers une boucle automatisée appelée Grep Loop [1]. Un agent de codage pousse un correctif, Greptile l'analyse, signale les bogues, et l'agent applique une correction en autonomie avant la fusion [1]. Selon les données communiquées par Greptile via son Validation Bench, la version v6 à un dollar détecte 69,8 % des bogues jugés sévères et critiques [1]. L'évaluation de ces outils repose désormais sur la précision, le taux de rappel et l'indépendance des agents en cascade [1].</p>
+<p><strong>Comment t'en servir</strong>
+Tu peux tester l'approche en connectant l'API de Greptile à tes flux de validation de code pour automatiser la détection de bogues sur des modifications ciblées [1]. 
+- Cas d'usage 1: Automatiser la relecture des pull requests simples pour filtrer les erreurs de logique avant qu'un humain ne s'en charge [1].
+- Cas d'usage 2: Mettre en place une boucle de correction où un agent modifie le code signalé par l'outil, puis soumet de nouveau le tout à la validation [1].</p>
+<p><strong>Limites</strong>
+L'automatisation pose des problèmes spécifiques d'évaluation: un agent ne sait pas ignorer une remarque superficielle et risque de réécrire du code fonctionnel par excès de zèle [1]. De plus, réduire les coûts d'inférence en baissant le niveau de raisonnement fait courir le risque de laisser passer des bogues critiques [1]. Les performances réelles dépendent fortement de la sensibilité du code modifié, comme les modules liés à la facturation [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Annonce officielle de l'éditeur / Données de benchmark non testées indépendamment [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://latent.space/p/greptile/">Latent Space — The Death of Human Code Review? — Greptile CEO Daksh Gupta</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · Vercel : Intégration du modèle GLM 5.4 de Z.ai via Token Pass</title><link>https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass</link><guid isPermaLink="false">2026-12-25-75c598dfe82b</guid><pubDate>Fri, 25 Dec 2026 07:30:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Selon l'annonce officielle de Vercel, le modèle de code et d'agents GLM 5.4 de Z.ai est désormais disponible via Vercel Token Pass sous l'identifiant <code>zai/glm-5.4</code> [1]. Ce modèle multimodal accepte texte et image, offre une fenêtre de contexte de 1 million de tokens, et intègre des fonctionnalités telles que l'appel d'outils et la mise en cache du contexte [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il conviendrait de confirmer en pratique la latence réelle de l'inférence avec raisonnement et le comportement des quotas selon les plans, en consultant la documentation officielle de Vercel et de Z.ai.</p>
+<p><strong>Fiabilité</strong>: Officiel (source intéressée).</p>
+<p><small></p>
+<ol>
+<li><a href="https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass">Vercel (changelog) — GLM 5.4 from Z.ai is now available on Vercel Token Pass</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · Vercel : Sortie de Nitro v3 pour le développement d'API et d'agents</title><link>https://vercel.com/blog/nitro-v3-on-vercel</link><guid isPermaLink="false">2026-12-25-2e5d5ac26190</guid><pubDate>Fri, 25 Dec 2026 07:29:13 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Nitro v3 est disponible et se présente comme un framework serveur open-source réécrit pour les API, les applications web et les agents [1]. Selon l'annonce de Vercel, cette version mise sur les API Web standard, un cœur allégé et des builds plus rapides que la version 2 [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon Vercel, Nitro v3 est déjà utilisé en production sur leur infrastructure pour faire tourner le Workflow Server à hauteur d'environ 500 millions de requêtes par jour [1]. L'éditeur communique des gains de performance mesurés en production, dont une baisse de la latence médiane pour l'enregistrement des événements de workflow (passant d'environ 150 ms à 70 ms) et une réduction de la latence p99 des API REST de 13 % [1]. L'utilisation de la mémoire de pointe aurait également baissé de 6 % sur le calcul préchauffé et de 8 % à froid [1]. Le framework intègre de nouvelles options de configuration, comme <code>vercel.functionRules</code> dans le fichier de configuration pour ajuster la mémoire, la durée maximale et les régions par route, ainsi que la prise en charge des tâches planifiées et des files d'attente [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour tester le framework, tu peux créer un nouveau projet avec la commande <code>npx nitro@latest create</code>, puis lancer <code>vercel deploy</code> depuis le répertoire du projet [1]. Vercel détecte automatiquement Nitro pour déployer les routes en tant que fonctions [1]. 
+Cas d'usage concrets:
+- Déployer une API REST avec des règles de routage spécifiques et cibler une région géographique précise pour se rapprocher de ta base de données [1].
+- Gérer des tâches planifiées ou traiter des messages de files d'attente directement via la configuration du framework [1].</p>
+<p><strong>Limites</strong>
+Les chiffres de performance communiqués proviennent d'une source intéressée et reflètent un cas d'usage interne spécifique à Vercel [1]. De plus, la fonctionnalité de tâches planifiées de Nitro reste marquée comme expérimentale [1]. Les détails sur les tarifs précis de déploiement ne sont pas communiqués dans la source.</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (source intéressée) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://vercel.com/blog/nitro-v3-on-vercel">Vercel (changelog) — Nitro v3 on Vercel</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · StableDiffusion / r/StableDiffusion : MiniMax-H3 couplé à AmaFloat pour réduire la VRAM</title><link>https://news.google.com/rss/articles/CBMirAFBVV95cUxQa09wU1E2UFRFVGJhc3FYUHAtNXZVRUc2RzNTZTRPNXpQU29LWHNtZVhmX0J6NXFZMzBuVUlXeGc3Y0hHbG5HQ3diV3BleGo1MnVLWTBwSGF3cW5FMWxnOC1za1E2X2ZaM3VRRHpBRl9tVHpRRFo1SXd1ZElOaUxaR3dMVEpzeE8tVk10NTB5YXZidkpjaWJwZk4yMzkzeFZROU41UnpvYV84c0xi?oc=5</link><guid isPermaLink="false">2026-12-25-32b5454d1d89</guid><pubDate>Fri, 25 Dec 2026 07:28:13 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5 · à confirmer</em></p>
+<p>Une discussion sur r/StableDiffusion indique l'utilisation conjointe de MiniMax-H3 et d'AmaFloat pour réduire la consommation de VRAM de 19,5 Go, tout en conservant une qualité vidéo et audio identique image par image [1]. Une autre publication mentionne l'utilisation de MiniMax H3 associé à une LoRA (Spaghetti Era LoRA) pour une création visuelle thématique [2]. Les détails techniques précis de l'implémentation et les configurations matérielles requises ne sont pas fournis dans les textes disponibles.</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer l'efficacité réelle d'AmaFloat sur la VRAM via des tests indépendants et trouver la documentation officielle du projet. Regarde directement sur le dépôt GitHub ou le fil de discussion d'origine sur r/StableDiffusion [1].</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQa09wU1E2UFRFVGJhc3FYUHAtNXZVRUc2RzNTZTRPNXpQU29LWHNtZVhmX0J6NXFZMzBuVUlXeGc3Y0hHbG5HQ3diV3BleGo1MnVLWTBwSGF3cW5FMWxnOC1za1E2X2ZaM3VRRHpBRl9tVHpRRFo1SXd1ZElOaUxaR3dMVEpzeE8tVk10NTB5YXZidkpjaWJwZk4yMzkzeFZROU41UnpvYV84c0xi?oc=5">r/StableDiffusion — MiniMax-H3 × AmaFloat | 19.5 GB less VRAM, frame-for-frame identical video and audio - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZHFFT2ZZekFEMmpqWnNudWVSeVp3Y1diOUxVbUxiXzVYSjhwenktV3F4Ykt0bnh1UUdLSFpxMGhLYUdCYzNsbU1LazhqQ2VZb2g1RktyT2h2Q2E4YWlPMUQ2M19GNDRHYW9NRWZHS1NvdlNQTEhReV92Ukl3eThsMEVvblp0elVrUUV0bFk5ZDdqcmdTZnRvaHdZRjRfV080aHVTT1E4aHJtWWc?oc=5">r/StableDiffusion — I made a cozy AI fireplace for Christmas. It gets less cozy. (MiniMax H3 + Spaghetti Era LoRA) - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>IA locale et open source · Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer</title><link>https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1</link><guid isPermaLink="false">2026-12-24-c7a7fbfb23de</guid><pubDate>Thu, 24 Dec 2026 07:17:35 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5</em></p>
 <p><strong>En bref</strong>
 La version v0.40.26-rc0 d'Ollama déploie une refonte du support de Muse Glimmer, notamment sur l'analyse et l'exécution des appels de fonctions (<em>tool calling</em>). Cette pré-version intègre aussi des ajustements pour la gestion des agents et du streaming OpenAI [1].</p>
