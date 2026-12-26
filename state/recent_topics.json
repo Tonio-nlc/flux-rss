@@ -1,5 +1,33 @@
 [
  {
+  "date": "2026-12-26",
+  "title": "Anthropic Claude Opus 5.6 : retours sur la paranoïa excessive des règles et garde-fous"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "InclusionAI Ling 3.3 Flash : analyse d'intelligence et intégration open-weight"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "llama.cpp : intégration des formats de poids ultra-compressés (1 à 3.5 bit)"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "vLLM v0.36.0 : support étendu pour Qwen4 MoE multi-matériel"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "LangChain : guide complet pour le passage des agents en production"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "LangChain : utilisation du machine learning classique pour analyser les scores d'évaluation"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Inference Cooperative : nouvelle infrastructure d'inférence collaborative"
+ },
+ {
   "date": "2026-12-25",
   "title": "Latent Space : Greptile et la validation automatique des pull requests"
  },
