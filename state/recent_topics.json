@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-27",
+  "title": "Anthropic Claude 5.6 : retours sur la rigidité excessive des garde-fous"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "MiniMax H3 : pipelines VFX et workflows vidéo locaux sur 16 Go de VRAM"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "LocalSR 0.8.0 : application open-source d'upscaling local multi-modèles"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Finextra : 'Agentic Wallets' et paiements sécurisés pour agents IA"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Vercel AI Gateway : lancement du routage automatique (Auto Routing)"
+ },
+ {
   "date": "2026-12-26",
   "title": "Anthropic Claude Opus 5.6 : retours sur la paranoïa excessive des règles et garde-fous"
  },
