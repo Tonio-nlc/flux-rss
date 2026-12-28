@@ -1,5 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>IA locale et open source · loudkit 0.2.0 : Synthèse vocale hors-ligne et clonage sur iPhone</title><link>https://news.google.com/rss/articles/CBMipgFBVV95cUxPT3UtREVpeFhRTUZVa1NPd24xZGJ3MW1yY29SMmZRM1FBYVRCTHJKNXp6Ujk5SzNFZW5zNFBaOWphSkw2ajRxUUFCR2Jod3lMMExucjRXVlR2YWNjcTQ4T3pRTlJkR1BkaV84OGFFVFhxdVd0Q0RqdnZuOG5ycDNBbm1LTHJWcjFhazNaZ19qSjA2Ny1odFJJRDlpRVRaM0RnY2xFR3JR?oc=5</link><guid isPermaLink="false">2026-12-28-8092be5940d9</guid><pubDate>Mon, 28 Dec 2026 08:01:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>La version 0.2.0 de loudkit propose une synthèse vocale hors-ligne sur iPhone, intégrant désormais 64 voix ainsi qu'une fonction améliorée de clonage vocal [1]. Cet outil permet de générer des voix off et de cloner des voix directement sur l'appareil, sans nécessiter de connexion au cloud.</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer les performances réelles du clonage vocal et l'utilisation matérielle exacte en consultant le dépôt de code officiel ou les documentations techniques associées.</p>
+<p><strong>Fiabilité</strong>: Annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPT3UtREVpeFhRTUZVa1NPd24xZGJ3MW1yY29SMmZRM1FBYVRCTHJKNXp6Ujk5SzNFZW5zNFBaOWphSkw2ajRxUUFCR2Jod3lMMExucjRXVlR2YWNjcTQ4T3pRTlJkR1BkaV84OGFFVFhxdVd0Q0RqdnZuOG5ycDNBbm1LTHJWcjFhazNaZ19qSjA2Ny1odFJJRDlpRVRaM0RnY2xFR3JR?oc=5">r/LocalLLaMA — loudkit 0.2.0: Natural-sounding offline TTS on iPhone, now with 64 voices and better voice cloning - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Muse 30B : Inférence locale optimisée à 63 TPS avec 9 Go de VRAM</title><link>https://news.google.com/rss/articles/CBMipgFBVV95cUxOallMQmNnbEF4bGtfU3QxcVpZMTBscVRWaHJrRVZ6Q1RUY2xHX2tKRkxnbFA3cUVCWHhyYjU4Q3lpWEpsdXZTMnl4czNsNXNjTDZlV29PME9tSEl5bkdBR1Z1TFN5WVpmcmhtY0VfUnhhc1I5RjU5Q09pd0ZqcVFsa2xxMnpOVXZPaWN0T3R4UTIyMGxRcmtuM1NZZklHbFM1VWo1c2tR?oc=5</link><guid isPermaLink="false">2026-12-28-90d123343e2a</guid><pubDate>Mon, 28 Dec 2026 08:00:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Un retour communautaire rapporte l'exécution locale du modèle Muse 30B en utilisant 9 Go de VRAM, avec une vitesse atteignant 63 tokens par seconde à une profondeur de 100k, pour une capacité de contexte de 250k [1]. Selon ces mêmes retours, le modèle conserverait 95 % du score BF16 sur le benchmark LCBv6 [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait obtenir une communication officielle ou un test indépendant documentant les conditions exactes de l'inférence, la quantification utilisée, ainsi que la configuration matérielle complète. Pour cela, surveille les publications techniques sur GitHub, les discussions approfondies sur le sous-reddit LocalLLaMA ou les retours d'autres testeurs indépendants.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOallMQmNnbEF4bGtfU3QxcVpZMTBscVRWaHJrRVZ6Q1RUY2xHX2tKRkxnbFA3cUVCWHhyYjU4Q3lpWEpsdXZTMnl4czNsNXNjTDZlV29PME9tSEl5bkdBR1Z1TFN5WVpmcmhtY0VfUnhhc1I5RjU5Q09pd0ZqcVFsa2xxMnpOVXZPaWN0T3R4UTIyMGxRcmtuM1NZZklHbFM1VWo1c2tR?oc=5">r/LocalLLaMA — Running Muse 30b on 9GB VRAM with 250k ctx, 63 TPS at 100k depth on a 3080 (T=1), and 95% of BF16 score on LCBv6 - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · JSON Huang : Algorithme de parsing JSON ultra-rapide sur GPU</title><link>http://chunkofcoal.com/posts/gpu-json/</link><guid isPermaLink="false">2026-12-28-9720a753fae0</guid><pubDate>Mon, 28 Dec 2026 07:59:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong><br />
+JSON Huang est une proposition d'algorithme expérimental visant à parser du JSON directement sur le processeur graphique (GPU) [1]. L'objectif affiché est d'accélérer le traitement des flux de données structurées pour les applications gourmandes.</p>
+<p><strong>Ce qui est nouveau</strong><br />
+L'approche consiste à transformer une séquence d'octets en un tableau de jetons JSON structuré en six étapes, en réduisant le problème à des primitives parallèles comme les tris par préfixe (<em>prefix scans</em>) et les applications de fonctions (<em>maps</em>) [1]. L'auteur utilise pour cela une bibliothèque Rust nommée <em>pleasant</em> [1]. Pour l'instant, les benchmarks comparatifs face aux parseurs CPU existants comme simdjson ne sont pas encore publiés, l'auteur indique simplement y travailler en local [1].</p>
+<p><strong>Comment t'en servir</strong><br />
+Tu peux consulter la description détaillée de l'algorithme et explorer le code de la bibliothèque <em>pleasant</em> sur les dépôts associés partagés par l'auteur [1]. Côté cas d'usage, ce type de méthode cible à terme le traitement massif de flux JSON pour les pipelines d'intelligence artificielle ou le traitement de données à haute performance, une fois les versions stables disponibles.</p>
+<p><strong>Limites</strong><br />
+Il s'agit d'une série d'articles explicatifs en cours de publication [1]. Aucun test indépendant, métrique de performance vérifiée ou comparatif chiffré n'est disponible à ce stade pour attester d'un gain réel face aux solutions CPU actuelles [1]. Le prix et la configuration matérielle requise ne sont pas précisés [1].</p>
+<p><strong>Angle vidéo</strong><br />
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong><br />
+Annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="http://chunkofcoal.com/posts/gpu-json/">Hacker News (150+ points) — JSON Huang: an algorithm for parsing JSON on GPUs</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · MiniMax H3 : LoRA de suppression d'objets en une phrase sans masque</title><link>https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNHVsM0ZiTGlGMTdsNWpuYVZ5QmZJaWF5eVhjZ0drMENxcG9ZU0dnWjJQNVNtNnBWS1k5Y2d6aGtqYVN3Yk1PREFOblFmYmdBVk5tT0pUWjZqV2JacXIxdnZnaktLa1poVFZEUFlOTXVHVmxyTk5sdXZXcU9meFk3QjYyR3k3Y0M1bHhESmZ2T1c2dEUxNVItTHdxTGNLOVozYkJCeUpJazlIQQ?oc=5</link><guid isPermaLink="false">2026-12-28-90ca29b6493c</guid><pubDate>Mon, 28 Dec 2026 07:58:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Un membre de la communauté Reddit a entraîné une LoRA pour le modèle MiniMax H3 permettant de supprimer des éléments nommés dans une vidéo à l'aide d'une simple phrase, et ce sans utiliser de masque [1]. Cette approche offre un moyen textuel et rapide de nettoyer des éléments indésirables, en évitant le masquage manuel.</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer la disponibilité des fichiers d'entraînement, la méthode exacte et la stabilité des résultats. Il faut regarder sur le dépôt de la communauté ou le fil Reddit d'origine [1], car aucune documentation officielle n'est disponible.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNHVsM0ZiTGlGMTdsNWpuYVZ5QmZJaWF5eVhjZ0drMENxcG9ZU0dnWjJQNVNtNnBWS1k5Y2d6aGtqYVN3Yk1PREFOblFmYmdBVk5tT0pUWjZqV2JacXIxdnZnaktLa1poVFZEUFlOTXVHVmxyTk5sdXZXcU9meFk3QjYyR3k3Y0M1bHhESmZ2T1c2dEUxNVItTHdxTGNLOVozYkJCeUpJazlIQQ?oc=5">r/StableDiffusion — I trained a MiniMax H3 LoRA that removes things you name. One sentence, no mask - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · Latentia Candid v1.1 : Nouveau merge MOSS-Image 5B et quantisation W4A8</title><link>https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc25LOG1EcDhqZTFxNmJEOTF5ZGlXWDg3T2lwQ2tnWWtSaGwxRVpWYTN6MWN4OTFjamROR3I1Qzd4Rjl4bUE3by1NNXZsc2M4MzRDTHV3Vml1NlVleXNHSnR2UDFHaVdydWZVTmZhY29HancxNWQxdzhsTjFRQjdfSllScjJhQlZyNWRGRDJaNFg1cjVVd2xRUkozaTNzOFNoaWJKOTVYNHQ?oc=5</link><guid isPermaLink="false">2026-12-28-ceff22ab7ed1</guid><pubDate>Mon, 28 Dec 2026 07:57:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Latentia Candid v1.1 est un merge MOSS-Image 5B Base/SFT qui intègre des corrections de contraste, des couleurs plus nettes et une quantisation W4A8 de 3,68 GiB [1]. Ce modèle open-source optimisé vise à réduire la consommation de mémoire et à corriger les problèmes de contraste rencontrés sur les versions précédentes [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer le fonctionnement réel de ce merge et l'impact de la quantisation W4A8 via un test indépendant ou une documentation officielle. Il faut regarder sur le dépôt Reddit associé ou les plateformes de partage de modèles pour trouver les instructions de test.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc25LOG1EcDhqZTFxNmJEOTF5ZGlXWDg3T2lwQ2tnWWtSaGwxRVpWYTN6MWN4OTFjamROR3I1Qzd4Rjl4bUE3by1NNXZsc2M4MzRDTHV3Vml1NlVleXNHSnR2UDFHaVdydWZVTmZhY29HancxNWQxdzhsTjFRQjdfSllScjJhQlZyNWRGRDJaNFg1cjVVd2xRUkozaTNzOFNoaWJKOTVYNHQ?oc=5">r/StableDiffusion — Latentia Candid v1.1 (MOSS-Image 5B Base/SFT merge) - fixed contrast blowout, cleaner color, and a rebuilt 3.68 GiB W4A8 quant - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Finance et IA · AWS : Lancement d'un module de paiement gratuit pour agents IA</title><link>https://news.google.com/rss/articles/CBMiwAFBVV95cUxNV0pIaWVSVWM0bVJGTlJ5SmNOT0pyNjZYQXNLN0lFeHRvcG9kekFWRnVXZTA3NkJZUF81RklwVEx3VUxKTlFnRXBPWV9nY3AycU4zSlhrVk0wTFY4TWZDaFB2ZWJSWTY5cWxqVlZuVzlNRHJ1b1pNdDB1Z1IzN3VGX0tBUDg0ZjI2MGxjUDhfX2poQS1xS1EwWVZPSXhnM3c2Uk9uVHFkSWpFbnpoSnltdmh4ZlhQVUpBcHV1R1o3d1k?oc=5</link><guid isPermaLink="false">2026-12-28-8af4470cb737</guid><pubDate>Mon, 28 Dec 2026 07:56:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Selon un article de Finextra, AWS lance un module de paiement gratuit permettant aux marchands de déléguer le tunnel d'achat et le paiement à des agents autonomes [1]. La couverture complémentaire de Finextra Research aborde ce sujet sous l'angle de la gratuité du tunnel pour les marchands tout en déléguant les paiements à d'autres acteurs [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer les conditions d'utilisation exactes de ce module auprès de la documentation officielle d'AWS et consulter des tests indépendants pour évaluer son intégration technique.</p>
+<p><strong>Fiabilité</strong>: Annonce médiatique basée sur un article de Finextra [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNV0pIaWVSVWM0bVJGTlJ5SmNOT0pyNjZYQXNLN0lFeHRvcG9kekFWRnVXZTA3NkJZUF81RklwVEx3VUxKTlFnRXBPWV9nY3AycU4zSlhrVk0wTFY4TWZDaFB2ZWJSWTY5cWxqVlZuVzlNRHJ1b1pNdDB1Z1IzN3VGX0tBUDg0ZjI2MGxjUDhfX2poQS1xS1EwWVZPSXhnM3c2Uk9uVHFkSWpFbnpoSnltdmh4ZlhQVUpBcHV1R1o3d1k?oc=5">Finextra — Deep Dive: AWS gives merchants free agent checkout and leaves the payments others: By Sam Boboev - Finextra Research</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>Nouveaux modèles et labos · Anthropic Claude 5.6 : retours sur la rigidité excessive des garde-fous</title><link>https://simonwillison.net/2026/Dec/26/sholto-douglas/</link><guid isPermaLink="false">2026-12-27-f477e07a835c</guid><pubDate>Sun, 27 Dec 2026 07:06:15 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
 <p>Selon les retours relayés par Simon Willison et des articles de The Decoder et Tom's Guide, le modèle Claude 5.6 (Opus) d'Anthropic montre une rigidité excessive face à ses garde-fous [1]. Cette application trop stricte des règles entraîne des blocages et des suppressions involontaires de données de recherche, ce qui freine la productivité [1]. </p>
 <p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer la portée exacte de ces comportements sur les versions Sonnet via une documentation officielle d'Anthropic ou des tests indépendants, en consultant le blog officiel de l'entreprise et les rapports de retours utilisateurs.</p>

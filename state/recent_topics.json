@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-28",
+  "title": "loudkit 0.2.0 : Synthèse vocale hors-ligne et clonage sur iPhone"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Muse 30B : Inférence locale optimisée à 63 TPS avec 9 Go de VRAM"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "MiniMax H3 : LoRA de suppression d'objets en une phrase sans masque"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Latentia Candid v1.1 : Nouveau merge MOSS-Image 5B et quantisation W4A8"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "JSON Huang : Algorithme de parsing JSON ultra-rapide sur GPU"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "AWS : Lancement d'un module de paiement gratuit pour agents IA"
+ },
+ {
   "date": "2026-12-27",
   "title": "Anthropic Claude 5.6 : retours sur la rigidité excessive des garde-fous"
  },
