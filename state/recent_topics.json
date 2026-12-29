@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-29",
+  "title": "Ling-3.3-flash 560B : Exécution locale via NVMe"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Qwen4-35B-A3B NVFP4 : Inférence ultra-rapide sous Windows"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "MAGI 2 : Sortie open-source des modèles vidéo et image"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Rclip v5 : Recherche visuelle locale en CLI"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "LangChain : Évaluation automatisée des agents depuis les traces"
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Loom : Reconstruction complète d'une app Mac avec l'IA en 6 semaines"
+ },
+ {
   "date": "2026-12-28",
   "title": "loudkit 0.2.0 : Synthèse vocale hors-ligne et clonage sur iPhone"
  },

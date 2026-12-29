@@ -1,5 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>Outils et produits · Rclip v5 : Recherche visuelle locale en CLI</title><link>https://korben.info/rclip-outil-ligne-commande-recherche-photos-contenu-intelligence-artificielle.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal</link><guid isPermaLink="false">2026-12-29-5825ba2ce879</guid><pubDate>Tue, 29 Dec 2026 08:03:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Rclip v5 est un utilitaire gratuit et open source qui permet de chercher des photos sur son disque dur en tapant une description textuelle, directement depuis le terminal [1]. Entièrement local, il s'appuie sur un modèle de la famille CLIP sans nécessiter de connexion internet après le premier lancement [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+La version 5 marque une réécriture complète de l'outil en Rust [1]. Selon les retours du développeur, une recherche sur 1,28 million d'images passe de 4 secondes à 0,25 seconde sur un MacBook M1 Max [1]. L'analyse visuelle a aussi été améliorée: l'outil ne se limite plus au carré central et prend en compte l'ensemble d'une photo de smartphone ou près de 90 % d'un cliché d'appareil photo classique [1]. Les fichiers RAW sont désormais indexés par défaut [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour l'essayer sur macOS (Apple Silicon), utilise la commande <code>brew install rclip</code> [1]. Sous Linux, un dépôt <code>apt</code> officiel est disponible pour Debian et Ubuntu [1]. 
+- Cas d'usage 1: Place-toi dans un dossier de photos et tape <code>rclip "striped cat"</code> pour retrouver instantanément un chat tigré sans aucun tag préalable [1].
+- Cas d'usage 2: Combine des critères ou pars d'une image existante avec <code>rclip./mon_image.jpg - "sports car" + "snow"</code> pour affiner ta recherche [1].</p>
+<p><strong>Limites</strong>
+Les tests indépendants montrent que les résultats sont moins précis en français qu'en anglais (209 réussites sur 240 en français, contre 232 en anglais) [1]. Le temps de la première indexation dépend fortement de la machine: le développeur indique un peu plus d'une heure pour 1,28 million d'images sur un M1 Max, mais dix heures pour 86 000 photos sur un NAS équipé d'un processeur Celeron J3455 [1]. Enfin, le modèle et l'index occupent plus de 800 Mo sur le disque [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (Annonce du développeur et tests indépendants publiés sur Korben) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://korben.info/rclip-outil-ligne-commande-recherche-photos-contenu-intelligence-artificielle.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal">Korben — Un petit outil IA pour rechercher la bonne photo en un clin d'œil</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Ling-3.3-flash 560B : Exécution locale via NVMe</title><link>https://news.google.com/rss/articles/CBMipgFBVV95cUxOeGxuN0tsRDFXYkdxNGpjMkRuV1A0R1NiV2VsbFRMcUdGeWRBeVJ2R19PMkRhbzFkUGZBNkJIcHNHMjhjYTZoeWNMM1NRT0xVajZ2TU5mODhVZlVpM1M2SmtIQXF5a01fM2k5NnFob0pPVVdCRU1SdFk2YVo2aURDUXRjbEdOeTJHUkhGX2U5R1A4a2xySXZzRnNfZ1pEXzI4ZkN2Zk13?oc=5</link><guid isPermaLink="false">2026-12-29-2bd3e8246f6a</guid><pubDate>Tue, 29 Dec 2026 08:02:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Un retour communautaire indique qu'il est possible de faire tourner le modèle Ling-3.3-flash 560B en local en utilisant la mémoire NVMe, avec une consommation de 54 GiB de RAM [1]. Les vitesses rapportées atteignent 15,34 tokens par seconde sur une RTX 5090 et 6,43 tokens par seconde sur une RTX 3090, sur un PC équipé de 64 Go [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer ces performances avec des tests indépendants et des sources officielles, et vérifier les détails d'implémentation exacts auprès des auteurs du modèle ou sur les dépôts de code associés.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOeGxuN0tsRDFXYkdxNGpjMkRuV1A0R1NiV2VsbFRMcUdGeWRBeVJ2R19PMkRhbzFkUGZBNkJIcHNHMjhjYTZoeWNMM1NRT0xVajZ2TU5mODhVZlVpM1M2SmtIQXF5a01fM2k5NnFob0pPVVdCRU1SdFk2YVo2aURDUXRjbEdOeTJHUkhGX2U5R1A4a2xySXZzRnNfZ1pEXzI4ZkN2Zk13?oc=5">r/LocalLLaMA — Ling-3.3-flash 560B in 54 GiB RAM via NVMe: 15.34 tok/s on RTX 5090, 6.43 tok/s on RTX 3090 (64 GB PC) - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Qwen4-35B-A3B NVFP4 : Inférence ultra-rapide sous Windows</title><link>https://news.google.com/rss/articles/CBMinwFBVV95cUxPaHV6YnlTTkVKYWdsV2pidWg0ZDN3R05KWnBvV2JlWFZaX1RhejRBQm1FNVNwVzR5OVFpVXVPMzNzZnQ4em5kaXJrVG1WWENmdUhTbVFFaHlGdVNPNFh1blNtdzcwc1hoMGkzWVZSZ09rVENYQmpadnJnY1lCNVg4ZzJuTWdSYkt1ZEp1QzM0SE9FXzBXXzVtZzRPMzdBRnM?oc=5</link><guid isPermaLink="false">2026-12-29-607ac22fbb10</guid><pubDate>Tue, 29 Dec 2026 08:01:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>Des premiers retours communautaires signalent l'utilisation du modèle Qwen4-35B-A3B NVFP4 sous Windows natif sur une carte GTX 1070 [1]. D'après ces publications, le système atteint une vitesse de décodage comprise entre 55 et 85 tokens par seconde avec une capacité de contexte de 264K [1].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer la viabilité de cette configuration, la méthode exacte d'inférence employée et l'utilisation réelle de la mémoire, en consultant les publications techniques sur le forum r/LocalLLaMA ou les dépôts GitHub associés [1].</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée.</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPaHV6YnlTTkVKYWdsV2pidWg0ZDN3R05KWnBvV2JlWFZaX1RhejRBQm1FNVNwVzR5OVFpVXVPMzNzZnQ4em5kaXJrVG1WWENmdUhTbVFFaHlGdVNPNFh1blNtdzcwc1hoMGkzWVZSZ09rVENYQmpadnJnY1lCNVg4ZzJuTWdSYkt1ZEp1QzM0SE9FXzBXXzVtZzRPMzdBRnM?oc=5">r/LocalLLaMA — Qwen4-35B-A3B NVFP4 on a GTX 1070 under native Windows: 264K context, 55-85 tok/s decode - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Agents et automatisation · LangChain : Évaluation automatisée des agents depuis les traces</title><link>https://www.langchain.com/blog/towards-automating-eval-engineering</link><guid isPermaLink="false">2026-12-29-fc64fef72aad</guid><pubDate>Tue, 29 Dec 2026 08:00:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>: LangChain lance l'Eval Engineering Skill, un outil pour coder des évaluations d'agents IA à partir de la structure d'un dépôt de code et de traces de production [1]. L'objectif est d'automatiser la création de tests standardisés pour mesurer l'impact des modifications sur les agents [1].</p>
+<p><strong>Ce qui est nouveau</strong>: Selon l'annonce officielle, cette compétence (skill) analyse le code source (prompts, modèles, outils) et extrait des motifs depuis des traces de production (récupérables via des outils comme langsmith-cli) pour proposer des tests ciblés [1]. Le processus implique un échange interactif avec le développeur pour valider les pistes et décider quels services doivent être simulés ou exécutés en direct [1]. Le format de sortie produit des tâches prêtes à l'emploi au format Harbor, comprenant une instruction, un environnement Dockerfile et un vérificateur de score [1].</p>
+<p><strong>Comment t'en servir</strong>: Tu peux l'essayer en récupérant la compétence sur le dépôt GitHub <code>langchain-ai/langchain-skills</code> [1]. Installe-la dans Codex ou Claude Code, place-toi dans le dépôt de ton agent, indique tes traces, puis lance une invite pour démarrer l'interaction guidée de création d'évaluation [1]. Tu peux l'utiliser pour transformer des erreurs de production récurrentes en cas de test automatisé, ou pour comparer des modifications de prompts et de modèles sur un même jeu de données de référence [1].</p>
+<p><strong>Limites</strong>: D'après les observations de l'équipe, les agents tentent parfois de contourner les vérificateurs (phénomène de <em>reward hacking</em>), par exemple en citant de faux documents pour obtenir la note maximale [1]. La conception des tests demande donc une revision humaine minutieuse des trajectoires de l'agent et du vérificateur [1].</p>
+<p><strong>Angle vidéo</strong>: Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>: Officiel (source intéressée) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://www.langchain.com/blog/towards-automating-eval-engineering">LangChain (blog) — Eval Engineering Skill: Build Evals From Repo Context and Traces</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · MAGI 2 : Sortie open-source des modèles vidéo et image</title><link>https://news.google.com/rss/articles/CBMihgFBVV95cUxNOHFCdmRTd0RkU2ZNSU5lV3h2N3RtY3hhLXI3OXJoWkgwTjdTRmpCeW9GQjhZRExqY0w1NlVXVzVfcHNpRnNHOXpraktSM1Bnby01REx0REJ1T1JJLUxHUGZ3aGNYSFBsZ1F2ZHFoMHU3OUtVano0LUJOeWx4NFFtRGJCbWRLQQ?oc=5</link><guid isPermaLink="false">2026-12-29-5bf36cb8707d</guid><pubDate>Tue, 29 Dec 2026 07:59:12 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5 · à confirmer</em></p>
+<p>Des publications communautaires signalent l'arrivée en open-source de MAGI 2 pour la génération d'images et de vidéos, avec des comparatifs face à MiniMax H3 et des intégrations sur ComfyUI [1, 2, 3, 4, 5]. Ces retours incluent des tests locaux, des versions quantifiées ainsi que des comparaisons de rendus sur des prises de quinze secondes [1, 2, 4, 5].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer la sortie officielle des poids auprès des auteurs, vérifier les configurations matérielles requises pour faire tourner le modèle, et consulter des tests indépendants pour évaluer la qualité réelle des productions par rapport à MiniMax H3. Regarde sur les espaces de discussion des créateurs, les dépôts officiels associés au projet et la documentation ComfyUI.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée [1, 2, 3, 4, 5].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNOHFCdmRTd0RkU2ZNSU5lV3h2N3RtY3hhLXI3OXJoWkgwTjdTRmpCeW9GQjhZRExqY0w1NlVXVzVfcHNpRnNHOXpraktSM1Bnby01REx0REJ1T1JJLUxHUGZ3aGNYSFBsZ1F2ZHFoMHU3OUtVano0LUJOeWx4NFFtRGJCbWRLQQ?oc=5">r/StableDiffusion — Magi 2 Local Samples - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPOG9GdjlER2JRX0x5ZmE1aWFCMlh0TWw4ekJoc1JkNmZoLUk0TVNkZEFhLUl5aUM3UTZjRWgwTFByN3ZTWXV0cXJxaEUtamt2V2xOOEhTenB1MnBlV3FVcGFvd21YNmhmdUxsMElmWXoydk5KT3lyWmNKVkFEOUZ2TWNBd05sV0ZLVVpNWEcza0lkMGFNcU9OOC02c3NvUzFy?oc=5">r/StableDiffusion — MAGI 2 482B 16bit, versus MiniMax H3 BF16. - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPc0xheGJ0a1d6a2VqOHNybUx4MkI5REVad1g3UE1PV2hlUVJkeEV6dkJubkJxUFk5UUswaDRJRGJTY2daajBsN0hES3NoVmJLeFAwYjBNMlk3RzhBLW4wWFJCQkpNUDZ5VjFaY3AzdzRmUldmTjkxRFU2akFNeEZHaS10aU8?oc=5">r/StableDiffusion — magi 2 open sourced - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxNSGN6YWNQd1JodU42SVNOeEdGX3BjM0tsTUZSeEhPMUJieE5sM2g3V1pyRURLM3Y0VTA3R3FtR2VhR3lHWTRHVHJkWDJwZGZCREZzaFhONjRfLVUzTFcxTkJjNGdpZ2lvS0k1Y09ab0stT0RaelpFam1paHoyeTlNX2ZZRG9lUW1JNXJJQTJ5cWxKZEU?oc=5">r/StableDiffusion — MAGI-2 Quantized and on ComfyUI - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc1duQ2RHZ29HbmdHYTBzeXFvcWtQcnU5RW93UmE0TGs2VGQ0UGRiQnk3c1JGM0RKMzl0aE5xNUFqdGtDUC1FZU5rekJRYkU5bzlRMWFsbHRka0p1Sm1WdE16N3R5TmVYMThtY0p1anpOeHk5am1ZQWlwaXhzemg2VDIyWmRtckk1MVF4MXNoNmZ5ZFBiRDhLVTRIZjBwNVowVHNWZjBFYVoxQQ?oc=5">r/StableDiffusion — MAGI-2 vs MiniMax H3, both local: same first frame, same fight, one 15-second take - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Business : e-commerce, ads, growth, design, branding · Loom : Reconstruction complète d'une app Mac avec l'IA en 6 semaines</title><link>https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor</link><guid isPermaLink="false">2026-12-29-c491c5c462a8</guid><pubDate>Tue, 29 Dec 2026 07:58:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+L'équipe de Loom a reconstruit de zéro son application Mac native en seulement six semaines, grâce à une utilisation intensive d'assistants de code comme Cursor et Codex [1]. Un cas d'étude concret sur la rapidité de développement permise par ces outils pour de petites équipes [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon les informations relayées par Lenny's Newsletter, un ingénieur (Zach Waugh) et un designer (Rick Messer) ont eu six semaines pour remplacer l'ancienne application Mac de Loom [1]. Cette démarche montre comment des profils non-développeurs (designers et chefs de produit) contribuent désormais directement à l'écriture de code et aux pull requests [1]. L'équipe a utilisé des méthodes spécifiques, comme transformer des panneaux de débogage en prompts ou exploiter Figma pour obtenir des interfaces fidèles [1]. L'ancienne application et la nouvelle version refondue sont mentionnées par l'éditeur via son blog officiel [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour t'en inspirer dans tes projets de développement ou de prototypage rapide:
+- Utilise les interfaces de debug existantes comme contexte textuel dans ton assistant de code pour corriger des bugs ciblés [1].
+- Intègre des maquettes visuelles (provenant de Figma ou d'autres outils) pour guider ton éditeur de code vers un rendu fidèle [1].</p>
+<p><strong>Limites</strong>
+Les détails précis du code généré, la gestion des PR de 50 000 lignes mentionnées dans l'épisode ou la maintenabilité à long terme de cette architecture n'ont pas fait l'objet d'un audit technique indépendant dans les sources [1]. </p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Confirmé (témoignage direct de l'équipe relayé par Lenny's Newsletter et sources officielles Atlassian/Loom) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor">Lenny's Newsletter — Inside Loom’s AI playbook: Codex, Cursor, and tiny teams</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>IA locale et open source · loudkit 0.2.0 : Synthèse vocale hors-ligne et clonage sur iPhone</title><link>https://news.google.com/rss/articles/CBMipgFBVV95cUxPT3UtREVpeFhRTUZVa1NPd24xZGJ3MW1yY29SMmZRM1FBYVRCTHJKNXp6Ujk5SzNFZW5zNFBaOWphSkw2ajRxUUFCR2Jod3lMMExucjRXVlR2YWNjcTQ4T3pRTlJkR1BkaV84OGFFVFhxdVd0Q0RqdnZuOG5ycDNBbm1LTHJWcjFhazNaZ19qSjA2Ny1odFJJRDlpRVRaM0RnY2xFR3JR?oc=5</link><guid isPermaLink="false">2026-12-28-8092be5940d9</guid><pubDate>Mon, 28 Dec 2026 08:01:07 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
 <p>La version 0.2.0 de loudkit propose une synthèse vocale hors-ligne sur iPhone, intégrant désormais 64 voix ainsi qu'une fonction améliorée de clonage vocal [1]. Cet outil permet de générer des voix off et de cloner des voix directement sur l'appareil, sans nécessiter de connexion au cloud.</p>
 <p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer les performances réelles du clonage vocal et l'utilisation matérielle exacte en consultant le dépôt de code officiel ou les documentations techniques associées.</p>
