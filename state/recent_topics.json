@@ -1,5 +1,33 @@
 [
  {
+  "date": "2026-12-30",
+  "title": "Anthropic Claude Desktop : Suppression du module de collecte de données suite au scandale"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Google Gemini 4 Carbon et Hydrogen : Vol de code source des modèles"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Meta Stem Fission : Nouveau modèle de séparation de pistes audio open-source"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Moore Threads MTT S180 : GPU chinois gaming et IA avec 96 Go de VRAM"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "OpenAI Codex Cloud : Prototypage d'applications iPhone sans Xcode"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "MiniCPM-o 5.5 : Sortie du modèle multimodal 35B-A3B en mode duplex"
+ },
+ {
+  "date": "2026-12-30",
+  "title": "MAGI-2 : Intégration ComfyUI et gains de vitesse de 2.6x"
+ },
+ {
   "date": "2026-12-29",
   "title": "Ling-3.3-flash 560B : Exécution locale via NVMe"
  },

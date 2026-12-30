@@ -1,5 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Veille IA</title><link>https://tonio-nlc.github.io/flux-rss/</link><description>Veille IA quotidienne</description><language>fr</language>
+<item><title>Nouveaux modèles et labos · Google Gemini 4 Carbon et Hydrogen : Vol de code source des modèles</title><link>https://news.google.com/rss/articles/CBMipAFBVV95cUxNUkQ2ZVBhOWxYcnRfZVJUdmxtWmlEVTNya1RZdTdtNmhJakZhRG93S254cF9JTUVFZ3psS2c1a3VJeFlNWVBpa0M4SUZtNmp2OFpDZGVqektrWXJfcHZ0YnktZzBNMXRpdXp5QlZIcnlxQ3pSSU5GTEFVTGhoNEQ2emE3WktEallTaUwtNEstTjdNRC1kZHgta0wxaGw5NG1JeG9xMg?oc=5</link><guid isPermaLink="false">2026-12-30-37a2e5703aa9</guid><pubDate>Wed, 30 Dec 2026 07:57:02 +0000</pubDate><description><![CDATA[<p><em>3 sources · impact 4/5</em></p>
+<p><strong>En bref</strong><br />
+Alphabet a déclaré auprès de la SEC avoir subi une intrusion sur un environnement de test cloud les 24 et 25 décembre [2, 3]. Un attaquant a exploité les identifiants d'un employé pour dérober des copies du code des modèles Gemini 4 Carbon et Hydrogen [2, 3]. Selon Google, les services fonctionnent normalement et aucune donnée d'utilisateur ou d'entraînement n'a été compromise [2, 3].</p>
+<p><strong>Ce qui est nouveau</strong><br />
+L'attaque a visé spécifiquement un environnement cloud de test et a permis l'exfiltration du code de deux modèles largement déployés de l'entreprise [2, 3]. L'accès a été immédiatement bloqué après la détection [2, 3]. </p>
+<p>Ce qui est vérifié:
+- L'intrusion et la compromission d'identifiants internes sont confirmées par Google dans un dépôt réglementaire [3].
+- Les modèles non commercialisés de nouvelle génération n'ont pas été touchés selon l'entreprise [2, 3].</p>
+<p>Ce qui n'est pas vérifié:
+- La nature exacte de ce qui a été dérobé: Google mentionne du « code », sans préciser s'il s'agit des poids des modèles, de scripts d'inférence ou d'outils annexes [2]. La communauté sur Reddit et les lecteurs spécialisés s'interrogent sur la présence effective des poids dans les données volées [1, 2].</p>
+<p><strong>Comment t'en servir</strong><br />
+Tu ne peux rien installer ni exécuter: aucun fichier n'a été distribué publiquement ou rendu open source légalement [2, 3]. </p>
+<p>Pour continuer à travailler avec Gemini 4 Carbon ou Hydrogen, tu dois continuer à passer par les API et interfaces officielles de Google, dont la disponibilité reste inchangée d'après l'entreprise [3]. Le seul usage concret pour l'instant consiste à configurer une veille sur les plateformes de partage de modèles pour repérer d'éventuelles publications non officielles de code ou de poids dérivés.</p>
+<p><strong>Limites</strong><br />
+Le périmètre exact de la fuite reste flou. Google n'a pas détaillé le contenu technique des éléments volés, et l'identité de l'attaquant demeure inconnue alors qu'une enquête avec les autorités est en cours [2, 3]. Comme le souligne Bloomberg, des craintes émergent sur l'utilisation du code comme cyberarme, mais aucune preuve de réutilisation externe ou d'exploitation concrète n'a encore été apportée [3].</p>
+<p><strong>Angle vidéo</strong><br />
+Plutôt une brève dans une vidéo récap. Sans code exploitable ni démonstration possible à l'écran, consacre 2 minutes pour vulgariser la sécurité des labos d'IA, en expliquant la différence technique entre fuite de code source d'infrastructure et fuite de poids de modèles.</p>
+<p><strong>Fiabilité</strong><br />
+Officiel: incident déclaré formellement par Alphabet auprès de la SEC et confirmé par les équipes de sécurité de Google [2, 3].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNUkQ2ZVBhOWxYcnRfZVJUdmxtWmlEVTNya1RZdTdtNmhJakZhRG93S254cF9JTUVFZ3psS2c1a3VJeFlNWVBpa0M4SUZtNmp2OFpDZGVqektrWXJfcHZ0YnktZzBNMXRpdXp5QlZIcnlxQ3pSSU5GTEFVTGhoNEQ2emE3WktEallTaUwtNEstTjdNRC1kZHgta0wxaGw5NG1JeG9xMg?oc=5">r/LocalLLaMA — Gemini Carbon and Hydrogen weights / code may have been stolen - Reddit</a></li>
+<li><a href="https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/">Next — ☕️ Google piraté : le code de Gemini 4 Hydrogen et de Gemini 4 Carbon a été récupéré</a></li>
+<li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html">CNBC Tech — Google says attacker stole code of Gemini AI models in cyber breach</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Nouveaux modèles et labos · MiniCPM-o 5.5 : Sortie du modèle multimodal 35B-A3B en mode duplex</title><link>https://news.google.com/rss/articles/CBMinAFBVV95cUxPWEdWaEZ3RldFeGNtdTJPWWgzSnMxYjZ0aUpzTGtHU2UwaWlCXzVVMy1ZUlFuT0NLcjJMdkE1UmFXYzYyMHM4a01zaWwtM2VsTkJlNjlTb0Z2T056cGNRWlZDeGtlT2JUc00yNXNvRkdQaTd4Y1FFa2UxYnlYbkx1bkpqQXZ6aTQwM0ZaUW12MzdoN1BwVW9DdE52dGk?oc=5</link><guid isPermaLink="false">2026-12-30-43c94bde7795</guid><pubDate>Wed, 30 Dec 2026 07:56:02 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5 · à confirmer</em></p>
+<p>D'après un signalement issu de la communauté, le modèle multimodal MiniCPM-o 5.5 en version 35B-A3B avec un mode duplex complet vient d'être publié [1]. Aucun détail technique, prix ou configuration matérielle n'est fourni dans les sources disponibles. </p>
+<p><strong>À vérifier avant d'en parler</strong>: il faut confirmer la sortie officielle auprès de l'éditeur ou des développeurs du modèle et consulter un test indépendant pour évaluer ses performances réelles. Regarde directement sur le dépôt officiel du projet ou sur les plateformes de partage de code associées.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPWEdWaEZ3RldFeGNtdTJPWWgzSnMxYjZ0aUpzTGtHU2UwaWlCXzVVMy1ZUlFuT0NLcjJMdkE1UmFXYzYyMHM4a01zaWwtM2VsTkJlNjlTb0Z2T056cGNRWlZDeGtlT2JUc00yNXNvRkdQaTd4Y1FFa2UxYnlYbkx1bkpqQXZ6aTQwM0ZaUW12MzdoN1BwVW9DdE52dGk?oc=5">r/LocalLLaMA — MiniCPM-o 5.5 just dropped — 35B-A3B full-duplex multimodal model - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Outils et produits · Anthropic Claude Desktop : Suppression du module de collecte de données suite au scandale</title><link>https://latent.space/p/ainews-declaude/</link><guid isPermaLink="false">2026-12-30-dc67ce8dcdf4</guid><pubDate>Wed, 30 Dec 2026 07:55:02 +0000</pubDate><description><![CDATA[<p><em>4 sources · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Anthropic a retiré de son application Claude Desktop un module interne chiffré nommé « Umber Finch », découvert après rétro-ingénierie par un développeur indépendant [1, 3]. Selon l'éditeur, cet outil servait à un test antifraude temporaire analysant la configuration matérielle et réseau sur moins de 10 % des comptes personnels [1, 2, 3]. L'entreprise a stoppé l'opération, promis la suppression des données et publié une mise à jour corrective pour purger le code incriminé [2, 3].</p>
+<p><strong>Ce qui est nouveau</strong>
+L'analyse du binaire chiffré <code>umber-finch.bin</code> a révélé qu'il déclenchait 153 requêtes locales et générait un rapport de 136 champs sous Windows [1, 2, 3]. Les données inspectées comprenaient les identifiants machine, processeur, carte graphique, chiffrement de disque, présence d'un antivirus, de proxys, de VPN ou de modifications du fichier hosts [3]. </p>
+<p>D'après l'annonce d'Anthropic, ce test a tourné entre le 15 et le 27 décembre sur une partie des comptes Free, Pro, Max et Ultra, excluant les offres Team, Enterprise et l'API [1, 3, 5]. L'éditeur affirme que le système n'a pas collecté le contenu des discussions, les frappes clavier ni les documents personnels [1, 2, 3]. Une version analogue présente sur iOS et Android a également été désactivée avant son retrait programmé [3, 4].</p>
+<p><strong>Comment t'en servir</strong>
+Pour reprendre l'usage de l'outil de bureau sur tes projets locaux sans laisser traîner le module résiduel, procède ainsi:
+1. Ouvre les réglages de Claude Desktop pour vérifier ton canal de distribution [3].
+2. Installe la mise à jour: passe au minimum à la version 20.3155.2 sur le canal stable, à la 20.9373.0 sur le canal « latest », ou à la 19.39161.8 sur le canal « staggered » [3].
+3. Utilise l'application pour manipuler tes dossiers de code locaux via la fonction Cowork [4].
+4. Si ta politique interne reste stricte, privilégie l'accès via l'API officielle ou installe le client dans un conteneur dédié [1, 3].</p>
+<p><strong>Limites</strong>
+Anthropic a reconnu que son composant était trop large et offrait des capacités d'accès supérieures aux stricts besoins de son test antifraude [2, 4]. La destruction des informations collectées repose sur la parole de l'entreprise, sous réserve d'obligations légales de rétention [1, 3]. MacRumors a qualifié l'outil de logiciel espion, et le développeur à l'origine de la découverte a averti qu'un mécanisme similaire pourrait revenir sous une autre forme dans de futures versions [3].</p>
+<p><strong>Angle vidéo</strong>
+Titre: « Claude Desktop scannait votre machine: comment nettoyer l'application ? »
+Démo à filmer: inspecter les fichiers de l'application avant et après mise à jour pour constater la disparition du module <code>umber-finch.bin</code>, puis montrer comment isoler l'exécution du client pour protéger ses configurations locales [3].</p>
+<p><strong>Fiabilité</strong>
+Confirmé: collecte et structure du module documentées par rétro-ingénierie indépendante, puis officiellement reconnues par Anthropic [1, 2, 3].</p>
+<p><small></p>
+<ol>
+<li><a href="https://latent.space/p/ainews-declaude/">Latent Space — [AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion</a></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">The Verge (IA) — Anthropic removes Claude feature that silently scanned your devices</a></li>
+<li><a href="https://next.ink/275768/anthropic-collectait-des-donnees-de-configuration-de-certains-ordinateurs-via-claude/">Next — [Màj] Anthropic reconnait la collecte des données de configuration d’appareils via Claude</a></li>
+<li><a href="https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html">CNBC Tech — Claude Desktop privacy backlash tests Anthropic’s safety pitch</a></li>
+<li><a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html">CNBC Tech — Anthropic ends Claude data collection test from desktops after privacy backlash</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>IA locale et open source · Moore Threads MTT S180 : GPU chinois gaming et IA avec 96 Go de VRAM</title><link>https://news.google.com/rss/articles/CBMipAFBVV95cUxOZUl6Q0ZuQ2w1eVBxTk1uZzRzQmdnM1lxQktsT25jSnYzTHZ6Ni1wOVlDeGtSNmlrLWRQRHdFengxdWlfWkVHbGlpal9lQ2ZNeTBQWVhPX0EyUWQ3WXdZNEtqWVFnSV9KWHRNWC1MWGhoOURGdWNfOVBiSnE1Q2w2T183Tl9peF9tRHlDdU9jejg1cFU0UDBVaVNGZy1FemJuTmt2YQ?oc=5</link><guid isPermaLink="false">2026-12-30-206b011b7a0c</guid><pubDate>Wed, 30 Dec 2026 07:54:02 +0000</pubDate><description><![CDATA[<p><em>2 sources · impact 4/5 · à confirmer</em></p>
+<p>Moore Threads a annoncé le processeur graphique MTT S180, présenté comme une carte graphique de jeu et d'intelligence artificielle dotée de 96 Go de mémoire [1]. Selon les publications communautaires, ce modèle revendique des performances locales en IA et des technologies de sur échantillonnage et de génération d'images, tout en offrant une alternative matérielle massive pour l'inférence de grands modèles et la génération vidéo [1, 2, 3]. D'après les articles de Tom's Hardware et Frandroid, cette carte vise à concurrencer le marché haut de gamme.</p>
+<p><strong>À vérifier avant d'en parler</strong>: les caractéristiques techniques détaillées et les benchmarks indépendants. Il faudrait consulter les annonces officielles de l'entreprise Moore Threads et les tests matériels réalisés par des laboratoires tiers pour confirmer ces chiffres.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée.</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZUl6Q0ZuQ2w1eVBxTk1uZzRzQmdnM1lxQktsT25jSnYzTHZ6Ni1wOVlDeGtSNmlrLWRQRHdFengxdWlfWkVHbGlpal9lQ2ZNeTBQWVhPX0EyUWQ3WXdZNEtqWVFnSV9KWHRNWC1MWGhoOURGdWNfOVBiSnE1Q2w2T183Tl9peF9tRHlDdU9jejg1cFU0UDBVaVNGZy1FemJuTmt2YQ?oc=5">r/LocalLLaMA — Moore Threads Launches China's Fastest Gaming GPU, MTT S180: 96 GB Memory, 7x Faster Than RTX 5090 In Local AI, &amp; Rocks MTAGR Upscaling With Frame-Gen That Surpasses DLSS In Quality - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlFhMUVKRVZmczdWSkVOc2lpR1h3TUlhSnlfMzlXVHo2ZkxQZmRObXJxeGVQUnVTekZyazBuSU53ZGZRLXdxQVRmYmtwSjA3dzVrV1JfVFF2eXlkS2VGelkwZTE5UDQ1RnpmakdCcjJHQ3lld3JIcHMzVXBWYjJFU0RKanFDa1E5MjFRQVpfbGpvRllISjFBZ0JROVc3LVFRWDhBcA?oc=5">r/LocalLLaMA — Here's what the S180 news left out! I went through the whole 2.5h Moore Threads keynote (MDC 2026). - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdFRnZExqUW1YY2ttaExvS1loTXk3SlhBZjNhbUdxMHF0R3cxX0JkbVBVT1hkSUNmTEkzeXNfQ0l2eFpoNGN0cEEzSlpQTzJUSmdyOU5kdDFMTnJheFFudnktZUpPV2lOZExnUmZzX3NIcE1ZSzdNd1U5ZUN0a3RGY3pSZFVjVkdCaTlCaHh6RDIyeC1JZGhPWjJyWXozcDAzN0U1RWpYQVlvSEE?oc=5">r/StableDiffusion — Moore Threads Launches China's Fastest Gaming GPU, MTT S180: 96 GB Memory, 7x Faster Than RTX 5080 In Local AI, &amp; Rocks MTAGR Upscaling With Frame-Gen That Surpasses DLSS In Quality - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>SaaS et dev : IDE, app builders, no-code · OpenAI Codex Cloud : Prototypage d'applications iPhone sans Xcode</title><link>https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/</link><guid isPermaLink="false">2026-12-30-21f2af267eb1</guid><pubDate>Wed, 30 Dec 2026 07:53:02 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
+<p><strong>En bref</strong>
+OpenAI déploie une fonction de prévisualisation dans Codex Cloud permettant de générer et tester des prototypes d'applications iPhone ou iPad directement depuis un navigateur ou mobile [1]. Cette option s'adresse aux abonnés ChatGPT Plus, Pro ou Business disposant d'un accès à Codex Cloud [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Selon l'annonce officielle d'OpenAI, il est désormais possible de décrire une application mobile par simple ligne de commande et d'obtenir un aperçu interactif manipulable en temps réel, sans posséder de Mac ni installer Xcode [1]. Contrairement à d'autres solutions, le code Swift n'est pas exécuté dans un simulateur iOS distant, mais compilé en WebAssembly pour tourner directement dans le navigateur, d'après les précisions d'un membre de l'équipe Codex [1]. Les fonctionnalités d'Android ou de l'Apple Watch ne sont pas prises en charge [1].</p>
+<p><strong>Comment t'en servir</strong>
+Pour l'essayer, connecte-toi à Codex Cloud avec un compte disposant de l'accès et suis ces étapes:
+- Lance une tâche cloud en décrivant l'application souhaitée [1].
+- Demande à Codex de générer un aperçu et interagis avec le rendu interactif dans le chat [1].
+- Modifie le code par itérations successives selon tes besoins [1].
+- Cas d'usage: prototyper rapidement une interface d'application ou ajouter une fonctionnalité de jeu (comme l'illustre la démo d'OpenAI avec un jeu de snowboard) en quelques instructions textuelles [1].</p>
+<p><strong>Limites</strong>
+L'environnement de développement d'Apple reste indispensable pour compiler, signer et installer l'application native sur un appareil, ce qui nécessite toujours un Mac et Xcode [1]. De plus, le rendu par WebAssembly se limite à une simulation: les fonctions spécifiques à iOS (achats in-app, notifications, persistance locale) ou l'utilisation de bibliothèques tierces peuvent différer du comportement réel de l'application définitive [1].</p>
+<p><strong>Angle vidéo</strong>
+Plutôt une brève dans une vidéo récap.</p>
+<p><strong>Fiabilité</strong>
+Officiel (Annonce et documentation d'OpenAI relayées par Next) [1].</p>
+<p><small></p>
+<ol>
+<li><a href="https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/">Next — Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Image et vidéo · MAGI-2 : Intégration ComfyUI et gains de vitesse de 2.6x</title><link>https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVV9MU09CSzRjT0R2Uy1qTFN0SzZRbDBkWFdHUzZQYzllTUQzZHZZby1HMldaYld0SFd0RThtM1FwSVBMN1BRS04weTVYN3VrSVEwUzFONXJublc2R2tZdUtwWTk1MnQ0aEdBak11Wi0zZ0xlNFNOdTZ0emJhbkdYUTQ5OE5QcVR3Njg5M2ozblVHYUNteV9PZXZVTmdPWmFrVlNWbnluYU92dw?oc=5</link><guid isPermaLink="false">2026-12-30-279d5b4555e1</guid><pubDate>Wed, 30 Dec 2026 07:52:02 +0000</pubDate><description><![CDATA[<p><em>1 sources · impact 4/5 · à confirmer</em></p>
+<p>L'intégration de MAGI-2 dans ComfyUI permettrait d'obtenir des gains de vitesse de 2,6x par rapport à une configuration de base, selon des retours communautaires, en conservant la même image, le même prompt et la même graine [1]. L'utilisation de modules de référence (« RefMods ») est également signalée pour enregistrer un personnage une seule fois et l'utiliser dans n'importe quel plan [2]. Ces informations proviennent uniquement de publications sur Reddit et nécessitent des vérifications approfondies [1], [2].</p>
+<p><strong>À vérifier avant d'en parler</strong>: il faudrait confirmer la sortie officielle de ces composants, obtenir les détails techniques complets et réaliser des tests indépendants pour mesurer la réalité de ces gains de vitesse. Regarde du côté des dépôts GitHub associés et de la documentation ComfyUI.</p>
+<p><strong>Fiabilité</strong>: annonce communautaire non confirmée</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVV9MU09CSzRjT0R2Uy1qTFN0SzZRbDBkWFdHUzZQYzllTUQzZHZZby1HMldaYld0SFd0RThtM1FwSVBMN1BRS04weTVYN3VrSVEwUzFONXJublc2R2tZdUtwWTk1MnQ0aEdBak11Wi0zZ0xlNFNOdTZ0emJhbkdYUTQ5OE5QcVR3Njg5M2ozblVHYUNteV9PZXZVTmdPWmFrVlNWbnluYU92dw?oc=5">r/StableDiffusion — MAGI-2 in ComfyUI, 2.6x faster on one RTX PRO 6000 (same image, prompt and seed) - Reddit</a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxORU1pbmZxVE1Uc2JHYVI2WmZlZ0ZYcDFuYlBlYV9HYTJEdlVESm9ZcjlVamhiNDBJbjNxcTV4b1E5SXZnWW93MkR0MkZPUjM2d0dGeUtIbXdHd0M2MWRvLUlDaUpKTWgxZDRxbVNLUWZ5dHhJUUFjTllCTlp5VUhhcWdjNTJ0LVU5NG9NRDZrU0lLQVhqWktXREZKTHcyd0tLTkhtRnAtM24yOHc?oc=5">r/StableDiffusion — RefMods for MAGI-2 - save a character once, then use it in any clip - Reddit</a></li>
+</ol>
+<p></small></p>]]></description></item>
+<item><title>Musique et audio · Meta Stem Fission : Nouveau modèle de séparation de pistes audio open-source</title><link>https://news.google.com/rss/articles/CBMingFBVV95cUxOeUdFUUJHU2lnSHBzRkx4aE80MzJTb0Etd2w1MmRHS2FMbnQtWWNZTGRaakJFRW12clpsMUJjYnYxZ0V3ZWdMcEczd2UwdTFxczBkN2JjRkJnV0tLeUgwVmR0bktJTlg4Sml2OWxyV2lRUzU5aS1KTUNaRmE5Sm15NndvWWJqTDdRUi1IM0lOZEVZWHR1ZngteGQwYTIyQQ?oc=5</link><guid isPermaLink="false">2026-12-30-eefa0db22f87</guid><pubDate>Wed, 30 Dec 2026 07:51:02 +0000</pubDate><description><![CDATA[<p><em>2 sources · impact 4/5</em></p>
+<p><strong>En bref</strong>
+Meta publie Stem Fission sous licence MIT, un modèle open-source capable d'isoler en local la voix, la batterie, la basse et les autres instruments [2]. Selon les mesures des chercheurs, il dépasse Logic Pro sur le benchmark de référence, une supériorité face à Demucs vérifiée lors de tests indépendants sur la voix et les basses complexes [2]. Une application tierce, Spillover, commence déjà à exploiter ce modèle [1].</p>
+<p><strong>Ce qui est nouveau</strong>
+Le projet sépare un fichier audio en quatre pistes distinctes en local avec code et poids sous licence MIT [2]. D'après l'annonce de l'équipe de recherche, le grand modèle obtient 14,97 dB de moyenne sur le banc d'essai MUSDB18-HQ, contre 12,14 dB pour Logic Pro d'Apple [2]. </p>
+<p>Un test indépendant confirme que la version allégée, <code>v1-Small</code>, bat l'ancien modèle Demucs de 1,5 à 2,8 dB sur l'extraction d'instrumentaux de référence [2]. Ce même test montre que Stem Fission parvient à router proprement une basse saturée dans sa piste dédiée, alors que Demucs l'envoie dans la piste des éléments restants [2].</p>
+<p><strong>Comment t'en servir</strong>
+L'outil fonctionne en ligne de commande via le gestionnaire Python <code>uv</code> avec Python 3.12, et nécessite FFmpeg pour lire les fichiers MP3 ou FLAC [2]:
+1. <code>uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission</code>
+2. <code>stem-fission song.wav --model v1-Small</code></p>
+<p>Les fichiers WAV sont générés dans le dossier <code>separated/song/</code> [2]. Deux cas d'usage concrets:
+- L'échantillonnage pour la production musicale: extraire une ligne de basse complexe ou un motif de batterie sans artefact résiduel [2].
+- La création de bandes d'entraînement instrumental: supprimer la batterie ou la basse d'un morceau pour jouer par-dessus [2].</p>
+<p><strong>Limites</strong>
+La vitesse d'exécution reste le point noir. Lors d'un test indépendant, 30 secondes d'audio ont demandé plus de 10 minutes de calcul, contre 35 secondes pour Demucs [2]. Le grand modèle réclame 7 Go de VRAM et demande 72 secondes pour 3 minutes d'audio sur une carte RTX PRO 6000 d'après les chiffres rapportés [2]. L'installation occupe 5,5 Go sous Linux, auxquels s'ajoutent 1,8 Go pour les poids du modèle <code>v1-Small</code>, et l'outil n'affiche aucune barre de progression [2].</p>
+<p><strong>Angle vidéo</strong>
+Titre: <em>Stem Fission: la fin de Demucs pour isoler les pistes audio en local ?</em>
+Démo à filmer: Isoler la basse et la voix d'un morceau saturé, comparer les fichiers WAV obtenus face à Demucs dans un logiciel audio (formes d'onde et écoute solo), puis montrer la réalité du temps de calcul en direct dans le terminal.</p>
+<p><strong>Fiabilité</strong>
+Confirmé: modèle officiel de Meta sur GitHub, gain qualitatif et contraintes de calcul vérifiés par un banc d'essai indépendant [2].</p>
+<p><small></p>
+<ol>
+<li><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOeUdFUUJHU2lnSHBzRkx4aE80MzJTb0Etd2w1MmRHS2FMbnQtWWNZTGRaakJFRW12clpsMUJjYnYxZ0V3ZWdMcEczd2UwdTFxczBkN2JjRkJnV0tLeUgwVmR0bktJTlg4Sml2OWxyV2lRUzU5aS1KTUNaRmE5Sm15NndvWWJqTDdRUi1IM0lOZEVZWHR1ZngteGQwYTIyQQ?oc=5">r/LocalLLaMA — Spillover, music stem splitting app based on Facebook Research's Stem Fission - Reddit</a></li>
+<li><a href="https://korben.info/stem-fission.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal">Korben — J'ai testé Stem Fission, l'IA qui vire la voix des chansons</a></li>
+</ol>
+<p></small></p>]]></description></item>
 <item><title>Outils et produits · Rclip v5 : Recherche visuelle locale en CLI</title><link>https://korben.info/rclip-outil-ligne-commande-recherche-photos-contenu-intelligence-artificielle.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal</link><guid isPermaLink="false">2026-12-29-5825ba2ce879</guid><pubDate>Tue, 29 Dec 2026 08:03:12 +0000</pubDate><description><![CDATA[<p><em>1 source · impact 4/5</em></p>
 <p><strong>En bref</strong>
 Rclip v5 est un utilitaire gratuit et open source qui permet de chercher des photos sur son disque dur en tapant une description textuelle, directement depuis le terminal [1]. Entièrement local, il s'appuie sur un modèle de la famille CLIP sans nécessiter de connexion internet après le premier lancement [1].</p>
