@@ -1,5 +1,33 @@
 [
  {
+  "date": "2027-01-01",
+  "title": "SpaceXSI Grok 5 : Entrée dans le top 3 mondial de l'intelligence artificielle"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "River AI River-1-Base : Sortie d'un modèle open-weight géant de 2,66 mille milliards de paramètres"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "DeepSeek V4.1 Flash 1214 : Inférence locale ultra-rapide avec le Delta Inference Engine 1.0"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Microsoft Trellis 3 : Intégration de la génération de parties 3D"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "PhotoCraft PxC 1.4.1 : Harmonisation automatique de l'éclairage par IA locale"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Digiday : Les agences indépendantes confient leurs opérations aux agents IA"
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Practical Ecommerce : 3 approches pour optimiser sa boîte mail face aux assistants IA"
+ },
+ {
   "date": "2026-12-31",
   "title": "Next : Comparatif géant de 100 modèles d'IA pour coder en local (jusqu'à 5B)"
  },
@@ -190,29 +218,5 @@
  {
   "date": "2026-12-25",
   "title": "Vercel : Sortie de Nitro v3 pour le développement d'API et d'agents"
- },
- {
-  "date": "2026-12-24",
-  "title": "Suno Spin : modification de chansons par curseurs"
- },
- {
-  "date": "2026-12-24",
-  "title": "ComfyUI v0.50.0 : optimisation des poids quantisés"
- },
- {
-  "date": "2026-12-24",
-  "title": "Ollama v0.40.26-rc0 : support amélioré de Muse Glimmer"
- },
- {
-  "date": "2026-12-24",
-  "title": "Vercel : accès aux Vercel Drives sans sandbox"
- },
- {
-  "date": "2026-12-24",
-  "title": "Vercel : observabilité MCP avec taille des réponses"
- },
- {
-  "date": "2026-12-24",
-  "title": "Google Ads : remplacement des campagnes Smart par Performance Max"
  }
 ]
