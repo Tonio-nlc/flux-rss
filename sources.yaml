@@ -9,7 +9,7 @@
 #  PAUSE      : ajoute  active: false
 #
 #  theme : ia | quantique | puces | robots | sante | bio | corps | physique | maths | espace |
-#          energie | terre | passe | societe | regulation | invest | monde | culture | general
+#          energie | terre | passe | societe | regulation | invest | monde | culture | produits | general
 #          (general = source touche-à-tout, chaque article est classé au cas par cas)
 #  type  : revue       = revue scientifique à comité de lecture
 #          preprint    = papier pas encore relu par d'autres chercheurs
@@ -446,3 +446,24 @@ sources:
 - {name: Longreads, feed: "https://longreads.com/feed/", theme: culture, type: media}
 - {name: The Public Domain Review, site: "https://publicdomainreview.org", theme: culture, type: media}
 - {name: Atlas Obscura, site: "https://www.atlasobscura.com", theme: culture, type: media}
+
+# ═══ VOITURES (côté humain) ═══
+- {name: Carscoops, feed: "https://www.carscoops.com/feed/", theme: culture, type: media}
+- {name: Motor1, feed: "https://www.motor1.com/rss/news/all/", theme: culture, type: media}
+- {name: Hagerty, feed: "https://www.hagerty.com/media/feed/", theme: culture, type: media}
+- {name: The Drive, feed: "https://www.thedrive.com/feed", theme: culture, type: media}
+- {name: Top Gear, site: "https://www.topgear.com", theme: culture, type: media}
+- {name: Petrolicious, site: "https://petrolicious.com", theme: culture, type: media}
+
+# ═══ PRODUITS PRATIQUES DU QUOTIDIEN (rubrique à part) ═══
+- {name: Cool Tools, feed: "https://kk.org/cooltools/feed/", theme: produits, type: media}
+- {name: The Gadgeteer, feed: "https://the-gadgeteer.com/feed/", theme: produits, type: media}
+- {name: The Verge (tests), feed: "https://www.theverge.com/rss/reviews/index.xml", theme: produits, type: media}
+- {name: Wired (équipement), feed: "https://www.wired.com/feed/category/gear/latest/rss", theme: produits, type: media}
+- {name: GearJunkie, feed: "https://gearjunkie.com/feed", theme: produits, type: media}
+- {name: Gear Patrol, feed: "https://www.gearpatrol.com/feed/", theme: produits, type: media}
+- {name: DC Rainmaker (sport), feed: "https://www.dcrainmaker.com/feed", theme: produits, type: media}
+- {name: Les Numériques, feed: "https://www.lesnumeriques.com/rss.xml", theme: produits, type: media}
+- {name: Yanko Design, feed: "https://www.yankodesign.com/feed/", theme: produits, type: media}
+- {name: Apartment Therapy, feed: "https://www.apartmenttherapy.com/main.rss", theme: produits, type: media}
+- {name: New Atlas (maison et vie), site: "https://newatlas.com/lifestyle/", theme: produits, type: media}

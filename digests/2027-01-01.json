@@ -1,48 +1,56 @@
 {
  "date": "2027-01-01",
- "vue": "L'infrastructure technologique et énergétique subit de profonds réajustements structurels. D'un côté, le secteur du calcul intensif voit les processeurs TPU de Google capter plus du quart de la puissance mondiale dédiée à l'intelligence artificielle, tandis que l'échéance de 2027 fixée par le NIST et la NSA impose une refonte urgente de la cryptographie vers des normes post-quantiques. De l'autre, la filière des batteries gagne en maturité industrielle par le gigantisme et la standardisation, illustrés par l'adoption croissante de cellules stationnaires de plus de 500 Ah et un méga-contrat de 100 GWh entre Leapmotor et Gotion. En parallèle, l'étau réglementaire se resserre sur les géants du numérique, entre obligations de transparence sur les incidents d'IA à New York et blocages judiciaires sur les dispositifs de captation de Meta en Europe.",
+ "essentiel": [
+  {
+   "sujet": "s13fcd55c",
+   "ligne": "Le chiffrement du web doit changer d'ici fin 2027"
+  },
+  {
+   "sujet": "sb6c4c879",
+   "ligne": "Un implant cérébral redonne une voix à une malade"
+  },
+  {
+   "sujet": "s35e1f67f",
+   "ligne": "Tesla montre son robot Optimus V3 en action"
+  }
+ ],
  "radar": [
   {
-   "signal": "La NSA et le NIST imposent l'abandon de l'algorithme de chiffrement P-256 d'ici 2027 au profit de la cryptographie post-quantique.",
-   "a_suivre": "Le rythme d'intégration logicielle de ces nouvelles normes par les grands éditeurs de systèmes d'exploitation et de serveurs.",
-   "sujet": "s13fcd55c"
+   "sujet": "s13fcd55c",
+   "signal": "La migration du chiffrement devient obligatoire, avec une date : fin 2027.",
+   "a_suivre": "qui vend les outils de migration, et à quel prix."
   },
   {
-   "signal": "Google détient plus de 25 % de la capacité de calcul mondiale dédiée à l'IA grâce à ses processeurs propriétaires TPU.",
-   "a_suivre": "La publication de parts de marché montrant une érosion effective des livraisons de puces Nvidia au profit d'infrastructures alternatives.",
-   "sujet": "s4b82c463"
+   "sujet": "s4b82c463",
+   "signal": "Nvidia perd 5,5 points de part en un trimestre, Google en gagne presque 7.",
+   "a_suivre": "les estimations du troisième trimestre."
   },
   {
-   "signal": "Les cellules de stockage stationnaire de 500 Ah et plus représentent désormais plus de 10 % des volumes mondiaux.",
-   "a_suivre": "La baisse effective des coûts de revient par mégawattheure installé sur les projets de stabilisation de réseaux électriques.",
-   "sujet": "sdf0a75f4"
+   "sujet": "sdf0a75f4",
+   "signal": "Le lithium a perdu plus de la moitié de son prix depuis mai.",
+   "a_suivre": "les fermetures de mines et les prix du stockage."
   },
   {
-   "signal": "La justice néerlandaise a interdit la commercialisation des lunettes connectées de Meta en raison de leur système de signalement vidéo jugé insuffisant.",
-   "a_suivre": "L'extension de cette interdiction à d'autres juridictions de l'Union européenne appliquant le même cadre de protection de la vie privée.",
-   "sujet": "s2e3e6054"
-  },
-  {
-   "signal": "Leapmotor et Gotion ont scellé un contrat de 100 GWh sur trois ans fondé sur des cellules de batterie standardisées pour véhicules électriques.",
-   "a_suivre": "La capacité de Gotion à livrer ces volumes sans retard industriel et l'alignement d'autres constructeurs sur cette standardisation.",
-   "sujet": "sd9eacff9"
+   "sujet": "sd9eacff9",
+   "signal": "Leapmotor commande 100 GWh de batteries standard à Gotion.",
+   "a_suivre": "si d'autres constructeurs adoptent le même format."
   }
  ],
  "semaine": null,
  "culture": [
   {
-   "genre": "Récit",
-   "title": "Yunnan, Portes Ouvertes en Chine",
-   "resume": "Une nouvelle vague d'hôtels s'implante au cœur de la province chinoise du Yunnan, offrant des haltes entre les lacs de Kunming et les sommets de Shangri-La.",
+   "genre": "Voiture",
+   "title": "La Toyota Celica revient, en voiture de rallye",
+   "resume": "Toyota officialise le retour du nom, d'abord en compétition.",
    "source": {
-    "nom": "Vogue",
-    "lien": "https://www.vogue.com/article/yunnan-china-hotels"
+    "nom": "Hagerty",
+    "lien": "https://www.hagerty.com/media/news/new-toyota-celica-unveiling-date-preview/"
    }
   },
   {
    "genre": "Musique",
-   "title": "SZA, Scorsese Baby Daddy",
-   "resume": "SZA dévoile un nouveau clip chorégraphié où elle dirige un cours d'aérobic en compagnie d'une silhouette venue d'ailleurs.",
+   "title": "SZA, nouveau clip pour « Scorsese Baby Daddy »",
+   "resume": "Elle y dirige un cours d'aérobic avec un partenaire venu d'ailleurs.",
    "source": {
     "nom": "Hypebeast",
     "lien": "https://hypebeast.com/2026/12/sza-scorsese-baby-daddy-music-video-bradley-calder-lana"
@@ -50,8 +58,8 @@
   },
   {
    "genre": "Musique",
-   "title": "Nivhek, Le Bruit des Moteurs de Liz Harris",
-   "resume": "Sous le pseudonyme de Nivhek, la musicienne ambient Liz Harris sort par surprise un album façonné de grondements et de cliquetis mécaniques.",
+   "title": "Nivhek : album surprise de Liz Harris",
+   "resume": "Un disque d'ambient fait de grondements et de cliquetis mécaniques.",
    "source": {
     "nom": "Pitchfork (actualités)",
     "lien": "https://pitchfork.com/story/groupers-liz-harris-surprise-releases-new-album-engine/"
@@ -59,8 +67,8 @@
   },
   {
    "genre": "Musique",
-   "title": "Brigitte Fontaine et Areski Belkacem, Vous et Nous",
-   "resume": "Retour sur ce joyau de la contre-culture signé Brigitte Fontaine et Areski Belkacem, un disque hors norme qui navigue entre chanson, folk et free-jazz.",
+   "title": "Vous et Nous, de Brigitte Fontaine et Areski",
+   "resume": "Retour sur un disque hors norme, entre chanson, folk et free-jazz.",
    "source": {
     "nom": "The Quietus",
     "lien": "https://thequietus.com/opinion-and-essays/anniversary/brigitte-fontaine-areski-vous-et-nous-review/"
@@ -68,17 +76,44 @@
   },
   {
    "genre": "Mode",
-   "title": "House of Errors, Nature et Artisanat",
-   "resume": "Le label londonien House of Errors célèbre ses sept ans avec une collection anniversaire placée sous le signe d'une ode fantaisiste à la nature et au savoir-faire.",
+   "title": "House of Errors fête ses sept ans",
+   "resume": "Le label londonien sort une collection autour de la nature et du savoir-faire.",
    "source": {
     "nom": "Hypebeast",
     "lien": "https://hypebeast.com/2027/1/house-of-errors-7th-anniversary-collection-release-info"
    }
   },
   {
+   "genre": "Voiture",
+   "title": "Une F1 achetée 80 000 dollars, revendue cent fois plus",
+   "resume": "Un pilote Ferrari avait racheté sa propre monoplace.",
+   "source": {
+    "nom": "The Drive",
+    "lien": "https://www.thedrive.com/news/a-ferrari-racer-bought-his-own-f1-car-for-80k-and-made-a-100x-profit"
+   }
+  },
+  {
+   "genre": "Voiture",
+   "title": "Une F1 achetée 80 000 dollars, revendue cent fois plus",
+   "resume": "Un pilote Ferrari avait racheté sa propre monoplace.",
+   "source": {
+    "nom": "The Drive",
+    "lien": "https://www.thedrive.com/news/a-ferrari-racer-bought-his-own-f1-car-for-80k-and-made-a-100x-profit"
+   }
+  },
+  {
+   "genre": "Voiture",
+   "title": "Une F1 achetée 80 000 dollars, revendue cent fois plus",
+   "resume": "Un pilote Ferrari avait racheté sa propre monoplace.",
+   "source": {
+    "nom": "The Drive",
+    "lien": "https://www.thedrive.com/news/a-ferrari-racer-bought-his-own-f1-car-for-80k-and-made-a-100x-profit"
+   }
+  },
+  {
    "genre": "Mode",
-   "title": "ANCELLM et WISM, Flight Jacket Patinée",
-   "resume": "ANCELLM et WISM se retrouvent pour proposer une veste de vol collaborative dotée d'un délicat travail de vieillissement et de patines lavées.",
+   "title": "Un blouson d'aviateur signé ANCELLM et WISM",
+   "resume": "Une veste de vol en collaboration, aux teintes volontairement vieillies.",
    "source": {
     "nom": "Hypebeast",
     "lien": "https://hypebeast.com/2026/12/ancellm-wism-aging-flight-jacket-collaboration-release-info"
@@ -86,8 +121,8 @@
   },
   {
    "genre": "Mode",
-   "title": "Yaser Shaw, Le Chleuchement du Cachemire",
-   "resume": "Le châle cachemire fait main signé Yaser Shaw s'impose comme l'accessoire de prédilection incontournable inspiré par le style des sœurs Olsen.",
+   "title": "Yaser Shaw, le châle cachemire fait main",
+   "resume": "L'accessoire de l'hiver, inspiré du style des sœurs Olsen.",
    "source": {
     "nom": "Vogue",
     "lien": "https://www.vogue.com/article/yaser-shaw-scarf-olsen-style"
@@ -95,26 +130,80 @@
   },
   {
    "genre": "Art",
-   "title": "Characters of Fashion au Barbican",
-   "resume": "L'exposition Characters of Fashion s'ouvre à la Barbican Art Gallery à Londres pour explorer la relation intime entre la littérature et la mode contemporaine.",
+   "title": "« Characters of Fashion » au Barbican",
+   "resume": "Une exposition londonienne sur ce que la littérature a fait à la mode.",
    "source": {
     "nom": "Hypebeast",
     "lien": "https://hypebeast.com/2027/1/barbican-art-gallery-characters-of-fashion-exhibition-info"
+   }
+  },
+  {
+   "genre": "Récit",
+   "title": "Le Yunnan, côté voyage",
+   "resume": "De nouveaux hôtels s'installent entre les lacs de Kunming et les sommets de Shangri-La.",
+   "source": {
+    "nom": "Vogue",
+    "lien": "https://www.vogue.com/article/yunnan-china-hotels"
+   }
+  },
+  {
+   "genre": "Voiture",
+   "title": "La Toyota Celica revient, en voiture de rallye",
+   "resume": "Toyota officialise le retour du nom, d'abord en compétition.",
+   "source": {
+    "nom": "Hagerty",
+    "lien": "https://www.hagerty.com/media/news/new-toyota-celica-unveiling-date-preview/"
+   }
+  },
+  {
+   "genre": "Voiture",
+   "title": "La Toyota Celica revient, en voiture de rallye",
+   "resume": "Toyota officialise le retour du nom, d'abord en compétition.",
+   "source": {
+    "nom": "Hagerty",
+    "lien": "https://www.hagerty.com/media/news/new-toyota-celica-unveiling-date-preview/"
+   }
+  }
+ ],
+ "produits": [
+  {
+   "genre": "Voyage",
+   "title": "Pixel Tag : la balise de Google pour retrouver ses affaires",
+   "resume": "Pour clés, sac ou valise. The Verge la juge presque la meilleure du monde Android.",
+   "bemol": "pensée pour Android, donc peu utile avec un iPhone.",
+   "source": {
+    "nom": "The Verge",
+    "lien": "https://www.theverge.com/tech/1059189/google-pixel-tag-review"
+   }
+  },
+  {
+   "genre": "Sport",
+   "title": "Hoka Mafate X 2 : la chaussure de trail repensée",
+   "resume": "Le modèle historique de la marque reçoit sa mise à jour la plus technique à ce jour.",
+   "bemol": "",
+   "source": {
+    "nom": "Gear Patrol",
+    "lien": "https://www.gearpatrol.com/footwear/hoka-mafate-x-2/"
+   }
+  },
+  {
+   "genre": "Maison",
+   "title": "Une serviette de bain qui sèche vraiment vite",
+   "resume": "Testée par Apartment Therapy, qui en fait la meilleure de ses essais.",
+   "bemol": "",
+   "source": {
+    "nom": "Apartment Therapy",
+    "lien": "https://www.apartmenttherapy.com/cozy-earth-luxe-bath-towel-review-ll-37418979"
    }
   }
  ],
  "fiches": [
   {
-   "id": "s13fcd55c",
-   "title": "La NSA et le NIST accélèrent l'abandon du chiffrement standard face aux progrès de l'IA et du quantique",
    "theme": "quantique",
    "impact": 4,
-   "pourquoi": "L'obsolescence programmée de l'algorithme P-256 d'ici 2027 force l'ensemble de l'industrie technologique à migrer immédiatement vers la cryptographie post-quantique.",
-   "resume": "Les agences de sécurité américaines ont classé quatre familles d'algorithmes comme vulnérables et fixé une échéance ferme à 2027 pour remplacer la norme P-256.",
    "stade": 5,
    "preuve": 3,
    "dossier": "quantique",
-   "hors_radar": false,
    "sources": [
     {
      "nom": "techaeris.com",
@@ -141,20 +230,299 @@
      "type": "media"
     }
    ],
-   "texte": "**En bref** :\nCinq agences de renseignement et de sécurité américaines, dont la NSA et le NIST, demandent d'accélérer l'abandon de plusieurs algorithmes de chiffrement actuels [1, 4]. L'alerte fait suite à des faiblesses mathématiques théoriques découvertes par les laboratoires d'intelligence artificielle OpenAI et Anthropic [1]. Les courbes elliptiques très répandues comme P-256 deviennent déconseillées dès fin 2026 et seront interdites pour les nouveaux usages après le 31 décembre 2027 [1].\n\n**Ce qui s'est passé** :\nLe 30 décembre 2026, l'ODNI, le bureau du directeur national du cyber, la NSA, la CISA et le NIST ont publié une déclaration commune ciblant quatre familles d'algorithmes [1, 4]. Trois d'entre elles doivent faire l'objet de mesures correctives immédiates : le Digital Signature Algorithm (DSA), d'anciens groupes Diffie-Hellman (comme les groupes IKE 22, 23 et 24) et le chiffrement fondé sur les couplages de courbes elliptiques [1, 4]. \n\nLa quatrième catégorie concerne les courbes elliptiques de moins de 384 bits, notamment ECDH P-256, ECDSA P-256 et Ed25519 [1, 3]. Le NIST (l'organisme américain de normalisation technique) a actualisé son calendrier : ces courbes sont dépréciées (marquées comme obsolètes mais encore tolérées) immédiatement, puis interdites d'usage après le 31 décembre 2027, sauf pour vérifier de vieilles signatures ou relire des données déjà protégées [1]. Les autres algorithmes vulnérables, dont RSA et les courbes plus grandes comme P-384, seront dépréciés fin 2028 et bannis fin 2032 [1].\n\nCette décision découle de faiblesses mathématiques préexistantes identifiées par Anthropic et OpenAI lors de tests sur des modèles d'IA non publiés [1]. Ces deux entreprises privées ont affirmé le 5 décembre que ces vulnérabilités ne créent pas de menace immédiate pour le public et n'affectent pas les nouveaux standards post-quantiques du NIST (ML-KEM, ML-DSA, SLH-DSA) [1].\n\n**Pour comprendre** :\nLe chiffrement à clé publique permet à deux machines d'échanger des secrets sans se connaître au préalable, ou de prouver leur identité grâce à une signature numérique. Imagine un cadenas ouvert que tout le monde peut voir et utiliser pour t'envoyer un coffre fermé, mais dont toi seul détiens la clé pour l'ouvrir. \n\nCette sécurité repose sur des problèmes mathématiques considérés comme trop longs à résoudre pour un ordinateur ordinaire. L'algorithme P-256 utilise la géométrie des courbes elliptiques, une branche des mathématiques qui permet d'obtenir un verrou très solide avec une clé courte [1]. Si des modèles d'IA découvrent des raccourcis mathématiques pour déduire la clé privée sans faire tous les calculs, le cadenas cède beaucoup plus vite que prévu [1]. \n\n**Ce que ça peut changer** :\nLe calendrier serré touche directement l'architecture du web. Les courbes P-256 et Ed25519 protègent aujourd'hui la navigation ordinaire (le protocole sécurisé TLS), les connexions à distance sécurisées (SSH), les réseaux privés virtuels (VPN) et l'authentification par clés d'accès (passkeys) [1, 3]. \n\nPour les éditeurs de logiciels et les gestionnaires de réseaux, la bascule vers des algorithmes autorisés devient urgente d'ici fin 2027 [1]. Microsoft a par exemple annoncé avancer son plan de transition vers la cryptographie hybride à fin 2027 au lieu de 2029 pour ses services critiques [3]. Le monde des cryptomonnaies est aussi indirectement concerné : Bitcoin utilise la courbe secp256k1, non couverte par les exemptions, bien qu'aucun document officiel ne cite la monnaie [4]. \n\n**Où ça en est** :\nLe calendrier du NIST est fixé, mais la transition technique commence à peine [1]. À ce stade, les agences préconisent des mesures palliatives, comme le retrait des systèmes critiques de l'accès public à internet ou l'adoption temporaire de courbes plus grandes comme P-384 et P-521 [1, 4]. \n\nCe qui peut échouer : la mise à jour des parcs de machines et des vieux logiciels dans le délai imposé de douze mois pour P-256 [1]. De plus, les agences ne précisent pas si ces correctifs immédiats ont déjà été déployés avec succès quelque part [1].\n\n**Côté investissement** :\nLes sources citent nommément OpenAI et Anthropic (entreprises d'IA non cotées) ainsi que Microsoft (cotée en Bourse) [1, 3]. \n\nPour évaluer la situation, trois questions se posent :\n1. La technologie marche-t-elle ? L'annonce y répond partiellement : les algorithmes post-quantiques du NIST fonctionnent et restent jugés sûrs selon les agences, tandis que les faiblesses des anciens algorithmes sont confirmées par les laboratoires [1].\n2. Peut-elle être rentable ? La question reste entièrement ouverte : la migration cryptographique est un coût imposé d'infrastructure pour sécuriser l'existant, et les sources ne précisent pas de modèles de revenus [1, 3].\n3. L'entreprise peut-elle capter la valeur ? Pour Microsoft, il s'agit d'une mise aux normes pour préserver la confiance de ses clients d'ici fin 2027 [3]. Pour OpenAI et Anthropic, la découverte valorise leur savoir-faire en recherche avancée mais n'offre aucun produit commercial direct décrit ici [1].\n\n**Ce qui pourrait démentir tout ça** :\nLes sources ne fournissent ni les études mathématiques d'origine, ni la description technique exacte des failles [1]. L'alerte repose sur des travaux internes conduits par OpenAI et Anthropic, deux acteurs privés qui n'ont rendu publics ni leurs méthodes ni le détail de leurs résultats [1]. \n\nUn responsable gouvernemental a reconnu devant CBS News qu'il n'y a pas de menace active ou généralisée [1]. Ce qui invaliderait l'urgence : la démonstration indépendante que les faiblesses théoriques trouvées par ces IA sont inexploitables en pratique sans une puissance de calcul inaccessible, ou la découverte d'une faille dans les remplaçants post-quantiques eux-mêmes.\n\n**Fiabilité** :\nInformation basée sur des déclarations officielles d'agences gouvernementales américaines relayées par la presse spécialisée, mais sans publication des données techniques brutes [1, 3, 4].",
+   "id": "s13fcd55c",
+   "title": "Chiffrement : un algorithme très répandu sera interdit fin 2027",
+   "accroche": "Cinq agences américaines demandent de remplacer plus vite les clés qui protègent le web. Des laboratoires d'IA ont trouvé des faiblesses dans leurs maths.",
+   "resume": "Cinq agences américaines demandent de remplacer plus vite les clés qui protègent le web. Des laboratoires d'IA ont trouvé des faiblesses dans leurs maths.",
+   "chiffres": [
+    {
+     "valeur": "2027",
+     "legende": "fin d'usage autorisé pour P-256"
+    },
+    {
+     "valeur": "4",
+     "legende": "familles d'algorithmes visées"
+    },
+    {
+     "valeur": "2032",
+     "legende": "fin générale des anciens algorithmes"
+    }
+   ],
+   "parties": {
+    "faits": "Le 30 décembre, la NSA, le NIST et trois autres agences ont nommé **quatre familles d'algorithmes** à remplacer en priorité [1].\n\n- **Tout de suite** : DSA, d'anciens groupes Diffie-Hellman et le chiffrement par couplages.\n- **Rapidement** : les courbes elliptiques de moins de 384 bits, dont P-256 et Ed25519, très répandues [1].\n\nLe NIST déconseille ces courbes dès maintenant et les interdira après le 31 décembre 2027, sauf pour vérifier d'anciennes signatures ou relire des données déjà protégées [1]. RSA suivra : déconseillé après 2028, interdit après 2032 [1].\n\nL'alerte vient de chercheurs d'Anthropic et d'OpenAI. En testant des modèles d'IA pas encore sortis, ils ont trouvé des faiblesses dans une partie du chiffrement d'internet [1].",
+    "comprendre": "Le chiffrement à clé publique ressemble à un cadenas ouvert que tu distribues à tout le monde. N'importe qui peut fermer un coffre avec, mais toi seul as la clé.\n\nSa solidité repose sur un problème de maths trop long à résoudre, même pour un ordinateur puissant. Si quelqu'un trouve un **raccourci mathématique**, le cadenas s'ouvre bien plus vite que prévu. Jusqu'ici, on craignait surtout les futurs ordinateurs quantiques. Ici, l'alerte vient de laboratoires d'IA, pendant les tests de leurs prochains modèles.",
+    "change": "P-256 et Ed25519 servent dans la navigation sécurisée, les connexions à distance et une grande partie des logiciels [1]. Les éditeurs ont donc un an pour basculer. De ton côté, il suffira en principe de faire tes mises à jour.",
+    "suite": "Le calendrier est fixé, la migration commence. Anthropic et OpenAI prévoient de finir la leur au premier semestre 2027 [1]. Les nouveaux standards « post-quantiques » du NIST ne sont pas touchés par ces faiblesses [1].",
+    "invest": "La technologie de remplacement existe et elle est jugée sûre. La dépense devient obligatoire, avec une date. Ce qui reste ouvert : qui en profitera, car une mise aux normes est souvent un coût plutôt qu'un marché.",
+    "dementi": "Ni les agences ni les deux entreprises n'ont dit quelles sont ces faiblesses [1]. Un haut responsable a précisé qu'il n'y a pas de menace active et généralisée [1]. Si des chercheurs indépendants montraient qu'elles sont inexploitables en pratique, l'urgence retomberait.",
+    "fiabilite": "Décision officielle, rapportée par plusieurs médias. Les détails techniques restent secrets."
+   },
+   "fil": [
+    {
+     "date": "2026-12-02",
+     "texte": "Trois agences publient un premier avertissement, plus court.",
+     "nom": "Techaeris",
+     "lien": "https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/"
+    },
+    {
+     "date": "2026-12-05",
+     "texte": "Anthropic et OpenAI confirment que l'alerte vient de leurs chercheurs.",
+     "nom": "Techaeris",
+     "lien": "https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/"
+    }
+   ],
+   "cotations": [
+    {
+     "nom": "Anthropic",
+     "code": "ANT",
+     "place": "Nasdaq"
+    },
+    {
+     "nom": "OpenAI",
+     "code": "",
+     "place": ""
+    }
+   ],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
    "niveau": "long"
   },
   {
-   "id": "sb9026b91",
-   "title": "Google inverse le brouillage quantique sur 49 qubits pour mesurer des champs magnétiques",
+   "theme": "robots",
+   "impact": 4,
+   "stade": 3,
+   "preuve": 1,
+   "dossier": "robots",
+   "sources": [
+    {
+     "nom": "Yahoo Finance",
+     "titre": "Tesla debuts Optimus V3 in action",
+     "lien": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
+     "type": "media"
+    },
+    {
+     "nom": "TMCnet",
+     "titre": "Optimus Gen 3 Debuts as Tesla Claims Fully Autonomous Operation",
+     "lien": "https://insight.tmcnet.com/insight/optimus-gen-3-debuts-as-tesla-claims-fully-autonomous-operation-c1d0f8",
+     "type": "media"
+    },
+    {
+     "nom": "Wikipédia",
+     "titre": "Optimus (robot)",
+     "lien": "https://en.wikipedia.org/wiki/Optimus_(robot)",
+     "type": "media"
+    }
+   ],
+   "id": "s35e1f67f",
+   "title": "Tesla montre enfin son robot Optimus V3, avec neuf mois de retard",
+   "accroche": "Deux robots jouent au foot et portent un canapé dans une vidéo de Tesla. L'entreprise assure que personne ne les pilotait.",
+   "resume": "Deux robots jouent au foot et portent un canapé dans une vidéo de Tesla. L'entreprise assure que personne ne les pilotait.",
+   "chiffres": [
+    {
+     "valeur": "9 mois",
+     "legende": "de retard sur le calendrier annoncé"
+    },
+    {
+     "valeur": "159 s",
+     "legende": "de vidéo, montée par Tesla"
+    }
+   ],
+   "parties": {
+    "faits": "Le 31 décembre, Tesla a publié la première vidéo de la troisième génération de son robot humanoïde [1]. On y voit deux robots jouer au foot, porter un canapé à deux, marcher sur un terrain accidenté et ranger des courses [1, 2]. L'un rate un objet, puis se reprend [2].\n\n**Selon Tesla**, tout est autonome : les robots utilisent leurs caméras et une IA embarquée, sans télécommande humaine [2]. C'est la première version pensée pour la production en série [1].",
+    "comprendre": "Un robot d'usine classique répète un geste programmé dans un lieu qui ne change jamais. Un humanoïde autonome doit faire l'inverse : regarder, comprendre la scène et décider.\n\nPorter un canapé à deux est un bon test, car il faut s'adapter sans arrêt aux mouvements de l'autre. Se remettre d'un échec l'est encore plus : c'est ce qui sépare une démo d'un outil utilisable.",
+    "change": "Si ces capacités se confirment hors vidéo, les humanoïdes pourraient sortir des tâches très encadrées. Rien ici ne donne encore de prix, de cadence ou de client.",
+    "invest": "La vidéo répond en partie à la question « est-ce que ça marche ? ». Elle ne dit rien de la rentabilité, ni de l'avance réelle sur les autres fabricants de robots.",
+    "dementi": "Une vidéo choisie et montée par le vendeur n'est pas un test indépendant. Un essai en direct, devant des journalistes et avec des tâches imprévues, trancherait.",
+    "fiabilite": "Seule source sur l'autonomie : Tesla. Le retard et la date sont confirmés par la presse."
+   },
+   "fil": [
+    {
+     "date": "2023-12",
+     "texte": "Tesla présente la deuxième génération, avec de meilleures mains.",
+     "nom": "Wikipédia",
+     "lien": "https://en.wikipedia.org/wiki/Optimus_(robot)"
+    },
+    {
+     "date": "2026-04",
+     "texte": "Tesla dit installer des lignes de production à Fremont.",
+     "nom": "Wikipédia",
+     "lien": "https://en.wikipedia.org/wiki/Optimus_(robot)"
+    },
+    {
+     "date": "2026-10",
+     "texte": "Elon Musk promet une vidéo « d'ici un mois ou deux ».",
+     "nom": "Yahoo Finance",
+     "lien": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html"
+    }
+   ],
+   "cotations": [
+    {
+     "nom": "Tesla",
+     "code": "TSLA",
+     "place": "Nasdaq"
+    }
+   ],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
+   "niveau": "moyen"
+  },
+  {
+   "theme": "puces",
+   "impact": 4,
+   "stade": 6,
+   "preuve": 2,
+   "dossier": "puces",
+   "sources": [
+    {
+     "nom": "Tom's Hardware",
+     "titre": "Google's TPUs emerge as Nvidia's chief rival in the AI race with over 25% of compute in mid-2026, report claims",
+     "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
+     "type": "media"
+    }
+   ],
+   "id": "s4b82c463",
+   "title": "IA : les puces de Google passent le quart de la puissance vendue, derrière Nvidia",
+   "accroche": "Au deuxième trimestre 2026, Google pèse 25,4 % de la puissance de calcul pour l'IA, contre 18,5 % trois mois plus tôt.",
+   "resume": "Au deuxième trimestre 2026, Google pèse 25,4 % de la puissance de calcul pour l'IA, contre 18,5 % trois mois plus tôt.",
+   "chiffres": [
+    {
+     "valeur": "25,4 %",
+     "legende": "pour Google, au 2e trimestre 2026"
+    },
+    {
+     "valeur": "62,5 %",
+     "legende": "pour Nvidia, contre 68 % avant"
+    },
+    {
+     "valeur": "x2,5",
+     "legende": "par an : croissance du marché"
+    }
+   ],
+   "parties": {
+    "faits": "Le groupe de recherche Epoch AI estime les **ventes et livraisons** de puces d'IA, converties en puissance de calcul [1]. Nvidia reste loin devant avec 62,5 %, mais perd 5,5 points en un trimestre. Google en gagne presque 7. Amazon est à 4,6 %, AMD à 4,1 % et Huawei à 3,2 % [1].\n\nAttention : perdre des parts ne veut pas dire vendre moins. Le marché entier grossit d'environ 2,5 fois par an [1].",
+    "comprendre": "Une puce Nvidia (GPU) est un outil polyvalent. Une puce Google (TPU) est taillée pour un seul travail : les calculs de l'IA. Moins souple, mais potentiellement moins chère à faire tourner à grande échelle.\n\nPour comparer les deux, Epoch ramène tout à une même unité : combien de puces Nvidia H100 il faudrait pour la même puissance, **sur le papier**.",
+    "change": "Selon un rapport de DigiTimes, les puces d'IA sur mesure pourraient dépasser les GPU en nombre livré dès 2027. Google absorberait alors 33,3 % de la mémoire rapide mondiale, contre 38,6 % pour Nvidia [1].",
+    "invest": "La technologie marche, l'estimation va dans ce sens. La question ouverte est la valeur : Google utilise une grande partie de ces puces pour lui-même, et l'article ne donne aucun chiffre de rentabilité.",
+    "dementi": "Ce sont des estimations fondées sur les fiches techniques, pas sur les performances réelles. Les petits fabricants ne sont pas comptés [1]. Les chiffres du troisième trimestre diront si c'est une tendance ou un pic.",
+    "fiabilite": "Estimation d'un groupe de recherche à but non lucratif, rapportée par Tom's Hardware."
+   },
+   "fil": [
+    {
+     "date": "2026-04",
+     "texte": "Google lance sa huitième génération de TPU.",
+     "nom": "Tom's Hardware",
+     "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute"
+    },
+    {
+     "date": "2026-11",
+     "texte": "La gamme s'élargit avec deux nouvelles puces.",
+     "nom": "Tom's Hardware",
+     "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute"
+    }
+   ],
+   "cotations": [
+    {
+     "nom": "Google (Alphabet)",
+     "code": "GOOGL",
+     "place": "Nasdaq"
+    },
+    {
+     "nom": "Nvidia",
+     "code": "NVDA",
+     "place": "Nasdaq"
+    },
+    {
+     "nom": "AMD",
+     "code": "AMD",
+     "place": "Nasdaq"
+    },
+    {
+     "nom": "Amazon",
+     "code": "AMZN",
+     "place": "Nasdaq"
+    }
+   ],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
+   "niveau": "moyen"
+  },
+  {
+   "theme": "corps",
+   "impact": 4,
+   "stade": 4,
+   "preuve": 1,
+   "dossier": "cerveau",
+   "sources": [
+    {
+     "nom": "EurekAlert",
+     "titre": "New brain implant helps Michigan woman communicate by converting thoughts to speech",
+     "lien": "https://www.eurekalert.org/news-releases/1157567",
+     "type": "institution"
+    },
+    {
+     "nom": "Business Wire (Paradromics)",
+     "titre": "Paradromics Achieves Real-Time Speech with Connexus Brain-Computer Interface",
+     "lien": "https://www.businesswire.com/news/home/20260914434545/en/Paradromics-Achieves-Real-Time-Speech-with-Connexus-Brain-Computer-Interface",
+     "type": "entreprise"
+    },
+    {
+     "nom": "InsideBCI",
+     "titre": "Paradromics's first Connexus participant used a brain implant to speak her own words",
+     "lien": "https://insidebci.com/news/2026-09-16-paradromics-connexus-real-time-speech-michigan-motor-neuron-disease-university-michigan/",
+     "type": "niche"
+    }
+   ],
+   "id": "sb6c4c879",
+   "title": "Une femme qui perd la parole reparle grâce à un implant dans le cerveau",
+   "accroche": "Première patiente d'un essai américain, elle choisit ses mots par la pensée. Une voix de synthèse les dit en temps réel.",
+   "resume": "Première patiente d'un essai américain, elle choisit ses mots par la pensée. Une voix de synthèse les dit en temps réel.",
+   "chiffres": [
+    {
+     "valeur": "1",
+     "legende": "seule patiente pour l'instant"
+    },
+    {
+     "valeur": "421",
+     "legende": "micro-fils captent le signal"
+    }
+   ],
+   "parties": {
+    "faits": "Une habitante du Michigan, la soixantaine, perd l'usage de la parole à cause d'une maladie des neurones moteurs. En juin 2026, elle a reçu le **Connexus**, un implant de l'entreprise Paradromics [3]. Elle est la première à le garder sur le long terme, dans le cadre d'un essai clinique [1].\n\nTrois mois après, elle répondait à des questions ouvertes et téléphonait à ses petits-enfants [3].",
+    "comprendre": "Quand tu veux parler, ton cerveau envoie des ordres à ta bouche et à ta gorge. Chez cette patiente, les ordres partent toujours, mais les muscles ne suivent plus.\n\nL'implant écoute ces ordres à la source. Un programme les traduit ensuite en texte et en voix. Il ne lit pas les pensées : il capte une **tentative de parole**.",
+    "change": "Pour les personnes atteintes de maladies comme la SLA, l'enjeu est de garder une vraie conversation, et pas seulement d'épeler des lettres.",
+    "suite": "L'essai est une étude de faisabilité : on vérifie d'abord la sécurité et le principe. Il faudra d'autres patients et du recul avant une autorisation.",
+    "dementi": "Il n'y a qu'une seule patiente, et une bonne partie des informations vient de l'entreprise. Une baisse du signal avec le temps, ou des résultats différents chez les suivants, changerait tout.",
+    "fiabilite": "Communiqué universitaire et annonce de l'entreprise. Pas d'étude publiée citée."
+   },
+   "fil": [
+    {
+     "date": "2026-06",
+     "texte": "L'implant est posé à l'hôpital de l'université du Michigan.",
+     "nom": "InsideBCI",
+     "lien": "https://insidebci.com/news/2026-09-16-paradromics-connexus-real-time-speech-michigan-motor-neuron-disease-university-michigan/"
+    },
+    {
+     "date": "2026-09-14",
+     "texte": "Paradromics annonce la première parole en temps réel.",
+     "nom": "Business Wire",
+     "lien": "https://www.businesswire.com/news/home/20260914434545/en/Paradromics-Achieves-Real-Time-Speech-with-Connexus-Brain-Computer-Interface"
+    }
+   ],
+   "cotations": [],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
+   "niveau": "moyen"
+  },
+  {
    "theme": "quantique",
    "impact": 4,
-   "pourquoi": "Cette technique ouvre la voie à des capteurs quantiques à haute sensibilité capables de sonder la matière au-delà des limites du bruit thermique.",
-   "resume": "Des chercheurs de Google Quantum AI ont réussi à remonter le temps dynamique d'un système à 49 qubits pour inverser la dispersion d'information et mesurer des variations magnétiques infimes.",
    "stade": 2,
-   "preuve": 2,
+   "preuve": 1,
    "dossier": "quantique",
-   "hors_radar": false,
    "sources": [
     {
      "nom": "Interesting Engineering",
@@ -169,70 +537,40 @@
      "type": "media"
     }
    ],
-   "texte": "**En bref** :\nDes chercheurs de Google Quantum AI et de la Unitary Foundation ont réussi à inverser la dispersion d'informations sur une puce de 49 qubits pour cartographier un champ magnétique [1, 2]. Cette expérience montre qu'un phénomène d'ordinaire considéré comme une perte de données peut servir d'outil de mesure de haute précision [1, 2].\n\n**Ce qui s'est passé** :\nL'équipe a disposé 49 qubits supraconducteurs — des composants de calcul quantique capables d'avoir plusieurs états à la fois — sur une grille de 7 par 7 [1]. Ils y ont encodé un motif en damier, puis ont configuré la puce pour simuler le modèle d'Ising en champ transverse, un cadre classique de la physique pour étudier le magnétisme [1, 2].\n\nEn appliquant des séquences d'évolution temporelle vers l'avant puis vers l'arrière, découpées en huit pas de Trotter (des tranches de temps discrètes dans les simulations quantiques), les scientifiques ont dispersé puis reconstitué le motif [1, 2]. La présence d'un champ magnétique externe a légèrement dévié l'information lors de cette inversion [1]. En mesurant cet écart, les chercheurs ont reconstruit une carte en deux dimensions du champ magnétique [1]. Avec leur méthode d'« écho global », qui applique des décalages sur toute la grille, le dispositif a atteint environ 90 % de la précision maximale théorique (l'information de Fisher quantique) obtenue sans interactions parasites entre qubits [1, 2].\n\n**Pour comprendre** :\nLe brouillage quantique (*quantum scrambling*) décrit la vitesse à laquelle l'information que tu injectes dans un qubit se propage à ses voisins et devient illisible [1, 2]. En physique quantique, cette évolution n'efface rien : elle répartit les données dans des corrélations complexes et reste réversible dans un système bien contrôlé [1, 2]. Les chercheurs ont donc fait faire un aller-retour temporel aux qubits [1, 2]. Si un champ magnétique extérieur s'immisce pendant ce trajet, il modifie l'état d'arrivée, ce qui permet de le doser précisément [1, 2].\n\n**Ce que ça peut changer** :\nCette démonstration prouve en laboratoire que l'information extraite par l'écho global progresse de façon linéaire avec le nombre de qubits [1, 2]. Les chercheurs espèrent utiliser des puces plus grandes pour cartographier la matière avec une résolution spatiale bien plus élevée [1, 2]. En revanche, l'idée que cette méthode permette de dépasser les limites du bruit thermique n'est mentionnée nulle part dans les sources [1, 2].\n\n**Ce qui pourrait démentir tout ça** :\nLe principe deviendrait inopérant si le passage à des puces de taille supérieure provoquait des fuites d'isolation trop fortes (bruit ou décohérence) pour permettre l'inversion exacte des opérations.\n\n**Fiabilité** :\nDeux articles de presse spécialisée résumant un préprint déposé sur le serveur arXiv par Google et une fondation privée, sans évaluation par les pairs rapportée à ce stade [1, 2].",
-   "niveau": "moyen"
-  },
-  {
-   "id": "sb6c4c879",
-   "title": "Paradromics réussit la restitution de la parole en temps réel via son implant cérébral Connexus",
-   "theme": "corps",
-   "impact": 4,
-   "pourquoi": "Valide la faisabilité d'une communication fluide pour les patients paralysés sans latence perceptible de traitement.",
-   "resume": "L'entreprise a décodé directement des signaux neuronaux pour générer de la parole synthétique instantanée grâce à son interface à haute densité d'électrodes.",
-   "stade": 4,
-   "preuve": 2,
-   "dossier": "cerveau",
-   "hors_radar": true,
-   "sources": [
+   "id": "sb9026b91",
+   "title": "Google remonte le temps sur 49 qubits pour mesurer un champ magnétique",
+   "accroche": "Un défaut gênant des ordinateurs quantiques, le brouillage de l'information, devient un outil de mesure. C'est encore du laboratoire.",
+   "resume": "Un défaut gênant des ordinateurs quantiques, le brouillage de l'information, devient un outil de mesure. C'est encore du laboratoire.",
+   "chiffres": [
     {
-     "nom": "The National Law Review",
-     "titre": "Paradromics Achieves Real-Time Speech with Connexus® Brain-Computer Interface",
-     "lien": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMDRBeXJIWEliajVFcGRXbG1BbDVJLVM2V0NFTUdvVW9DVEhZMlczZGZHdzdsRHV4ckg0OUljdlFUVW5CLVVid1JISThKcUEyUEV4UnBIc1hzSFdzVncwU01QWWtIczljd1Q3WElWTlBWd3JTSm5NTlZSeUZNb0Y1Q0RnYjhIbE03bFhUX1llVjJ3U0kyNEtBVk02Q1Znczl4ay1BSWlJX2JRcTNVcGV0ZXp3?oc=5",
-     "type": "suivi"
-    }
-   ],
-   "texte": "L'entreprise Paradromics annonce avoir réussi à restituer la parole en temps réel grâce à son interface cerveau-machine nommée Connexus® [1]. Une interface de ce type capte directement l'activité électrique émise par les neurones pour la traduire en texte ou en sons audibles via un ordinateur.\n\nLes détails de cette annonce restent toutefois entièrement inconnus : seul le titre de la publication est disponible [1]. Rien ne précise donc si l'essai a été mené chez l'humain ou sur un modèle animal, ni quel niveau de précision ou de latence réelle a été mesuré lors de l'expérience.\n\n**Fiabilité** : le texte complet étant inaccessible, il reste à vérifier le protocole expérimental, les données chiffrées et l'existence d'une relecture par des scientifiques indépendants.",
-   "niveau": "court"
-  },
-  {
-   "id": "s4b82c463",
-   "title": "Les TPU de Google captent plus de 25 % de la puissance mondiale de calcul pour l'IA",
-   "theme": "puces",
-   "impact": 4,
-   "pourquoi": "Confirme l'émergence d'une alternative propriétaire crédible au quasi-monopole de Nvidia sur les puces d'entraînement et d'inférence.",
-   "resume": "Selon une estimation du cabinet Epoch AI, l'infrastructure de processeurs tensoriels (TPU) de Google représentait plus d'un quart de la capacité globale de calcul dédiée à l'IA à la mi-2026.",
-   "stade": 6,
-   "preuve": 2,
-   "dossier": "puces",
-   "hors_radar": false,
-   "sources": [
-    {
-     "nom": "Tom's Hardware",
-     "titre": "Google's TPUs emerge as Nvidia's chief rival in the AI race with over 25% of compute in mid-2026, report claims",
-     "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
-     "type": "media"
+     "valeur": "49",
+     "legende": "qubits, sur une grille de 7 sur 7"
     },
     {
-     "nom": "europesays.com",
-     "titre": "Google’s TPUs emerge as Nvidia’s chief rival in the AI race with over 25% of compute in mid-2026, report claims — the green team slid slightly but still provided over 62% ...",
-     "lien": "https://www.europesays.com/3483057/",
-     "type": "media"
+     "valeur": "90 %",
+     "legende": "de la performance théorique visée"
     }
    ],
-   "texte": "**En bref** :\nSelon des estimations du groupe de recherche Epoch AI pour le deuxième trimestre 2026, Google a atteint 25,4 % de la puissance théorique mondiale de calcul pour l'intelligence artificielle grâce à ses puces maison, les TPU [1]. Nvidia reste largement en tête avec 62,5 %, mais son avance s'érode au profit de composants conçus sur mesure [1].\n\n**Ce qui s'est passé** :\nEpoch AI estime qu'au deuxième trimestre 2026, Google a conquis un quart de la capacité de calcul pour l'IA en passant de 18,5 % à 25,4 % en un trimestre [1]. Nvidia a reculé sur la même période de 68 % à 62,5 % [1]. Amazon suit avec 4,6 %, AMD avec 4,1 %, Huawei avec 3,2 % et Cambricon avec 0,2 % [1]. \n\nCette progression coïncide avec le lancement par Google de sa huitième génération de TPU, déclinée notamment en versions TPU 8tx pour les tâches confidentielles et TPU 8i Max pour les flux agentiques longs [1]. \n\nCes pourcentages ne mesurent pas les livraisons physiques de serveurs : ils reposent sur une unité théorique, le « H100 équivalent », basée sur les capacités techniques maximales annoncées sur papier par chaque fabricant, sans refléter les performances réelles [1]. De plus, les petits acteurs et les puces graphiques grand public sont exclus du calcul [1].\n\n**Pour comprendre** :\nUn TPU (pour unité de traitement de tenseurs) est un processeur spécialisé, optimisé exclusivement pour les opérations mathématiques de l'IA, à la différence des puces graphiques (GPU) de Nvidia, plus polyvalentes [1]. Pour comparer des architectures très différentes, les analystes convertissent leur débit théorique de calcul brut (en format de données dense FP8) en une mesure standardisée [1].\n\n**Ce que ça peut changer** :\nD'après un rapport de DigiTimes cité par les sources, les livraisons d'accélérateurs sur mesure pourraient dépasser celles des puces graphiques d'IA dès l'an prochain [1]. Google absorberait ainsi 33,3 % de la production mondiale de mémoire rapide à large bande passante (dite HBM) en 2027, frôlant les 38,6 % de Nvidia [1]. D'autres acteurs suivent cette logique : OpenAI a présenté sa propre puce Jalapeño aux côtés de Broadcom [1].\n\n**Côté investissement** :\nLes entreprises citées sont Nvidia, Google, Amazon, AMD, Huawei, Cambricon et Broadcom (les sources ne précisent pas leur statut boursier) [1]. \n\nCette estimation répond à la faisabilité technique : la technologie des puces spécialisées de Google marche et soutient la cadence imposée par le marché [1]. En revanche, la question de leur rentabilité et celle de la captation de valeur par Google restent ouvertes : Google réserve en grande partie ces puces à ses propres besoins internes ou à son offre cloud, et les gains financiers nets face au coût d'achat de puces Nvidia ne sont pas documentés dans les données fournies [1].\n\n**Ce qui pourrait démentir tout ça** :\nDes tests d'utilisation réelle révélant un écart majeur entre les performances sur catalogue et l'efficacité pratique des TPU invalideraient ces parts de calcul théoriques [1]. De même, si la part de mémoire HBM captée par Nvidia restait proche de ses niveaux de 2026 (59,7 %), la bascule anticipée vers Google ne se concrétiserait pas [1].\n\n**Fiabilité** :\nMoyenne : il s'agit d'un article de presse spécialisée relayant des modèles d'estimations théoriques (Epoch AI) et des prévisions sectorielles (DigiTimes), sans accès direct aux chiffres réels de déploiement [1].",
+   "parties": {
+    "faits": "Des chercheurs de Google Quantum AI et de la Unitary Foundation ont brouillé un motif en damier inscrit sur 49 qubits, puis l'ont reconstitué en déroulant les opérations à l'envers [1].\n\nUn champ magnétique décale légèrement le résultat. En mesurant ce décalage, ils ont dessiné une **carte du champ en deux dimensions**. La méthode atteint environ 90 % de ce qu'on attendrait de qubits sans interaction entre eux [1].",
+    "comprendre": "Verse une goutte d'encre dans l'eau : elle se disperse et tu ne peux plus la récupérer. Dans une puce quantique, l'information se disperse aussi, mais en théorie on peut **repasser le film à l'envers** et retrouver la goutte.\n\nSi quelque chose a perturbé l'eau entre-temps, la goutte ne revient pas exactement au même endroit. Cet écart révèle la perturbation.",
+    "change": "La précision augmente avec le nombre de qubits. De plus grandes puces pourraient donc donner des images plus fines [1]. L'article ne cite aucune application proche.",
+    "dementi": "L'étude n'a pas encore été relue par d'autres chercheurs. Avec plus de qubits, les erreurs pourraient empêcher de revenir en arrière proprement.",
+    "fiabilite": "Prépublication sur arXiv, racontée par deux médias spécialisés."
+   },
+   "fil": [],
+   "cotations": [],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
    "niveau": "moyen"
   },
   {
-   "id": "sca2f20a3",
-   "title": "Identification du premier os d'avant-bras dénisovien dans un fossile chinois de 148 000 ans",
    "theme": "passe",
    "impact": 4,
-   "pourquoi": "Permet de reconstituer pour la première fois la morphologie post-crânienne et la robustesse physique de cette lignée humaine disparue.",
-   "resume": "L'Académie chinoise des sciences a formellement attribué un radius fossile exceptionnellement bien conservé à l'hominine de Denisova grâce à des analyses protéomiques et morphologiques.",
-   "stade": 5,
+   "stade": 0,
    "preuve": 2,
    "dossier": "",
-   "hors_radar": false,
    "sources": [
     {
      "nom": "Interesting Engineering",
@@ -241,20 +579,47 @@
      "type": "media"
     }
    ],
-   "texte": "**En bref** :\nDes chercheurs ont identifié en Chine un fragment d'avant-bras vieux de 134 000 à 148 000 ans, le tout premier os de membre attribué aux Dénisoviens [1]. Cette découverte t'offre un aperçu inédit de l'anatomie corporelle de cette population humaine éteinte, révélant une morphologie mixte entre Néandertal et les humains modernes [1].\n\n**Ce qui s'est passé** :\nDans la grotte de Bianfu, au sud-ouest de la Chine, une équipe de l'Académie chinoise des sciences a trié plus de 60 000 fragments osseux [1]. Les scientifiques ont sélectionné 22 fragments d'aspect humain pour des tests poussés [1]. Ils ont ainsi identifié trois os humains : l'extrémité supérieure d'un radius (l'un des deux os de l'avant-bras) et deux morceaux de crâne [1]. \n\nAssociés à deux dents, ces cinq fossiles portent une variante de protéine propre aux Dénisoviens [1]. En revanche, aucun ADN n'a pu être extrait des restes [1]. Le radius et un fragment crânien sont datés entre 134 000 et 148 000 ans, tandis que le second morceau de crâne remonte à une période comprise entre 150 000 et 167 000 ans [1].\n\n**Pour comprendre** :\nJusqu'ici, tu ne pouvais connaître les Dénisoviens que par des dents, une mâchoire ou des fragments crâniens [1]. Quand l'ADN est détruit par le temps, les paléontologues utilisent le ZooMS, une méthode d'analyse des protéines du collagène [1]. Elle permet de déterminer rapidement et à faible coût à quel groupe humain appartenait un éclat d'os, d'après la composition de ses protéines [1].\n\n**Ce que ça peut changer** :\nCe morceau de squelette dévoile une silhouette inattendue [1]. La tête du radius est large et la zone où s'attache le biceps est courbée vers l'intérieur, deux traits robustes typiques de Néandertal [1]. Pourtant, le col de l'os présente une forme et une section proches de celles des humains modernes [1]. Selon les auteurs, cette structure hybride pouvait apporter des avantages mécaniques pour des manipulations légères et de haute précision [1]. Les chercheurs espèrent désormais retrouver d'autres os longs grâce à ce type de criblage pour reconstituer le mode de vie dénisovien face aux variations climatiques [1].\n\n**Ce qui pourrait démentir tout ça** :\nComme aucun ADN n'a pu être extrait, l'identification repose uniquement sur les protéines [1]. La découverte d'une autre lignée humaine archaïque encore inconnue portant cette même signature biologique suffirait à invalider l'attribution de ce bras aux Dénisoviens.\n\n**Fiabilité** :\nSynthèse d'un article de presse vulgarisant des travaux publiés dans la revue avec comité de lecture *Nature*, salués par un généticien externe au projet [1].",
+   "id": "sca2f20a3",
+   "title": "Premier os d'avant-bras connu d'un Dénisovien, trouvé dans une grotte chinoise",
+   "accroche": "Cet os d'environ 140 000 ans mêle des traits de Néandertal et des traits modernes. L'étude date de septembre, mais elle vaut le détour.",
+   "resume": "Cet os d'environ 140 000 ans mêle des traits de Néandertal et des traits modernes. L'étude date de septembre, mais elle vaut le détour.",
+   "chiffres": [
+    {
+     "valeur": "60 000",
+     "legende": "fragments d'os triés"
+    },
+    {
+     "valeur": "148 000 ans",
+     "legende": "âge maximal de l'os"
+    }
+   ],
+   "parties": {
+    "faits": "Dans la grotte de Bianfu, au sud-ouest de la Chine, des chercheurs ont trié plus de 60 000 fragments et en ont testé 22. Trois étaient humains : un bout de radius et deux morceaux de crâne [1].\n\nAvec deux dents, ces cinq fossiles portent une protéine **propre aux Dénisoviens**. L'os du bras a entre 134 000 et 148 000 ans [1].",
+    "comprendre": "Les Dénisoviens sont une humanité éteinte, cousine de Néandertal, dont on a très peu de restes hors du crâne. Ici, l'ADN n'a pas survécu. Les chercheurs ont donc lu les **protéines** de l'os, qui résistent mieux au temps et varient d'un groupe humain à l'autre.",
+    "change": "Le haut de l'os est large, comme chez Néandertal, mais son col ressemble au nôtre. Selon les auteurs, cela pouvait aider pour des gestes légers et précis [1]. La même méthode pourrait faire ressortir d'autres os oubliés dans les réserves.",
+    "dementi": "Sans ADN, tout repose sur les protéines. Une autre lignée humaine portant la même signature remettrait l'attribution en cause.",
+    "fiabilite": "Étude parue dans Nature, racontée par un média de vulgarisation."
+   },
+   "fil": [
+    {
+     "date": "2026-09-10",
+     "texte": "L'Académie chinoise des sciences annonce la découverte.",
+     "nom": "Interesting Engineering",
+     "lien": "https://interestingengineering.com/science/denisovan-fossils-china-forearm-bone"
+    }
+   ],
+   "cotations": [],
+   "liens": [],
+   "hors_radar": true,
+   "verifiee": true,
    "niveau": "moyen"
   },
   {
-   "id": "sdf0a75f4",
-   "title": "Les cellules de batterie de 500 Ah et plus dépassent 10 % du stockage stationnaire mondial",
    "theme": "energie",
    "impact": 4,
-   "pourquoi": "Cette transition vers des formats géants réduit drastiquement les coûts d'intégration des batteries pour stabiliser les réseaux électriques.",
-   "resume": "Les livraisons de cellules de stockage à très grande capacité ont franchi le seuil des 10 % au premier semestre 2026, malgré les fluctuations des cours du lithium.",
    "stade": 6,
    "preuve": 2,
    "dossier": "batteries",
-   "hors_radar": false,
    "sources": [
     {
      "nom": "pv magazine",
@@ -263,7 +628,61 @@
      "type": "niche"
     }
    ],
-   "texte": "**En bref** :\nAu premier semestre 2026, les cellules de batterie géantes de plus de 500 Ah ont franchi la barre des 10 % du marché mondial du stockage stationnaire [1]. Tu constates ainsi une montée en taille rapide, même si les baisses de coûts réelles pour les réseaux électriques restent encore à confirmer [1].\n\n**Ce qui s'est passé** :\nD'après le cabinet InfoLink Consulting, les livraisons mondiales de cellules pour batteries stationnaires ont bondi de 95 % sur un an au premier semestre 2026, totalisant 467,84 GWh [1]. Les cellules d'au moins 500 ampères-heures (Ah, l'unité mesurant la charge électrique d'une batterie) ont dépassé 10 % de ce marché [1]. Selon CATL, ses livraisons cumulées de cellules de 587 Ah ont dépassé 5 GWh [1]. De son côté, Pylontech a annoncé avoir lancé la production de masse de cellules de 588 Ah et 601 Ah, avec plus de 100 MWh déjà produits [1]. Parallèlement, le cours du carbonate de lithium a fortement oscillé selon SMM : monté à 200 500 yuans la tonne en mai, il est retombé à 88 600 yuans fin décembre [1].\n\n**Pour comprendre** :\nLe stockage stationnaire sert à stabiliser les réseaux électriques en emmagasinant l'énergie pour la restituer au besoin [1]. Pour comprimer les coûts, les industriels augmentent le volume individuel des cellules lithium-fer-phosphate (LFP) [1]. Selon la société de conseil Intertek CEA, le gain de densité énergétique n'est que de 20 % environ au niveau de la cellule, mais atteint 60 % à 80 % à l'échelle du rack complet, car on loge beaucoup plus d'énergie dans une même structure mécanique sans multiplier les boîtiers [1].\n\n**Ce que ça peut changer** :\nLes analystes anticipent une diminution du coût complet des systèmes de stockage d'ici 2027 [1]. Toutefois, ces économies restent pour l'instant une prévision [1]. D'après S&P Global Energy, les cellules et modules ne représentent que 25 % à 45 % des dépenses totales d'une installation, ce qui limite l'impact des gains de fabrication sur le prix final [1]. De plus, les standards industriels restent instables : certains fabricants étirent déjà les formats jusqu'à 648 Ah, tandis que d'autres réduisent la voilure sur le 588 Ah [1].\n\n**Côté investissement** :\nDeux fabricants sont mentionnés : CATL et Pylontech (la source ne précise pas s'ils sont cotés) [1].\nCette nouvelle répond à la question technique : la technologie est démontrée et sort des usines en volume [1]. En revanche, la question de la rentabilité et celle de la captation de valeur par ces fabricants restent ouvertes, car les fournisseurs restent prudents face à la volatilité du lithium et à l'absence de standard définitif [1].\n\n**Ce qui pourrait démentir tout ça** :\nLa dynamique s'essoufflerait si le format 500 Ah était rapidement délaissé au profit de cellules encore plus grandes, ou si la part prépondérante des coûts d'intégration hors cellules empêchait la baisse des prix finaux [1].\n\n**Fiabilité** :\nMoyenne : c'est un compte rendu de presse spécialisée [1] qui assemble des prévisions de cabinets d'études et des performances annoncées par les fabricants eux-mêmes, sans audit indépendant [1].",
+   "id": "sdf0a75f4",
+   "title": "Batteries géantes pour le réseau électrique : plus de 10 % des livraisons en 2026",
+   "accroche": "Les cellules de plus de 500 Ah décollent dans les grandes installations. Les économies promises, elles, restent une prévision.",
+   "resume": "Les cellules de plus de 500 Ah décollent dans les grandes installations. Les économies promises, elles, restent une prévision.",
+   "chiffres": [
+    {
+     "valeur": "467,84 GWh",
+     "legende": "de cellules livrées au 1er semestre"
+    },
+    {
+     "valeur": "+95 %",
+     "legende": "en un an, tous formats"
+    },
+    {
+     "valeur": "−56 %",
+     "legende": "sur le lithium, de mai à décembre"
+    }
+   ],
+   "parties": {
+    "faits": "Selon le cabinet InfoLink, ces grandes cellules ont dépassé 10 % du marché des **grandes installations** au premier semestre 2026 [1]. CATL dit avoir livré plus de 5 GWh de son modèle 587 Ah, et Pylontech produit en série depuis fin septembre [1].\n\nEn parallèle, le carbonate de lithium est passé de 200 500 yuans la tonne en mai à 88 600 fin décembre [1].",
+    "comprendre": "Ces batteries stockent l'électricité du soleil ou du vent pour la rendre le soir. Prends des boîtes de rangement : avec de plus grandes boîtes, tu perds moins de place en parois.\n\nC'est pareil ici. La cellule elle-même n'est qu'environ 20 % plus dense, mais l'armoire complète gagne **60 à 80 %** [1].",
+    "change": "Les analystes attendent une baisse des coûts jusqu'en 2027. Mais les cellules ne pèsent que 25 à 45 % de la facture totale d'une installation, ce qui limite l'effet [1].",
+    "invest": "La technologie fonctionne et sort des usines. La rentabilité reste ouverte : les fabricants hésitent à agrandir leurs usines et aucun format ne s'est imposé [1].",
+    "dementi": "Certains fabricants passent déjà à 648 Ah, d'autres renoncent au 588 Ah. Si le standard change encore, les usines d'aujourd'hui vieilliront vite.",
+    "fiabilite": "Bilan annuel d'un média spécialisé, avec des chiffres de cabinets et de fabricants."
+   },
+   "fil": [
+    {
+     "date": "2026-05",
+     "texte": "Ces cellules n'étaient encore qu'à près de 5 % au premier trimestre.",
+     "nom": "pv magazine",
+     "lien": "https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-larger-storage-cells-reach-volume-production-as-lithium-prices-swing/"
+    },
+    {
+     "date": "2026-08",
+     "texte": "InfoLink annonce le passage des 10 %.",
+     "nom": "pv magazine",
+     "lien": "https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-larger-storage-cells-reach-volume-production-as-lithium-prices-swing/"
+    }
+   ],
+   "cotations": [
+    {
+     "nom": "CATL",
+     "code": "",
+     "place": ""
+    },
+    {
+     "nom": "Pylontech",
+     "code": "",
+     "place": ""
+    }
+   ],
+   "liens": [],
+   "hors_radar": false,
+   "verifiee": true,
    "niveau": "moyen"
   }
  ],
@@ -370,21 +789,21 @@
   },
   {
    "id": "s49082f15",
-   "title": "D-Wave signe sa première vente commerciale d'un ordinateur quantique à modèle de portes",
+   "title": "D-Wave vend son premier ordinateur quantique « à portes », pour 15 millions de dollars",
    "theme": "quantique",
    "impact": 3,
    "pourquoi": "Marque la diversification stratégique du pionnier du recuit quantique vers l'architecture universelle concurrente.",
-   "resume": "L'entreprise a conclu la première transaction contractuelle pour une machine à portes logiques, actant son extension au-delà du matériel de recuit adiabatique.",
+   "resume": "Annoncée le 16 décembre : QuantumCT, un partenariat public-privé du Connecticut, achète une machine de 17 qubits. D-Wave ne vendait jusqu'ici que des machines à recuit, un autre type de calcul quantique.",
    "stade": 4,
    "preuve": 2,
    "dossier": "quantique",
    "hors_radar": false,
    "sources": [
     {
-     "nom": "foreignpolicyjournal.com",
-     "titre": "D-Wave Quantum’s (NYSE: QBTS) First Gate-Model Sale Reshapes Its Commercial Story Amid Sector Momentum",
-     "lien": "https://www.foreignpolicyjournal.com/2027/01/01/d-wave-quantums-nyse-qbts-first-gate-model-sale-reshapes-its-commercial-story-amid-sector-momentum/",
-     "type": "suivi"
+     "nom": "Yahoo Finance",
+     "titre": "D-Wave's $15 Million Quantum Breakthrough Still Leaves One Big Question",
+     "lien": "https://finance.yahoo.com/technology/ai/articles/d-waves-15-million-quantum-160500654.html",
+     "type": "media"
     }
    ]
   },
@@ -427,26 +846,6 @@
      "type": "media"
     }
    ]
-  },
-  {
-   "id": "s35e1f67f",
-   "title": "Tesla dévoile la troisième génération de son robot humanoïde Optimus",
-   "theme": "robots",
-   "impact": 3,
-   "pourquoi": "Renseigne sur les progrès de dextérité et d'actionneurs intégrés de l'acteur le plus visible du secteur, malgré l'absence de données industrielles indépendantes.",
-   "resume": "Tesla a publié des séquences vidéo démontrant les capacités mécaniques et d'équilibrage de la nouvelle itération de sa plateforme humanoïde.",
-   "stade": 3,
-   "preuve": 1,
-   "dossier": "robots",
-   "hors_radar": false,
-   "sources": [
-    {
-     "nom": "msn.com",
-     "titre": "Tesla unveils Optimus 3rd generation humanoid robot",
-     "lien": "https://www.msn.com/en-xl/news/other/tesla-unveils-optimus-3rd-generation-robot/ar-AA2kHF84",
-     "type": "suivi"
-    }
-   ]
   }
  ],
  "stats": {
@@ -458,6 +857,8 @@
    "gemini-3.7-flash": 2,
    "gemini-flash-latest": 6
   },
-  "tokens": 63128
- }
+  "tokens": 63128,
+  "corrections": 0
+ },
+ "note": "Cette première édition a été relue et corrigée après publication : statut boursier d'Anthropic, dates de trois nouvelles, sens d'un chiffre sur les puces de Google."
 }

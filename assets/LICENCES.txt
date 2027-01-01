@@ -1,0 +1,2 @@
+Icones : Lucide (licence ISC), https://lucide.dev
+Police des titres : Bricolage Grotesque (SIL Open Font License 1.1), https://github.com/ateliertriay/bricolage

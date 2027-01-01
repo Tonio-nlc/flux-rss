@@ -19,14 +19,16 @@ pause_between_calls: 8       # secondes entre deux appels (limite par minute du 
 duree_max_minutes: 42        # au-delà, les fiches restantes deviennent des brèves
 
 # ── Collecte ────────────────────────────────────────
-window_hours: 26             # s'allonge tout seul si une édition a été manquée (72 h maximum)
+window_hours: 72             # fenêtre large : un article déjà lu n'est jamais repris, donc rien ne se répète
 max_items_per_source: 10     # pour qu'une source bavarde ne noie pas les autres
 taille_lot_tri: 110          # articles notés par appel d'IA
-max_articles_retenus: 170    # meilleurs articles gardés après la première note
+max_articles_retenus: 200    # meilleurs articles gardés après la première note
 
 # ── Ce qui est publié ───────────────────────────────
 max_fiches: 16
-max_breves: 40
+min_fiches: 10               # les jours calmes, complète avec les meilleurs sujets notés 3
+jours_nouvelle_max: 12       # une nouvelle déjà publique depuis plus longtemps est écartée
+max_breves: 45
 impact_min_fiche: 4          # 4 = avancée réelle, 5 = change la donne
 impact_min_breve: 3
 impact_min_monde: 5          # géopolitique : seulement les vrais tournants
@@ -41,7 +43,8 @@ max_breves_monde: 2
 
 max_fiches_par_source: 2     # aucun média ne monopolise l'édition
 hors_radar: true             # une fiche réservée au meilleur sujet d'un domaine peu vu cette semaine
-max_culture: 8               # musique, mode, art, récits : une ligne chacun, 0 pour couper la rubrique
+max_culture: 8               # musique, mode, art, voitures, récits ; 0 pour couper la rubrique
+max_produits: 6              # produits pratiques du quotidien ; 0 pour couper la rubrique
 
 # ── Dossiers suivis dans la durée ───────────────────
 # Chaque sujet lié à un dossier y est ajouté avec sa date. La fiche suivante sur le même dossier
@@ -91,7 +94,7 @@ titres_exclus:
   - "erratum"
   - "horoscope"
   - "podcast"
-liens_exclus: ["/sponsored", "/partner-content", "/brandvoice", "/advertorial", "/sponsor/", "/deals/", "/paid-post"]
+liens_exclus: ["foreignpolicyjournal.com", "europesays.com", "timothysykes.com", "/sponsored", "/partner-content", "/brandvoice", "/advertorial", "/sponsor/", "/deals/", "/paid-post"]
 
 # ── Ce que tu veux lire (écris-le comme tu veux) ────
 profil_lecteur: |

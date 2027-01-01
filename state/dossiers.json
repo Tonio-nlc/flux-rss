@@ -6,8 +6,8 @@
    "fiche": true,
    "lien": "https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/",
    "nom": "techaeris.com",
-   "title": "La NSA et le NIST accélèrent l'abandon du chiffrement standard face aux progrès de l'IA et du quantique",
-   "resume": "Les agences de sécurité américaines ont classé quatre familles d'algorithmes comme vulnérables et fixé une échéance ferme à 2027 pour remplacer la norme P-256.",
+   "title": "Chiffrement : un algorithme très répandu sera interdit fin 2027",
+   "resume": "Cinq agences américaines demandent de remplacer plus vite les clés qui protègent le web. Des laboratoires d'IA ont trouvé des faiblesses dans leurs maths.",
    "impact": 4,
    "stade": 5,
    "preuve": 3
@@ -18,20 +18,20 @@
    "fiche": true,
    "lien": "https://interestingengineering.com/science/google-reverse-quantum-scrambling-49-qubits",
    "nom": "Interesting Engineering",
-   "title": "Google inverse le brouillage quantique sur 49 qubits pour mesurer des champs magnétiques",
-   "resume": "Des chercheurs de Google Quantum AI ont réussi à remonter le temps dynamique d'un système à 49 qubits pour inverser la dispersion d'information et mesurer des variations magnétiques infimes.",
+   "title": "Google remonte le temps sur 49 qubits pour mesurer un champ magnétique",
+   "resume": "Un défaut gênant des ordinateurs quantiques, le brouillage de l'information, devient un outil de mesure. C'est encore du laboratoire.",
    "impact": 4,
    "stade": 2,
-   "preuve": 2
+   "preuve": 1
   },
   {
    "date": "2027-01-01",
    "id": "s49082f15",
    "fiche": false,
-   "lien": "https://www.foreignpolicyjournal.com/2027/01/01/d-wave-quantums-nyse-qbts-first-gate-model-sale-reshapes-its-commercial-story-amid-sector-momentum/",
-   "nom": "foreignpolicyjournal.com",
-   "title": "D-Wave signe sa première vente commerciale d'un ordinateur quantique à modèle de portes",
-   "resume": "L'entreprise a conclu la première transaction contractuelle pour une machine à portes logiques, actant son extension au-delà du matériel de recuit adiabatique.",
+   "lien": "https://finance.yahoo.com/technology/ai/articles/d-waves-15-million-quantum-160500654.html",
+   "nom": "Yahoo Finance",
+   "title": "D-Wave vend son premier ordinateur quantique « à portes », pour 15 millions de dollars",
+   "resume": "Annoncée le 16 décembre : QuantumCT, un partenariat public-privé du Connecticut, achète une machine de 17 qubits. D-Wave ne vendait jusqu'ici que des machines à recuit, un autre type de calcul quantique.",
    "impact": 3,
    "stade": 4,
    "preuve": 2
@@ -58,8 +58,8 @@
    "fiche": true,
    "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
    "nom": "Tom's Hardware",
-   "title": "Les TPU de Google captent plus de 25 % de la puissance mondiale de calcul pour l'IA",
-   "resume": "Selon une estimation du cabinet Epoch AI, l'infrastructure de processeurs tensoriels (TPU) de Google représentait plus d'un quart de la capacité globale de calcul dédiée à l'IA à la mi-2026.",
+   "title": "IA : les puces de Google passent le quart de la puissance vendue, derrière Nvidia",
+   "resume": "Au deuxième trimestre 2026, Google pèse 25,4 % de la puissance de calcul pour l'IA, contre 18,5 % trois mois plus tôt.",
    "impact": 4,
    "stade": 6,
    "preuve": 2
@@ -84,8 +84,8 @@
    "fiche": true,
    "lien": "https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-larger-storage-cells-reach-volume-production-as-lithium-prices-swing/",
    "nom": "pv magazine",
-   "title": "Les cellules de batterie de 500 Ah et plus dépassent 10 % du stockage stationnaire mondial",
-   "resume": "Les livraisons de cellules de stockage à très grande capacité ont franchi le seuil des 10 % au premier semestre 2026, malgré les fluctuations des cours du lithium.",
+   "title": "Batteries géantes pour le réseau électrique : plus de 10 % des livraisons en 2026",
+   "resume": "Les cellules de plus de 500 Ah décollent dans les grandes installations. Les économies promises, elles, restent une prévision.",
    "impact": 4,
    "stade": 6,
    "preuve": 2
@@ -109,12 +109,12 @@
   {
    "date": "2027-01-01",
    "id": "s35e1f67f",
-   "fiche": false,
-   "lien": "https://www.msn.com/en-xl/news/other/tesla-unveils-optimus-3rd-generation-robot/ar-AA2kHF84",
-   "nom": "msn.com",
-   "title": "Tesla dévoile la troisième génération de son robot humanoïde Optimus",
-   "resume": "Tesla a publié des séquences vidéo démontrant les capacités mécaniques et d'équilibrage de la nouvelle itération de sa plateforme humanoïde.",
-   "impact": 3,
+   "fiche": true,
+   "lien": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
+   "nom": "Yahoo Finance",
+   "title": "Tesla montre enfin son robot Optimus V3, avec neuf mois de retard",
+   "resume": "Deux robots jouent au foot et portent un canapé dans une vidéo de Tesla. L'entreprise assure que personne ne les pilotait.",
+   "impact": 4,
    "stade": 3,
    "preuve": 1
   }
@@ -127,13 +127,13 @@
    "date": "2027-01-01",
    "id": "sb6c4c879",
    "fiche": true,
-   "lien": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMDRBeXJIWEliajVFcGRXbG1BbDVJLVM2V0NFTUdvVW9DVEhZMlczZGZHdzdsRHV4ckg0OUljdlFUVW5CLVVid1JISThKcUEyUEV4UnBIc1hzSFdzVncwU01QWWtIczljd1Q3WElWTlBWd3JTSm5NTlZSeUZNb0Y1Q0RnYjhIbE03bFhUX1llVjJ3U0kyNEtBVk02Q1Znczl4ay1BSWlJX2JRcTNVcGV0ZXp3?oc=5",
-   "nom": "The National Law Review",
-   "title": "Paradromics réussit la restitution de la parole en temps réel via son implant cérébral Connexus",
-   "resume": "L'entreprise a décodé directement des signaux neuronaux pour générer de la parole synthétique instantanée grâce à son interface à haute densité d'électrodes.",
+   "lien": "https://www.eurekalert.org/news-releases/1157567",
+   "nom": "EurekAlert",
+   "title": "Une femme qui perd la parole reparle grâce à un implant dans le cerveau",
+   "resume": "Première patiente d'un essai américain, elle choisit ses mots par la pensée. Une voix de synthèse les dit en temps réel.",
    "impact": 4,
    "stade": 4,
-   "preuve": 2
+   "preuve": 1
   },
   {
    "date": "2027-01-01",
