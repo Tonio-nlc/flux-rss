@@ -443,3 +443,6 @@ sources:
 - {name: Abcdr du Son, feed: "https://www.abcdrduson.com/feed/", theme: culture, type: media}
 - {name: Dezeen, feed: "https://www.dezeen.com/feed/", theme: culture, type: media}
 - {name: Colossal, feed: "https://www.thisiscolossal.com/feed/", theme: culture, type: media}
+- {name: Longreads, feed: "https://longreads.com/feed/", theme: culture, type: media}
+- {name: The Public Domain Review, site: "https://publicdomainreview.org", theme: culture, type: media}
+- {name: Atlas Obscura, site: "https://www.atlasobscura.com", theme: culture, type: media}

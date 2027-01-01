@@ -186,7 +186,7 @@ def render(ed, prefix=""):
     culture = "".join(f'<li><span class="s">{esc(c["genre"])}</span><strong>{esc(c["title"])}</strong>{esc(c["resume"])} '
                       f'{link(c["source"], c["source"]["nom"])}</li>' for c in ed.get("culture") or [])
     if culture:
-        culture = f'<section data-bloc="leger"><h2>Côté léger : mode, musique, design</h2><ul class="list">{culture}</ul></section>'
+        culture = f'<section data-bloc="leger"><h2>Côté humain : musique, mode, art, récits</h2><ul class="list">{culture}</ul></section>'
     sem = ed.get("semaine")
     if sem:
         lis = "".join(f'<li><strong>{esc(t["titre"])}</strong><p>{esc(t["texte"])}</p>'

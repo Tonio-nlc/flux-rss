@@ -41,7 +41,7 @@ max_breves_monde: 2
 
 max_fiches_par_source: 2     # aucun média ne monopolise l'édition
 hors_radar: true             # une fiche réservée au meilleur sujet d'un domaine peu vu cette semaine
-max_culture: 8               # mode, musique, design : une ligne chacun, 0 pour couper la rubrique
+max_culture: 8               # musique, mode, art, récits : une ligne chacun, 0 pour couper la rubrique
 
 # ── Dossiers suivis dans la durée ───────────────────
 # Chaque sujet lié à un dossier y est ajouté avec sa date. La fiche suivante sur le même dossier
