@@ -2,8 +2,12 @@ name: Digest quotidien
 
 on:
   schedule:
-    - cron: "7 1 * * *"    # 2h07 heure de Paris l'hiver
-    - cron: "7 3 * * *"    # filets de sécurité si GitHub retarde ou saute un créneau
+    # GitHub lance souvent ces créneaux avec plusieurs heures de retard : on part donc dès la veille au soir.
+    # Le premier qui passe publie l'édition, les suivants voient qu'elle existe et s'arrêtent.
+    - cron: "23 21 * * *"
+    - cron: "41 23 * * *"
+    - cron: "17 1 * * *"
+    - cron: "37 3 * * *"
     - cron: "7 5 * * *"
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
 
@@ -17,9 +21,11 @@ concurrency:
 jobs:
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # toujours la dernière version, même si ce lancement a attendu son tour
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -28,7 +34,7 @@ jobs:
       - name: Déjà fait aujourd'hui ?
         id: check
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "digests/$(date -u +%F).md" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "digests/$(date -u -d '+4 hours' +%F).json" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Digest du jour déjà publié."
           fi
       - name: Générer et envoyer le digest

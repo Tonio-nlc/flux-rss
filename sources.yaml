@@ -1,153 +1,389 @@
 # ─────────────────────────────────────────────────────────────
-#  SOURCES DE LA VEILLE IA — une source par ligne.
+#  SOURCES DE LA VEILLE — une source par ligne.
 #
-#  AJOUTER une source : copie une ligne, change le nom et le site.
-#    "feed" est facultatif : sans lui, le script cherche le flux tout seul
-#    (une chaîne YouTube marche aussi : mets l'adresse de la chaîne dans "site").
-#  SUPPRIMER une source : efface la ligne (ou mets un # devant).
-#  METTRE EN PAUSE : ajoute  active: false
+#  AJOUTER    : copie une ligne, change le nom, le thème, le type et l'adresse.
+#               "site" suffit : le script trouve le flux tout seul. "feed" = adresse directe du flux.
+#               "query" = recherche d'actualités sur des mots-clés (pour suivre un sujet précis).
+#  SUPPRIMER  : efface la ligne (ou mets un # devant).
+#  PAUSE      : ajoute  active: false
 #
-#  theme : modeles | outils | local | agents | dev | image_video | musique | business | finance |
-#          usages | recherche | industrie
-#  line  : type de source (sert à juger la fiabilité et à croiser les angles)
-#  state : true pour une source intéressée (annonce officielle d'un labo ou d'un éditeur) :
-#          ses chiffres sont présentés comme des affirmations, jamais comme des faits vérifiés.
+#  theme : ia | quantique | puces | robots | sante | bio | corps | physique | maths | espace |
+#          energie | terre | passe | regulation | invest | monde | general
+#          (general = source touche-à-tout, chaque article est classé au cas par cas)
+#  type  : revue       = revue scientifique à comité de lecture
+#          preprint    = papier pas encore relu par d'autres chercheurs
+#          institution = université, agence, labo public (communiqué : enthousiaste par nature)
+#          media       = journalistes
+#          niche       = média ou lettre ultra-spécialisé
+#          analyste    = expert indépendant
+#          officiel    = régulateur ou organisme public
+#          entreprise  = parle de ses propres produits (ses chiffres sont des affirmations)
+#          communaute  = forum, votes
+#          suivi       = recherche par mots-clés
 # ─────────────────────────────────────────────────────────────
 
 sources:
 
-# 1. Modèles et labos — annonces officielles (la source la plus rapide, mais intéressée)
-- {name: OpenAI, site: https://openai.com/news/, feed: https://openai.com/news/rss.xml, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Anthropic, site: https://www.anthropic.com/news, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Google DeepMind, site: https://deepmind.google/discover/blog/, theme: modeles, origin: Royaume-Uni / États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Google AI (blog), site: https://blog.google/technology/ai/, feed: https://blog.google/technology/ai/rss/, theme: modeles, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
-- {name: Meta AI, site: https://ai.meta.com/blog/, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Mistral AI, site: https://mistral.ai/news, theme: modeles, origin: France, line: "Labo, annonce officielle", state: true}
-- {name: xAI, site: https://x.ai/news, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Qwen (Alibaba), site: https://qwenlm.github.io/blog/, theme: modeles, origin: Chine, line: "Labo, annonce officielle", state: true}
-- {name: DeepSeek, site: https://api-docs.deepseek.com/news/news1226, theme: modeles, origin: Chine, line: "Labo, annonce officielle", state: true}
-- {name: Microsoft AI, site: https://blogs.microsoft.com/ai/, feed: https://blogs.microsoft.com/ai/feed/, theme: modeles, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
-- {name: Apple Machine Learning, site: https://machinelearning.apple.com, feed: https://machinelearning.apple.com/rss.xml, theme: modeles, origin: États-Unis, line: "Labo, annonce officielle", state: true}
-- {name: Hugging Face (blog), site: https://huggingface.co/blog, feed: https://huggingface.co/blog/feed.xml, theme: modeles, origin: France / États-Unis, line: "Plateforme open source"}
+# ═══ GÉNÉRALISTES SCIENCE ET TECHNO ═══
+- {name: Nature (actualités), feed: "https://www.nature.com/nature.rss", theme: general, type: revue}
+- {name: Science (actualités), feed: "https://www.science.org/rss/news_current.xml", theme: general, type: media}
+- {name: Science (revue), feed: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science", theme: general, type: revue}
+- {name: PNAS, site: "https://www.pnas.org", feed: "https://www.pnas.org/action/showFeed?type=etoc&feed=rss&jc=pnas", theme: general, type: revue}
+- {name: Nature Communications, feed: "https://www.nature.com/ncomms.rss", theme: general, type: revue}
+- {name: Science Advances, feed: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv", theme: general, type: revue}
+- {name: Quanta Magazine, feed: "https://www.quantamagazine.org/feed/", theme: general, type: media}
+- {name: New Scientist, feed: "https://www.newscientist.com/feed/home/", theme: general, type: media}
+- {name: Scientific American, site: "https://www.scientificamerican.com", feed: "http://rss.sciam.com/ScientificAmerican-Global", theme: general, type: media}
+- {name: Science News, feed: "https://www.sciencenews.org/feed", theme: general, type: media}
+- {name: Ars Technica (science), feed: "https://feeds.arstechnica.com/arstechnica/science", theme: general, type: media}
+- {name: The Conversation (science), feed: "https://theconversation.com/us/technology/articles.atom", theme: general, type: media}
+- {name: The Conversation France (science), site: "https://theconversation.com/fr/sciences", theme: general, type: media}
+- {name: Knowable Magazine, site: "https://knowablemagazine.org", feed: "https://knowablemagazine.org/rss", theme: general, type: media}
+- {name: Undark, feed: "https://undark.org/feed/", theme: general, type: media}
+- {name: Nautilus, feed: "https://nautil.us/feed/", theme: general, type: media}
+- {name: Singularity Hub, feed: "https://singularityhub.com/feed/", theme: general, type: media}
+- {name: MIT Technology Review, feed: "https://www.technologyreview.com/feed/", theme: general, type: media}
+- {name: MIT News (recherche), feed: "https://news.mit.edu/rss/research", theme: general, type: institution}
+- {name: Stanford Report, site: "https://news.stanford.edu", theme: general, type: institution}
+- {name: EurekAlert (à la une), site: "https://www.eurekalert.org", theme: general, type: institution}
+- {name: Phys.org (à la une), feed: "https://phys.org/rss-feed/breaking/", theme: general, type: institution}
+- {name: ScienceDaily (top science), feed: "https://www.sciencedaily.com/rss/top/science.xml", theme: general, type: institution}
+- {name: ScienceDaily (top techno), feed: "https://www.sciencedaily.com/rss/top/technology.xml", theme: general, type: institution}
+- {name: CNRS Le Journal, site: "https://lejournal.cnrs.fr", feed: "https://lejournal.cnrs.fr/rss", theme: general, type: institution}
+- {name: ETH Zurich (news), site: "https://ethz.ch/en/news-and-events/eth-news.html", theme: general, type: institution}
+- {name: EPFL (news), site: "https://actu.epfl.ch", feed: "https://actu.epfl.ch/feeds/rss/mediacom/en/", theme: general, type: institution}
+- {name: Max Planck Society, site: "https://www.mpg.de/en", theme: general, type: institution}
+- {name: RIKEN, site: "https://www.riken.jp/en/news_pubs/", theme: general, type: institution}
+- {name: NSF (news), site: "https://www.nsf.gov/news", feed: "https://www.nsf.gov/rss/rss_www_news.xml", theme: general, type: officiel}
+- {name: Retraction Watch, feed: "https://retractionwatch.com/feed/", theme: general, type: niche}
+- {name: Big Think, feed: "https://bigthink.com/feed/", theme: general, type: media}
+- {name: Works in Progress, feed: "https://www.worksinprogress.news/feed", theme: general, type: analyste}
+- {name: Asimov Press, feed: "https://www.asimov.press/feed", theme: bio, type: analyste}
+- {name: Construction Physics, feed: "https://www.construction-physics.com/feed", theme: general, type: analyste}
+- {name: Marginal Revolution, feed: "https://marginalrevolution.com/feed", theme: general, type: analyste}
+- {name: Hacker News (200+ points), feed: "https://hnrss.org/frontpage?points=200", theme: general, type: communaute}
+- {name: IEEE Spectrum, feed: "https://spectrum.ieee.org/feeds/feed.rss", theme: general, type: media}
+- {name: New Atlas, feed: "https://newatlas.com/index.rss", theme: general, type: media}
+- {name: Interesting Engineering, site: "https://interestingengineering.com", feed: "https://interestingengineering.com/feed", theme: general, type: media}
+- {name: Pour la Science, site: "https://www.pourlascience.fr", feed: "https://www.pourlascience.fr/rss.xml", theme: general, type: media}
+- {name: Sciences et Avenir, site: "https://www.sciencesetavenir.fr", feed: "https://www.sciencesetavenir.fr/rss.xml", theme: general, type: media}
+- {name: Trust My Science, feed: "https://trustmyscience.com/feed/", theme: general, type: media}
+- {name: Rest of World, feed: "https://restofworld.org/feed/latest", theme: general, type: media}
 
-# 2. Évaluations indépendantes et benchmarks (pour vérifier les promesses)
-- {name: Artificial Analysis, site: https://artificialanalysis.ai, theme: modeles, origin: Australie / États-Unis, line: "Benchmarks indépendants"}
-- {name: LMArena, site: https://blog.lmarena.ai, theme: modeles, origin: États-Unis, line: "Classement par votes humains"}
-- {name: Epoch AI, site: https://epoch.ai/blog, theme: recherche, origin: International, line: "Données et tendances, indépendant"}
+# ═══ INTELLIGENCE ARTIFICIELLE ═══
+- {name: OpenAI, feed: "https://openai.com/news/rss.xml", theme: ia, type: entreprise}
+- {name: Anthropic, site: "https://www.anthropic.com/news", theme: ia, type: entreprise}
+- {name: Google DeepMind, feed: "https://deepmind.google/blog/rss.xml", theme: ia, type: entreprise}
+- {name: Google Research, feed: "https://research.google/blog/rss/", theme: ia, type: entreprise}
+- {name: Mistral AI, site: "https://mistral.ai/news", theme: ia, type: entreprise}
+- {name: Meta AI, site: "https://ai.meta.com/blog/", theme: ia, type: entreprise}
+- {name: Microsoft Research, feed: "https://www.microsoft.com/en-us/research/feed/", theme: ia, type: entreprise}
+- {name: Hugging Face (blog), feed: "https://huggingface.co/blog/feed.xml", theme: ia, type: entreprise}
+- {name: Hugging Face (papiers du jour), feed: "https://papers.takara.ai/api/feed", theme: ia, type: preprint}
+- {name: Epoch AI, site: "https://epoch.ai", feed: "https://epochai.substack.com/feed", theme: ia, type: analyste}
+- {name: METR, site: "https://metr.org", feed: "https://metr.org/feed.xml", theme: ia, type: analyste}
+- {name: Simon Willison, feed: "https://simonwillison.net/atom/entries/", theme: ia, type: analyste}
+- {name: Interconnects, feed: "https://www.interconnects.ai/feed", theme: ia, type: analyste}
+- {name: Import AI, feed: "https://importai.substack.com/feed", theme: ia, type: analyste}
+- {name: Ahead of AI, feed: "https://magazine.sebastianraschka.com/feed", theme: ia, type: analyste}
+- {name: One Useful Thing, feed: "https://www.oneusefulthing.org/feed", theme: ia, type: analyste}
+- {name: AI Snake Oil / AI as Normal Technology, feed: "https://www.normaltech.ai/feed", theme: ia, type: analyste}
+- {name: Zvi, feed: "https://thezvi.substack.com/feed", theme: ia, type: analyste}
+- {name: Latent Space, feed: "https://www.latent.space/feed", theme: ia, type: niche}
+- {name: The Decoder, feed: "https://the-decoder.com/feed/", theme: ia, type: media}
+- {name: Ars Technica (IA), feed: "https://arstechnica.com/ai/feed/", theme: ia, type: media}
+- {name: The Verge (IA), feed: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", theme: ia, type: media}
+- {name: TechCrunch (IA), feed: "https://techcrunch.com/category/artificial-intelligence/feed/", theme: ia, type: media}
+- {name: ChinAI, feed: "https://chinai.substack.com/feed", theme: ia, type: analyste}
+- {name: r/LocalLLaMA, feed: "https://old.reddit.com/r/LocalLLaMA/top/.rss?t=day", site: "https://www.reddit.com/r/LocalLLaMA/", theme: ia, type: communaute}
+- {name: Nature Machine Intelligence, feed: "https://www.nature.com/natmachintell.rss", theme: ia, type: revue}
+- {name: ActuIA, feed: "https://www.actuia.com/feed/", theme: ia, type: media}
 
-# 3. Praticiens et analystes (les plus fiables pour « est-ce que ça marche vraiment »)
-- {name: Simon Willison, site: https://simonwillison.net, feed: https://simonwillison.net/atom/everything/, theme: outils, origin: Royaume-Uni, line: "Praticien, teste tout lui-même"}
-- {name: Latent Space, site: https://www.latent.space, feed: https://www.latent.space/feed, theme: agents, origin: États-Unis, line: "Ingénieurs IA, podcast et analyses"}
-- {name: Interconnects (Nathan Lambert), site: https://www.interconnects.ai, feed: https://www.interconnects.ai/feed, theme: modeles, origin: États-Unis, line: "Chercheur, modèles ouverts"}
-- {name: Ahead of AI (Sebastian Raschka), site: https://magazine.sebastianraschka.com, feed: https://magazine.sebastianraschka.com/feed, theme: recherche, origin: États-Unis, line: "Chercheur, pédagogique"}
-- {name: One Useful Thing (Ethan Mollick), site: https://www.oneusefulthing.org, feed: https://www.oneusefulthing.org/feed, theme: usages, origin: États-Unis, line: "Usages pro, recherche en management"}
-- {name: The Batch (DeepLearning.AI), site: https://www.deeplearning.ai/the-batch/, theme: recherche, origin: États-Unis, line: "Newsletter d'Andrew Ng"}
-- {name: Import AI (Jack Clark), site: https://importai.substack.com, feed: https://importai.substack.com/feed, theme: recherche, origin: États-Unis, line: "Newsletter recherche et politique de l'IA"}
-- {name: Don't Worry About the Vase (Zvi), site: https://thezvi.substack.com, feed: https://thezvi.substack.com/feed, theme: modeles, origin: États-Unis, line: "Synthèses exhaustives, critique"}
-- {name: Every (Chain of Thought), site: https://every.to/chain-of-thought, theme: usages, origin: États-Unis, line: "Tests d'outils par des utilisateurs pros"}
-- {name: Exponential View, site: https://www.exponentialview.co, feed: https://www.exponentialview.co/feed, theme: industrie, origin: Royaume-Uni, line: "Tendances technologiques et économiques"}
+# ═══ INFORMATIQUE QUANTIQUE ═══
+- {name: The Quantum Insider, feed: "https://thequantuminsider.com/feed/", theme: quantique, type: niche}
+- {name: Quantum Computing Report, feed: "https://quantumcomputingreport.com/feed/", theme: quantique, type: niche}
+- {name: Quantum Zeitgeist, feed: "https://quantumzeitgeist.com/feed/", theme: quantique, type: niche}
+- {name: Physics World (quantique), feed: "https://physicsworld.com/c/quantum/feed/", theme: quantique, type: media}
+- {name: Phys.org (quantique), feed: "https://phys.org/rss-feed/physics-news/quantum-physics/", theme: quantique, type: institution}
+- {name: Shtetl-Optimized (Scott Aaronson), feed: "https://scottaaronson.blog/?feed=rss2", theme: quantique, type: analyste}
+- {name: Quantum Journal, feed: "https://quantum-journal.org/feed/", theme: quantique, type: revue}
+- {name: npj Quantum Information, feed: "https://www.nature.com/npjqi.rss", theme: quantique, type: revue}
+- {name: PRX Quantum, feed: "https://feeds.aps.org/rss/recent/prxquantum.xml", theme: quantique, type: revue}
+- {name: IBM Quantum (blog), site: "https://www.ibm.com/quantum/blog", theme: quantique, type: entreprise}
+- {name: Quantinuum, site: "https://www.quantinuum.com/blog", theme: quantique, type: entreprise}
+- {name: IonQ, site: "https://ionq.com/news", theme: quantique, type: entreprise}
+- {name: Pasqal, site: "https://www.pasqal.com/newsroom/", theme: quantique, type: entreprise}
+- {name: Alice & Bob, site: "https://alice-bob.com/blog/", theme: quantique, type: entreprise}
+- {name: Quantum Frontiers (Caltech), feed: "https://quantumfrontiers.com/feed/", theme: quantique, type: analyste}
+- {name: Olivier Ezratty, feed: "https://www.oezratty.net/wordpress/feed/", theme: quantique, type: analyste}
+- {name: Quantum error correction (suivi), query: "quantum error correction logical qubits", theme: quantique, type: suivi}
+- {name: Post-quantum (suivi), query: "post-quantum cryptography migration", theme: quantique, type: suivi}
 
-# 4. IA locale et open source (versions publiées = info de première main)
-- {name: r/LocalLLaMA, site: https://www.reddit.com/r/LocalLLaMA/, feed: "https://old.reddit.com/r/LocalLLaMA/top/.rss?t=day", theme: local, origin: International, line: "Communauté, premiers retours"}
-- {name: Ollama (versions), site: https://github.com/ollama/ollama, feed: https://github.com/ollama/ollama/releases.atom, theme: local, origin: États-Unis, line: "Outil open source, notes de version"}
-- {name: LM Studio (blog), site: https://lmstudio.ai/blog, theme: local, origin: États-Unis, line: "Outil local, annonce officielle", state: true}
-- {name: MLX (versions), site: https://github.com/ml-explore/mlx, feed: https://github.com/ml-explore/mlx/releases.atom, theme: local, origin: États-Unis, line: "Apple, open source"}
-- {name: vLLM (versions), site: https://github.com/vllm-project/vllm, feed: https://github.com/vllm-project/vllm/releases.atom, theme: local, origin: International, line: "Open source, notes de version"}
-- {name: Open WebUI (versions), site: https://github.com/open-webui/open-webui, feed: https://github.com/open-webui/open-webui/releases.atom, theme: local, origin: International, line: "Open source, notes de version"}
-- {name: Unsloth (blog), site: https://unsloth.ai/blog, theme: local, origin: États-Unis, line: "Fine-tuning et quantisation"}
+# ═══ PUCES, INFORMATIQUE, CYBERSÉCURITÉ ═══
+- {name: SemiAnalysis, feed: "https://newsletter.semianalysis.com/feed", theme: puces, type: analyste}
+- {name: Semiconductor Engineering, feed: "https://semiengineering.com/feed/", theme: puces, type: niche}
+- {name: EE Times, feed: "https://www.eetimes.com/feed/", theme: puces, type: niche}
+- {name: The Next Platform, feed: "https://www.nextplatform.com/feed/", theme: puces, type: niche}
+- {name: Chips and Cheese, feed: "https://chipsandcheese.com/feed", theme: puces, type: niche}
+- {name: ServeTheHome, feed: "https://www.servethehome.com/feed/", theme: puces, type: niche}
+- {name: HPCwire, feed: "https://www.hpcwire.com/feed/", theme: puces, type: niche}
+- {name: Tom's Hardware, feed: "https://www.tomshardware.com/feeds/all", theme: puces, type: media}
+- {name: The Register, feed: "https://www.theregister.com/headlines.atom", theme: puces, type: media}
+- {name: Fabricated Knowledge, feed: "https://www.fabricatedknowledge.com/feed", theme: puces, type: analyste}
+- {name: TrendForce, site: "https://www.trendforce.com/news/", feed: "https://www.trendforce.com/news/feed/", theme: puces, type: niche}
+- {name: Nature Electronics, feed: "https://www.nature.com/natelectron.rss", theme: puces, type: revue}
+- {name: Communications of the ACM, site: "https://cacm.acm.org", theme: puces, type: niche}
+- {name: Krebs on Security, feed: "https://krebsonsecurity.com/feed/", theme: puces, type: analyste}
+- {name: Schneier on Security, feed: "https://www.schneier.com/feed/atom/", theme: puces, type: analyste}
+- {name: BleepingComputer, feed: "https://www.bleepingcomputer.com/feed/", theme: puces, type: media}
+- {name: The Record, feed: "https://therecord.media/feed", theme: puces, type: media}
+- {name: CERT-FR (alertes), feed: "https://www.cert.ssi.gouv.fr/alerte/feed/", theme: puces, type: officiel}
+- {name: Project Zero (Google), feed: "https://googleprojectzero.blogspot.com/feeds/posts/default", theme: puces, type: analyste}
+- {name: LWN, feed: "https://lwn.net/headlines/rss", theme: puces, type: niche}
+- {name: Lobsters, feed: "https://lobste.rs/rss", theme: puces, type: communaute}
 
-# 5. Agents, code et automatisation
-- {name: Model Context Protocol (blog), site: https://blog.modelcontextprotocol.io, theme: agents, origin: International, line: "Standard ouvert, annonce officielle", state: true}
-- {name: LangChain (blog), site: https://blog.langchain.com, theme: agents, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
-- {name: n8n (blog), site: https://blog.n8n.io, theme: agents, origin: Allemagne, line: "Automatisation, annonce officielle", state: true}
-- {name: Cursor (changelog), site: https://cursor.com/changelog, theme: dev, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
-- {name: GitHub Blog (IA), site: https://github.blog/ai-and-ml/, feed: https://github.blog/ai-and-ml/feed/, theme: dev, origin: États-Unis, line: "Éditeur, annonce officielle", state: true}
+# ═══ ROBOTIQUE, DRONES, TRANSPORTS, FABRICATION ═══
+- {name: The Robot Report, feed: "https://www.therobotreport.com/feed/", theme: robots, type: niche}
+- {name: IEEE Spectrum (robotique), feed: "https://spectrum.ieee.org/feeds/topic/robotics.rss", theme: robots, type: media}
+- {name: Robohub, feed: "https://robohub.org/feed/", theme: robots, type: niche}
+- {name: Science Robotics, feed: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics", theme: robots, type: revue}
+- {name: DroneDJ, feed: "https://dronedj.com/feed/", theme: robots, type: niche}
+- {name: DroneXL, feed: "https://dronexl.co/feed/", theme: robots, type: niche}
+- {name: Hackaday, feed: "https://hackaday.com/blog/feed/", theme: robots, type: niche}
+- {name: RTL-SDR Blog, feed: "https://www.rtl-sdr.com/feed/", theme: robots, type: niche}
+- {name: The War Zone, feed: "https://www.twz.com/feed", theme: robots, type: niche}
+- {name: 3DPrint.com, feed: "https://3dprint.com/feed/", theme: robots, type: niche}
+- {name: VoxelMatters, feed: "https://www.voxelmatters.com/feed/", theme: robots, type: niche}
+- {name: Electrek, feed: "https://electrek.co/feed/", theme: robots, type: media}
+- {name: InsideEVs, feed: "https://insideevs.com/rss/articles/all/", theme: robots, type: media}
+- {name: CnEVPost, feed: "https://cnevpost.com/feed/", theme: robots, type: niche}
+- {name: Aviation Week, site: "https://aviationweek.com", feed: "https://aviationweek.com/awn/rss-feed-by-content-source", theme: robots, type: niche}
+- {name: Simple Flying, feed: "https://simpleflying.com/feed/", theme: robots, type: media}
+- {name: Robots humanoïdes (suivi), query: "humanoid robot factory deployment", theme: robots, type: suivi}
 
-# 6. Image, vidéo et audio
-- {name: r/StableDiffusion, site: https://www.reddit.com/r/StableDiffusion/, feed: "https://old.reddit.com/r/StableDiffusion/top/.rss?t=day", theme: image_video, origin: International, line: "Communauté, premiers retours"}
-- {name: ComfyUI (versions), site: https://github.com/comfyanonymous/ComfyUI, feed: https://github.com/comfyanonymous/ComfyUI/releases.atom, theme: image_video, origin: International, line: "Open source, notes de version"}
-- {name: Black Forest Labs, site: https://bfl.ai/blog, theme: image_video, origin: Allemagne, line: "Labo image, annonce officielle", state: true}
-- {name: Runway, site: https://runwayml.com/news, theme: image_video, origin: États-Unis, line: "Vidéo IA, annonce officielle", state: true}
-- {name: ElevenLabs, site: https://elevenlabs.io/blog, theme: musique, origin: États-Unis / Pologne, line: "Audio IA, annonce officielle", state: true}
+# ═══ MÉDECINE ET SANTÉ ═══
+- {name: STAT News, feed: "https://www.statnews.com/feed/", theme: sante, type: niche}
+- {name: Nature Medicine, feed: "https://www.nature.com/nm.rss", theme: sante, type: revue}
+- {name: The Lancet, feed: "https://www.thelancet.com/rssfeed/lancet_online.xml", theme: sante, type: revue}
+- {name: NEJM, feed: "https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss", theme: sante, type: revue}
+- {name: JAMA, feed: "https://jamanetwork.com/rss/site_3/67.xml", theme: sante, type: revue}
+- {name: The BMJ, feed: "https://www.bmj.com/rss/recent.xml", theme: sante, type: revue}
+- {name: Science Translational Medicine, feed: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=stm", theme: sante, type: revue}
+- {name: Fierce Biotech, feed: "https://www.fiercebiotech.com/rss/xml", theme: sante, type: niche}
+- {name: Fierce Pharma, feed: "https://www.fiercepharma.com/rss/xml", theme: sante, type: niche}
+- {name: Endpoints News, site: "https://endpts.com", theme: sante, type: niche}
+- {name: BioPharma Dive, feed: "https://www.biopharmadive.com/feeds/news/", theme: sante, type: niche}
+- {name: BioSpace, feed: "https://www.biospace.com/all-news.rss", theme: sante, type: niche}
+- {name: MedTech Dive, feed: "https://www.medtechdive.com/feeds/news/", theme: sante, type: niche}
+- {name: Labiotech (Europe), feed: "https://www.labiotech.eu/feed/", theme: sante, type: niche}
+- {name: FDA (communiqués), feed: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml", theme: sante, type: officiel}
+- {name: FDA (médicaments), feed: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml", theme: sante, type: officiel}
+- {name: Agence européenne des médicaments (EMA), feed: "https://www.ema.europa.eu/en/news.xml", theme: sante, type: officiel}
+- {name: OMS, site: "https://www.who.int/news", theme: sante, type: officiel}
+- {name: ANSM, site: "https://ansm.sante.fr", theme: sante, type: officiel}
+- {name: Inserm, feed: "https://presse.inserm.fr/feed/", theme: sante, type: institution}
+- {name: NIH (news), feed: "https://www.nih.gov/news-releases/feed.xml", theme: sante, type: institution}
+- {name: Medscape, feed: "https://www.medscape.com/cx/rssfeeds/2700.xml", theme: sante, type: niche}
+- {name: MedPage Today, feed: "https://www.medpagetoday.com/rss/headlines.xml", theme: sante, type: niche}
+- {name: Medical Xpress (à la une), feed: "https://medicalxpress.com/rss-feed/breaking/", theme: sante, type: institution}
+- {name: KFF Health News, feed: "https://kffhealthnews.org/feed/", theme: sante, type: media}
+- {name: In the Pipeline (Derek Lowe), feed: "https://www.science.org/blogs/pipeline/feed", theme: sante, type: analyste}
+- {name: Ground Truths (Eric Topol), feed: "https://erictopol.substack.com/feed", theme: sante, type: analyste}
+- {name: Sensible Medicine, feed: "https://www.sensible-med.com/feed", theme: sante, type: analyste}
+- {name: CIDRAP, site: "https://www.cidrap.umn.edu", theme: sante, type: niche}
+- {name: Chute de cheveux (suivi), query: "hair loss drug trial results", theme: sante, type: suivi}
+- {name: Alzheimer (suivi), query: "Alzheimer's drug trial results", theme: sante, type: suivi}
+- {name: Cancer (suivi), query: "cancer vaccine phase 3 results", theme: sante, type: suivi}
+- {name: Diabète (suivi), query: "type 1 diabetes stem cell cure trial", theme: sante, type: suivi}
+- {name: Obésité et GLP-1 (suivi), query: "obesity drug phase 3 results", theme: sante, type: suivi}
+- {name: Régénération (suivi), query: "regenerative medicine first patient trial", theme: sante, type: suivi}
+- {name: Audition et vision (suivi), query: "gene therapy hearing vision restored trial", theme: sante, type: suivi}
 
-# 7. Médias tech (recoupement, réactions, enquêtes)
-- {name: The Verge (IA), site: https://www.theverge.com/ai-artificial-intelligence, feed: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml, theme: outils, origin: États-Unis, line: "Média tech grand public"}
-- {name: Ars Technica (IA), site: https://arstechnica.com/ai/, feed: https://arstechnica.com/ai/feed/, theme: outils, origin: États-Unis, line: "Média tech, critique et technique"}
-- {name: TechCrunch (IA), site: https://techcrunch.com/category/artificial-intelligence/, feed: https://techcrunch.com/category/artificial-intelligence/feed/, theme: industrie, origin: États-Unis, line: "Média startups et levées de fonds"}
-- {name: MIT Technology Review (IA), site: https://www.technologyreview.com/topic/artificial-intelligence/, feed: https://www.technologyreview.com/topic/artificial-intelligence/feed, theme: recherche, origin: États-Unis, line: "Média académique"}
-- {name: VentureBeat (IA), site: https://venturebeat.com/category/ai/, feed: https://venturebeat.com/category/ai/feed/, theme: usages, origin: États-Unis, line: "Média IA en entreprise"}
-- {name: IEEE Spectrum (IA), site: https://spectrum.ieee.org/topic/artificial-intelligence/, theme: recherche, origin: International, line: "Ingénieurs"}
-- {name: Hacker News (150+ points), site: https://news.ycombinator.com, feed: "https://hnrss.org/frontpage?points=150", theme: outils, origin: États-Unis, line: "Communauté d'ingénieurs"}
-- {name: SemiAnalysis, site: https://semianalysis.com, theme: industrie, origin: États-Unis, line: "Puces et infrastructure, analyse"}
+# ═══ BIOLOGIE, GÉNÉTIQUE, LONGÉVITÉ ═══
+- {name: Cell, feed: "https://www.cell.com/cell/current.rss", theme: bio, type: revue}
+- {name: Nature Biotechnology, feed: "https://www.nature.com/nbt.rss", theme: bio, type: revue}
+- {name: Nature Methods, feed: "https://www.nature.com/nmeth.rss", theme: bio, type: revue}
+- {name: Nature Aging, feed: "https://www.nature.com/nataging.rss", theme: bio, type: revue}
+- {name: Nature Genetics, feed: "https://www.nature.com/ng.rss", theme: bio, type: revue}
+- {name: eLife, feed: "https://elifesciences.org/rss/recent.xml", theme: bio, type: revue}
+- {name: The Scientist, feed: "https://www.the-scientist.com/atom/latest", site: "https://www.the-scientist.com", theme: bio, type: media}
+- {name: GEN (Genetic Engineering News), feed: "https://www.genengnews.com/feed/", theme: bio, type: niche}
+- {name: CRISPR Medicine News, site: "https://crisprmedicinenews.com", theme: bio, type: niche}
+- {name: Innovative Genomics Institute, site: "https://innovativegenomics.org", theme: bio, type: institution}
+- {name: SynBioBeta, site: "https://www.synbiobeta.com", theme: bio, type: niche}
+- {name: Broad Institute, site: "https://www.broadinstitute.org/news", theme: bio, type: institution}
+- {name: Phys.org (biologie), feed: "https://phys.org/rss-feed/biology-news/", theme: bio, type: institution}
+- {name: Lifespan Research Institute, feed: "https://www.lifespan.io/feed/", theme: bio, type: niche}
+- {name: Fight Aging!, feed: "https://www.fightaging.org/feed/", theme: bio, type: niche}
+- {name: Longevity.Technology, feed: "https://longevity.technology/feed/", theme: bio, type: niche}
+- {name: Owl Posting, feed: "https://www.owlposting.com/feed", theme: bio, type: analyste}
+- {name: Decoding Bio, feed: "https://decodingbio.substack.com/feed", theme: bio, type: analyste}
+- {name: bioRxiv (biologie synthétique), feed: "http://connect.biorxiv.org/biorxiv_xml.php?subject=synthetic_biology", theme: bio, type: preprint, max: 6}
+- {name: Édition génétique (suivi), query: "gene editing therapy patient approval", theme: bio, type: suivi}
 
-# 8. En français (ce que voit déjà ton public, et l'angle européen)
-- {name: Korben, site: https://korben.info, feed: https://korben.info/feed, theme: outils, origin: France, line: "Blog tech, outils et tutos"}
-- {name: ActuIA, site: https://www.actuia.com, theme: industrie, origin: France, line: "Média spécialisé IA"}
-- {name: Next, site: https://next.ink, feed: https://next.ink/feed/, theme: industrie, origin: France, line: "Média indépendant, régulation"}
-- {name: Underscore_ (YouTube), site: https://www.youtube.com/@Underscore_, theme: outils, origin: France, line: "Créateur tech FR"}
+# ═══ CERVEAU, SPORT, NUTRITION, SOMMEIL ═══
+- {name: Nature Neuroscience, feed: "https://www.nature.com/neuro.rss", theme: corps, type: revue}
+- {name: Nature Human Behaviour, feed: "https://www.nature.com/nathumbehav.rss", theme: corps, type: revue}
+- {name: The Transmitter, feed: "https://www.thetransmitter.org/feed/", theme: corps, type: niche}
+- {name: Neuroscience News, feed: "https://neurosciencenews.com/feed/", theme: corps, type: institution}
+- {name: PsyPost, feed: "https://www.psypost.org/feed/", theme: corps, type: media}
+- {name: British Journal of Sports Medicine, site: "https://bjsm.bmj.com", theme: corps, type: revue}
+- {name: BJSM (blog), feed: "https://blogs.bmj.com/bjsm/feed/", theme: corps, type: niche}
+- {name: Sports Medicine (revue), feed: "https://link.springer.com/search.rss?facet-journal-id=40279&query=", theme: corps, type: revue}
+- {name: J. Int. Society of Sports Nutrition, feed: "https://www.tandfonline.com/feed/rss/rssn20", theme: corps, type: revue}
+- {name: Examine, site: "https://examine.com", theme: corps, type: niche}
+- {name: Stronger by Science, feed: "https://www.strongerbyscience.com/feed/", theme: corps, type: analyste}
+- {name: MacroFactor (articles), feed: "https://macrofactor.com/articles/feed/", site: "https://macrofactor.com/articles/", theme: corps, type: niche}
+- {name: Sweat Science (Outside), site: "https://www.outsideonline.com/health/training-performance/", theme: corps, type: analyste}
+- {name: ScienceDaily (fitness), feed: "https://www.sciencedaily.com/rss/health_medicine/fitness.xml", theme: corps, type: institution}
+- {name: ScienceDaily (nutrition), feed: "https://www.sciencedaily.com/rss/health_medicine/nutrition.xml", theme: corps, type: institution}
+- {name: ScienceDaily (sommeil), feed: "https://www.sciencedaily.com/rss/health_medicine/sleep_disorders.xml", theme: corps, type: institution}
+- {name: Peter Attia, feed: "https://peterattiamd.com/feed/", theme: corps, type: analyste}
+- {name: Interfaces cerveau-machine (suivi), query: "brain-computer interface patient implant", theme: corps, type: suivi}
 
-# 9. Créateurs anglophones (repérer ce qui buzze et les angles déjà pris)
-- {name: AI Explained (YouTube), site: https://www.youtube.com/@aiexplained-official, theme: modeles, origin: Royaume-Uni, line: "Créateur, analyses de modèles"}
-- {name: Two Minute Papers (YouTube), site: https://www.youtube.com/@TwoMinutePapers, theme: recherche, origin: Hongrie, line: "Créateur, vulgarisation de papiers"}
-- {name: Sam Witteveen (YouTube), site: https://www.youtube.com/@samwitteveenai, theme: agents, origin: Singapour, line: "Créateur, tutos pratiques"}
-- {name: Matt Wolfe (YouTube), site: https://www.youtube.com/@mreflow, theme: outils, origin: États-Unis, line: "Créateur, outils IA (enthousiaste)"}
+# ═══ PHYSIQUE, CHIMIE, MATÉRIAUX ═══
+- {name: Physics World, feed: "https://physicsworld.com/feed/", theme: physique, type: media}
+- {name: Physics (APS), feed: "https://feeds.aps.org/rss/recent/physics.xml", theme: physique, type: niche}
+- {name: Physical Review Letters, feed: "https://feeds.aps.org/rss/recent/prl.xml", theme: physique, type: revue}
+- {name: Nature Physics, feed: "https://www.nature.com/nphys.rss", theme: physique, type: revue}
+- {name: Nature Materials, feed: "https://www.nature.com/nmat.rss", theme: physique, type: revue}
+- {name: Nature Nanotechnology, feed: "https://www.nature.com/nnano.rss", theme: physique, type: revue}
+- {name: Nature Photonics, feed: "https://www.nature.com/nphoton.rss", theme: physique, type: revue}
+- {name: Nature Chemistry, feed: "https://www.nature.com/nchem.rss", theme: physique, type: revue}
+- {name: CERN, feed: "https://home.cern/api/news/news/feed.rss", theme: physique, type: institution}
+- {name: CERN Courier, feed: "https://cerncourier.com/feed/", theme: physique, type: niche}
+- {name: Chemistry World, feed: "https://www.chemistryworld.com/409.rss", theme: physique, type: niche}
+- {name: Chemical & Engineering News, feed: "https://cen.acs.org/feeds/rss/latestnews.xml", theme: physique, type: niche}
+- {name: Phys.org (physique), feed: "https://phys.org/rss-feed/physics-news/", theme: physique, type: institution}
+- {name: Phys.org (nano et matériaux), feed: "https://phys.org/rss-feed/nanotech-news/", theme: physique, type: institution}
+- {name: Backreaction (Sabine Hossenfelder), feed: "https://backreaction.blogspot.com/feeds/posts/default", theme: physique, type: analyste}
+- {name: Not Even Wrong, feed: "https://www.math.columbia.edu/~woit/wordpress/?feed=rss2", theme: physique, type: analyste}
+- {name: Supraconductivité (suivi), query: "superconductor breakthrough temperature", theme: physique, type: suivi}
 
-# 10. Régulation et industrie
-- {name: Commission européenne (IA), site: https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence, theme: industrie, origin: UE, line: "Officiel, AI Act", state: true}
-- {name: CNIL, site: https://www.cnil.fr, theme: industrie, origin: France, line: "Officiel, données personnelles", state: true}
+# ═══ MATHÉMATIQUES ET INFORMATIQUE THÉORIQUE ═══
+- {name: Quanta (maths), feed: "https://www.quantamagazine.org/mathematics/feed/", theme: maths, type: media}
+- {name: Quanta (informatique), feed: "https://www.quantamagazine.org/computer-science/feed/", theme: maths, type: media}
+- {name: Terence Tao, feed: "https://terrytao.wordpress.com/feed/", theme: maths, type: analyste}
+- {name: Computational Complexity, feed: "https://blog.computationalcomplexity.org/feeds/posts/default", theme: maths, type: analyste}
+- {name: The Aperiodical, feed: "https://aperiodical.com/feed/", theme: maths, type: niche}
+- {name: Phys.org (maths), feed: "https://phys.org/rss-feed/science-news/mathematics/", theme: maths, type: institution}
+- {name: Lean (blog), site: "https://lean-lang.org/blog/", theme: maths, type: niche}
+- {name: Preuves mathématiques et IA (suivi), query: "mathematicians proof conjecture solved", theme: maths, type: suivi}
 
-# 11. SaaS et dev : IDE, assistants de code, app builders (notes de version = première main)
-- {name: Claude Code (versions), site: https://github.com/anthropics/claude-code, feed: https://github.com/anthropics/claude-code/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
-- {name: OpenAI Codex (versions), site: https://github.com/openai/codex, feed: https://github.com/openai/codex/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
-- {name: Gemini CLI (versions), site: https://github.com/google-gemini/gemini-cli, feed: https://github.com/google-gemini/gemini-cli/releases.atom, theme: dev, origin: États-Unis, line: "Outil officiel, notes de version", state: true}
-- {name: Windsurf (changelog), site: https://windsurf.com/changelog, theme: dev, origin: États-Unis, line: "Éditeur de code IA, officiel", state: true}
-- {name: Zed (blog), site: https://zed.dev/blog, theme: dev, origin: États-Unis, line: "Éditeur de code, officiel", state: true}
-- {name: Replit (blog), site: https://blog.replit.com, theme: dev, origin: États-Unis, line: "App builder, officiel", state: true}
-- {name: Lovable (blog), site: https://lovable.dev/blog, theme: dev, origin: Suède, line: "App builder, officiel", state: true}
-- {name: Bolt / StackBlitz (blog), site: https://blog.stackblitz.com, theme: dev, origin: États-Unis, line: "App builder, officiel", state: true}
-- {name: Vercel (changelog), site: https://vercel.com/changelog, theme: dev, origin: États-Unis, line: "Plateforme, officiel", state: true}
-- {name: Supabase (blog), site: https://supabase.com/blog, theme: dev, origin: Singapour / international, line: "Plateforme, officiel", state: true}
-- {name: The Pragmatic Engineer, site: https://newsletter.pragmaticengineer.com, feed: https://newsletter.pragmaticengineer.com/feed, theme: dev, origin: Pays-Bas, line: "Analyste, ingénierie logicielle"}
+# ═══ ESPACE ═══
+- {name: SpaceNews, feed: "https://spacenews.com/feed/", theme: espace, type: niche}
+- {name: Ars Technica (espace), feed: "https://arstechnica.com/space/feed/", theme: espace, type: media}
+- {name: NASASpaceflight, feed: "https://www.nasaspaceflight.com/feed/", theme: espace, type: niche}
+- {name: NASA, feed: "https://www.nasa.gov/news-release/feed/", theme: espace, type: institution}
+- {name: ESA, feed: "https://www.esa.int/rssfeed/Our_Activities/Space_News", theme: espace, type: institution}
+- {name: European Spaceflight, feed: "https://europeanspaceflight.com/feed/", theme: espace, type: niche}
+- {name: Payload, feed: "https://payloadspace.com/feed/", theme: espace, type: niche}
+- {name: The Space Review, feed: "https://www.thespacereview.com/articles.xml", theme: espace, type: analyste}
+- {name: Universe Today, feed: "https://www.universetoday.com/feed", theme: espace, type: media}
+- {name: Centauri Dreams, feed: "https://www.centauri-dreams.org/feed/", theme: espace, type: analyste}
+- {name: Nature Astronomy, feed: "https://www.nature.com/natastron.rss", theme: espace, type: revue}
+- {name: AAS Nova, feed: "https://aasnova.org/feed/", theme: espace, type: niche}
+- {name: ESO, feed: "https://www.eso.org/public/news/feed/", theme: espace, type: institution}
+- {name: Ciel & Espace, site: "https://www.cieletespace.fr", theme: espace, type: media}
 
-# 12. Agents et automatisation (en plus de MCP, LangChain, n8n)
-- {name: Zapier (blog), site: https://zapier.com/blog/, theme: agents, origin: États-Unis, line: "Automatisation, officiel", state: true}
-- {name: Make (blog), site: https://www.make.com/en/blog, theme: agents, origin: République tchèque, line: "Automatisation, officiel", state: true}
-- {name: CrewAI (blog), site: https://blog.crewai.com, theme: agents, origin: États-Unis, line: "Agents, officiel", state: true}
-- {name: Cole Medin (YouTube), site: https://www.youtube.com/@ColeMedin, theme: agents, origin: États-Unis, line: "Créateur, tutos agents et n8n"}
+# ═══ ÉNERGIE ═══
+- {name: Canary Media, feed: "https://www.canarymedia.com/rss.rss", theme: energie, type: niche}
+- {name: Utility Dive, feed: "https://www.utilitydive.com/feeds/news/", theme: energie, type: niche}
+- {name: Heatmap, feed: "https://heatmap.news/feeds/feed.rss", theme: energie, type: niche}
+- {name: Latitude Media, feed: "https://www.latitudemedia.com/feed/", site: "https://www.latitudemedia.com", theme: energie, type: niche}
+- {name: pv magazine, feed: "https://www.pv-magazine.com/feed/", theme: energie, type: niche}
+- {name: Energy Storage News, feed: "https://www.energy-storage.news/feed/", theme: energie, type: niche}
+- {name: World Nuclear News, feed: "https://www.world-nuclear-news.org/rss", theme: energie, type: niche}
+- {name: ITER, site: "https://www.iter.org/news", feed: "https://www.iter.org/rss.xml", theme: energie, type: institution}
+- {name: Nature Energy, feed: "https://www.nature.com/nenergy.rss", theme: energie, type: revue}
+- {name: Joule, feed: "https://www.cell.com/joule/current.rss", theme: energie, type: revue}
+- {name: OilPrice, site: "https://oilprice.com", theme: energie, type: media}
+- {name: Agence internationale de l'énergie, site: "https://www.iea.org/news", theme: energie, type: officiel}
+- {name: Révolution Énergétique, feed: "https://www.revolution-energetique.com/feed/", theme: energie, type: media}
+- {name: Connaissance des Énergies, site: "https://www.connaissancedesenergies.org", feed: "https://www.connaissancedesenergies.org/rss.xml", theme: energie, type: niche}
+- {name: Batteries solides (suivi), query: "solid-state battery production", theme: energie, type: suivi}
+- {name: Fusion (suivi), query: "nuclear fusion energy milestone", theme: energie, type: suivi}
+- {name: Pérovskites (suivi), query: "perovskite solar cell efficiency record", theme: energie, type: suivi}
 
-# 13. Image et vidéo (en plus de ComfyUI, BFL, Runway)
-- {name: Midjourney (mises à jour), site: https://updates.midjourney.com, theme: image_video, origin: États-Unis, line: "Image, officiel", state: true}
-- {name: Stability AI, site: https://stability.ai/news, theme: image_video, origin: Royaume-Uni, line: "Image et vidéo, officiel", state: true}
-- {name: Luma AI, site: https://lumalabs.ai/blog, theme: image_video, origin: États-Unis, line: "Vidéo, officiel", state: true}
-- {name: fal.ai (blog), site: https://blog.fal.ai, theme: image_video, origin: États-Unis, line: "Hébergeur de modèles, nouveautés rapides"}
-- {name: Replicate (blog), site: https://replicate.com/blog, theme: image_video, origin: États-Unis, line: "Hébergeur de modèles, nouveautés rapides"}
-- {name: Curious Refuge, site: https://curiousrefuge.com/blog, theme: image_video, origin: États-Unis, line: "Cinéma IA, pédagogique"}
-- {name: Theoretically Media (YouTube), site: https://www.youtube.com/@TheoreticallyMedia, theme: image_video, origin: États-Unis, line: "Créateur, tests d'outils vidéo"}
-- {name: Olivio Sarikas (YouTube), site: https://www.youtube.com/@OlivioSarikas, theme: image_video, origin: Allemagne, line: "Créateur, tutos ComfyUI"}
+# ═══ TERRE, CLIMAT, VIVANT ═══
+- {name: Nature Climate Change, feed: "https://www.nature.com/nclimate.rss", theme: terre, type: revue}
+- {name: Nature Geoscience, feed: "https://www.nature.com/ngeo.rss", theme: terre, type: revue}
+- {name: Carbon Brief, feed: "https://www.carbonbrief.org/feed/", theme: terre, type: niche}
+- {name: Eos (AGU), feed: "https://eos.org/feed", theme: terre, type: niche}
+- {name: Mongabay, feed: "https://news.mongabay.com/feed/", theme: terre, type: niche}
+- {name: Yale Environment 360, feed: "https://e360.yale.edu/feed.xml", theme: terre, type: media}
+- {name: Hakai Magazine / bioGraphic, feed: "https://www.biographic.com/feed/", theme: terre, type: media}
+- {name: Phys.org (Terre), feed: "https://phys.org/rss-feed/earth-news/", theme: terre, type: institution}
+- {name: AgFunderNews, feed: "https://agfundernews.com/feed", theme: terre, type: niche}
+- {name: Our World in Data, feed: "https://ourworldindata.org/atom.xml", theme: terre, type: analyste}
 
-# 14. Musique et audio
-- {name: Suno (blog), site: https://suno.com/blog, theme: musique, origin: États-Unis, line: "Génération musicale, officiel", state: true}
-- {name: Udio (blog), site: https://www.udio.com/blog, theme: musique, origin: États-Unis, line: "Génération musicale, officiel", state: true}
-- {name: Music Business Worldwide, site: https://www.musicbusinessworldwide.com, feed: https://www.musicbusinessworldwide.com/feed/, theme: musique, origin: Royaume-Uni, line: "Média industrie musicale (droits, accords)"}
-- {name: Music Ally, site: https://musically.com, feed: https://musically.com/feed/, theme: musique, origin: Royaume-Uni, line: "Média musique et tech"}
-- {name: CDM (Create Digital Music), site: https://cdm.link, feed: https://cdm.link/feed/, theme: musique, origin: Allemagne, line: "Média production musicale"}
+# ═══ ARCHÉOLOGIE ET HISTOIRE ═══
+- {name: Archaeology Magazine, feed: "https://archaeology.org/feed/", site: "https://archaeology.org/news/", theme: passe, type: media}
+- {name: Heritage Daily, feed: "https://www.heritagedaily.com/feed", theme: passe, type: media}
+- {name: The History Blog, feed: "http://www.thehistoryblog.com/feed", theme: passe, type: niche}
+- {name: Biblical Archaeology Society, feed: "https://www.biblicalarchaeology.org/feed/", theme: passe, type: niche}
+- {name: Antiquity (Cambridge), site: "https://www.cambridge.org/core/journals/antiquity", theme: passe, type: revue}
+- {name: Phys.org (archéologie), feed: "https://phys.org/rss-feed/science-news/archaeology-fossils/", theme: passe, type: institution}
+- {name: Inrap, site: "https://www.inrap.fr", feed: "https://www.inrap.fr/rss.xml", theme: passe, type: institution}
+- {name: John Hawks, feed: "https://www.johnhawks.net/feed", theme: passe, type: analyste}
+- {name: Ancient DNA (suivi), query: "ancient DNA study reveals", theme: passe, type: suivi}
 
-# 15. Business : e-commerce, publicité, growth, design, branding
-- {name: Shopify (news), site: https://www.shopify.com/news, theme: business, origin: Canada, line: "E-commerce, officiel", state: true}
-- {name: Modern Retail, site: https://www.modernretail.co, feed: https://www.modernretail.co/feed/, theme: business, origin: États-Unis, line: "Média e-commerce et retail"}
-- {name: Practical Ecommerce, site: https://www.practicalecommerce.com, feed: https://www.practicalecommerce.com/feed, theme: business, origin: États-Unis, line: "Média e-commerce pratique"}
-- {name: Google Ads & Commerce (blog), site: https://blog.google/products/ads-commerce/, feed: https://blog.google/products/ads-commerce/rss/, theme: business, origin: États-Unis, line: "Publicité, officiel", state: true}
-- {name: Search Engine Land, site: https://searchengineland.com, feed: https://searchengineland.com/feed, theme: business, origin: États-Unis, line: "Média SEO et publicité"}
-- {name: Search Engine Roundtable, site: https://www.seroundtable.com, feed: https://www.seroundtable.com/feed, theme: business, origin: États-Unis, line: "Changements Google au jour le jour"}
-- {name: Social Media Today, site: https://www.socialmediatoday.com, theme: business, origin: États-Unis, line: "Média réseaux sociaux et publicité"}
-- {name: Digiday, site: https://digiday.com, feed: https://digiday.com/feed/, theme: business, origin: États-Unis, line: "Média publicité et médias"}
-- {name: Lenny's Newsletter, site: https://www.lennysnewsletter.com, feed: https://www.lennysnewsletter.com/feed, theme: business, origin: États-Unis, line: "Produit et growth"}
-- {name: Figma (blog), site: https://www.figma.com/blog/, theme: business, origin: États-Unis, line: "Design, officiel", state: true}
-- {name: Canva (newsroom), site: https://www.canva.com/newsroom/news/, theme: business, origin: Australie, line: "Design, officiel", state: true}
-- {name: Creative Bloq, site: https://www.creativebloq.com, theme: business, origin: Royaume-Uni, line: "Média design et création"}
+# ═══ POLITIQUES ET RÉGULATION ═══
+- {name: Politico Europe (tech), feed: "https://www.politico.eu/section/technology/feed/", theme: regulation, type: media}
+- {name: Euractiv (tech), feed: "https://www.euractiv.com/sections/tech/feed/", site: "https://www.euractiv.com/section/tech/", theme: regulation, type: media}
+- {name: Commission européenne (presse), feed: "https://ec.europa.eu/commission/presscorner/api/rss?language=en", site: "https://digital-strategy.ec.europa.eu/en/news", theme: regulation, type: officiel}
+- {name: Parlement européen, site: "https://www.europarl.europa.eu/news", theme: regulation, type: officiel}
+- {name: CNIL, feed: "https://www.cnil.fr/fr/rss.xml", theme: regulation, type: officiel}
+- {name: Vie publique, site: "https://www.vie-publique.fr", theme: regulation, type: officiel}
+- {name: Service-Public (actualités), site: "https://www.service-public.gouv.fr", theme: regulation, type: officiel}
+- {name: FTC, feed: "https://www.ftc.gov/feeds/press-release.xml", theme: regulation, type: officiel}
+- {name: Tech Policy Press, feed: "https://www.techpolicy.press/rss/feed.xml", theme: regulation, type: niche}
+- {name: EFF, feed: "https://www.eff.org/rss/updates.xml", theme: regulation, type: analyste}
+- {name: Lawfare, feed: "https://www.lawfaremedia.org/feeds/articles", site: "https://www.lawfaremedia.org", theme: regulation, type: analyste}
+- {name: Next, feed: "https://next.ink/feed/", theme: regulation, type: media}
+- {name: AI Act Newsletter, feed: "https://artificialintelligenceact.substack.com/feed", theme: regulation, type: niche}
+- {name: IAPP, site: "https://iapp.org/news/", theme: regulation, type: niche}
+- {name: Stratechery, feed: "https://stratechery.com/feed/", theme: regulation, type: analyste}
+- {name: Contrôle des exportations (suivi), query: "export controls chips new rule", theme: regulation, type: suivi}
 
-# 16. Finance et IA
-- {name: Stripe (blog), site: https://stripe.com/blog, feed: https://stripe.com/blog/feed.rss, theme: finance, origin: États-Unis / Irlande, line: "Paiements, officiel", state: true}
-- {name: Finextra, site: https://www.finextra.com, theme: finance, origin: Royaume-Uni, line: "Média fintech et banque"}
-- {name: Fintech Brainfood, site: https://www.fintechbrainfood.com, feed: https://www.fintechbrainfood.com/feed, theme: finance, origin: Royaume-Uni, line: "Analyste fintech"}
-- {name: CNBC Tech, site: https://www.cnbc.com/technology/, feed: "https://www.cnbc.com/id/19854910/device/rss/rss.html", theme: finance, origin: États-Unis, line: "Média marchés et tech"}
+# ═══ MARCHÉS, ENTREPRISES, OPPORTUNITÉS D'INVESTISSEMENT ═══
+- {name: CNBC (tech), feed: "https://www.cnbc.com/id/19854910/device/rss/rss.html", theme: invest, type: media}
+- {name: CNBC (finance), feed: "https://www.cnbc.com/id/10000664/device/rss/rss.html", theme: invest, type: media}
+- {name: MarketWatch, feed: "https://feeds.content.dowjones.io/public/rss/mw_topstories", theme: invest, type: media}
+- {name: Crunchbase News, feed: "https://news.crunchbase.com/feed/", theme: invest, type: niche}
+- {name: TechCrunch (venture), feed: "https://techcrunch.com/category/venture/feed/", theme: invest, type: media}
+- {name: Sifted (Europe), feed: "https://sifted.eu/feed", theme: invest, type: niche}
+- {name: Tech.eu, feed: "https://tech.eu/feed/", theme: invest, type: niche}
+- {name: EU-Startups, feed: "https://www.eu-startups.com/feed/", theme: invest, type: niche}
+- {name: Maddyness, feed: "https://www.maddyness.com/feed/", theme: invest, type: media}
+- {name: Net Interest, feed: "https://www.netinterest.co/feed", theme: invest, type: analyste}
+- {name: Apricitas Economics, feed: "https://www.apricitas.io/feed", theme: invest, type: analyste}
+- {name: Not Boring, feed: "https://www.notboring.co/feed", theme: invest, type: analyste}
+- {name: Exponential View, feed: "https://www.exponentialview.co/feed", theme: invest, type: analyste}
+- {name: Noahpinion, feed: "https://www.noahpinion.blog/feed", theme: invest, type: analyste}
+- {name: Kyla Scanlon, feed: "https://kyla.substack.com/feed", theme: invest, type: analyste}
+- {name: Chartbook (Adam Tooze), feed: "https://adamtooze.substack.com/feed", theme: invest, type: analyste}
+- {name: ETF Stream, site: "https://www.etfstream.com", theme: invest, type: niche}
+- {name: Mining.com, feed: "https://www.mining.com/feed/", theme: invest, type: niche}
+- {name: BCE, feed: "https://www.ecb.europa.eu/rss/press.html", theme: invest, type: officiel}
+- {name: Réserve fédérale, feed: "https://www.federalreserve.gov/feeds/press_all.xml", theme: invest, type: officiel}
+- {name: Banque des règlements internationaux, feed: "https://www.bis.org/doclist/all_pressrels.rss", theme: invest, type: officiel}
+- {name: FMI (blog), site: "https://www.imf.org", theme: invest, type: officiel}
+- {name: AMF (épargnants), site: "https://www.amf-france.org/fr/actualites-publications/actualites", feed: "https://www.amf-france.org/fr/flux-rss/display/21", theme: invest, type: officiel}
+- {name: Actions quantiques (suivi), query: "quantum computing company earnings contract", theme: invest, type: suivi}
+- {name: Introductions en bourse (suivi), query: "IPO filing biotech OR robotics OR energy OR AI", theme: invest, type: suivi}
+
+# ═══ LE MONDE (seulement quand ça compte vraiment) ═══
+- {name: BBC World, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", theme: monde, type: media}
+- {name: NPR World, feed: "https://feeds.npr.org/1004/rss.xml", theme: monde, type: media}
+- {name: Deutsche Welle, feed: "https://rss.dw.com/rdf/rss-en-all", theme: monde, type: media}
+- {name: Al Jazeera, feed: "https://www.aljazeera.com/xml/rss/all.xml", theme: monde, type: media}
+- {name: The Guardian (monde), feed: "https://www.theguardian.com/world/rss", theme: monde, type: media}
+- {name: Nikkei Asia, feed: "https://asia.nikkei.com/rss/feed/nar", theme: monde, type: media}
+- {name: The Diplomat, feed: "https://thediplomat.com/feed/", theme: monde, type: niche}
+- {name: Foreign Policy, feed: "https://foreignpolicy.com/feed/", theme: monde, type: analyste}
+- {name: War on the Rocks, feed: "https://warontherocks.com/feed/", theme: monde, type: analyste}
+- {name: Crisis Group, site: "https://www.crisisgroup.org", feed: "https://www.crisisgroup.org/rss.xml", theme: monde, type: analyste}
+- {name: ONU Info, feed: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", theme: monde, type: officiel}
+- {name: MERICS, site: "https://merics.org/en", theme: monde, type: analyste}
+- {name: Sinocism, feed: "https://sinocism.com/feed", theme: monde, type: analyste}

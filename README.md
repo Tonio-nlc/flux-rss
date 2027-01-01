@@ -1,37 +1,30 @@
-# Veille IA
+# Veille
 
-Chaque matin, ce repo :
+Une veille quotidienne sur la science, la technologie et ce qui change le monde, à lire sur https://tonio-nlc.github.io/flux-rss/
 
-1. lit les flux de toutes les sources de `sources.yaml` (labos, notes de version, praticiens, communautés, médias tech) ;
-2. regroupe les articles par nouveauté et les note de 1 à 5 selon leur impact ;
-3. écrit une fiche pour chaque nouveauté à fort impact : ce qui est nouveau, comment s'en servir, premiers retours, limites, angle vidéo, fiabilité ;
-4. publie le tout sur le site https://tonio-nlc.github.io/flux-rss/ (et dans `feed.xml`), et l'archive dans `digests/`.
+Chaque nuit, le script :
 
-## Ajouter ou supprimer une source (depuis le téléphone)
+1. lit les 330 sources de `sources.yaml` et écarte les articles promotionnels ;
+2. donne à chaque article une note d'impact de 1 à 5 ;
+3. regroupe les meilleurs par sujet, sans reprendre ce qui a déjà été traité ;
+4. écrit une fiche pour les sujets notés 4 ou 5, et une brève pour les sujets notés 3 ;
+5. écrit la vue d'ensemble et le radar investissement, puis publie le site et `feed.xml`.
 
-1. Ouvre `sources.yaml` sur GitHub, puis touche le crayon (Edit).
-2. **Ajouter** : copie une ligne existante et change `name`, `site`, `theme`, `origin` et `line`. Le champ `feed` est facultatif : sans lui, le script trouve le flux tout seul.
-3. **Supprimer** : efface la ligne, ou mets `active: false` pour une pause.
-4. Commit. La modification sera prise en compte dès le digest suivant.
+La géopolitique n'a droit à une fiche que pour un vrai tournant, une seule fois, avec le contexte historique.
 
-Les sources dont le flux est introuvable sont listées en bas de chaque digest.
+## Ajouter ou retirer une source (depuis le téléphone)
 
-## Régler le digest
+1. Ouvre `sources.yaml` sur GitHub et touche le crayon.
+2. **Ajouter** : copie une ligne, puis change `name`, `theme`, `type` et l'adresse. `site` suffit, le script cherche le flux tout seul.
+3. **Suivre un sujet précis** : mets `query: "mots-clés en anglais"` à la place de l'adresse.
+4. **Retirer** : efface la ligne, ou ajoute `active: false`.
 
-- `profil_lecteur` : décris en quelques lignes ce qui t'intéresse ou pas. L'IA s'en sert pour choisir les sujets.
-- `quotas` : nombre de fiches par thème.
-- `profondeur` : thèmes en fiches longues (700-1000 mots) ou moyennes (400-600). Les autres sont courtes.
-- `medias_exclus` : médias jamais utilisés.
+Les sources en panne depuis 3 jours sont listées en bas de chaque édition, dans « Coulisses ».
 
-Dans `config.yaml`, tu peux régler le nombre de fiches par thème (`quotas`), les règles anti-bulle (`min_sources`, `min_origins`, `min_lines`) et le fournisseur d'IA (`provider: gemini` gratuit, ou `anthropic` payant avec le secret `ANTHROPIC_API_KEY`).
+## Régler la veille
+
+Tout est dans `config.yaml` : nombre de fiches, plafonds par domaine, sévérité, titres à écarter, profil de lecture.
 
 ## Lancer à la main
 
-Onglet **Actions** → « Digest quotidien » → **Run workflow**.
-
-## Secrets nécessaires
-
-Dans Settings → Secrets and variables → Actions :
-
-- `GEMINI_API_KEY` (clé gratuite sur aistudio.google.com)
-- `RESEND_API_KEY` et `DIGEST_EMAIL` : facultatifs, seulement si tu veux aussi recevoir le digest par mail
+Onglet **Actions**, « Digest quotidien », **Run workflow**.

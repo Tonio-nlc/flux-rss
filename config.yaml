@@ -1,92 +1,86 @@
-# Réglages de la veille IA. Tout est modifiable.
+# Réglages de la veille. Tout est modifiable.
+# (Ce fichier est public : n'y mets rien de personnel.)
 
-# Fournisseur d'IA : gemini (palier gratuit) ou anthropic (payant, meilleure qualité)
-provider: gemini
+titre: "Veille"
+email_subject_prefix: "Veille"
 
+# ── IA ──────────────────────────────────────────────
+provider: gemini        # gemini (gratuit) ou anthropic (payant, meilleure qualité)
 models:
   gemini:
-    tri: gemini-flash-lite-latest     # regroupe et note les nouveautés (quota gratuit large)
-    fiches: gemini-flash-latest       # écrit les fiches (quota gratuit serré)
+    tri: [gemini-flash-lite-latest]     # lit et note tous les articles
+    fiches: [gemini-flash-latest]       # écrit les fiches
+    # Si un modèle sature, le script passe tout seul à un autre modèle Flash disponible,
+    # et seulement en dernier recours au petit modèle de tri.
   anthropic:
-    tri: claude-haiku-5-5
-    fiches: claude-sonnet-5-5
+    tri: [claude-haiku-5-5]
+    fiches: [claude-sonnet-5-6]
+pause_between_calls: 8       # secondes entre deux appels (limite par minute du palier gratuit)
+duree_max_minutes: 42        # au-delà, les fiches restantes deviennent des brèves
 
-pause_between_calls: 13     # secondes entre deux appels (limite par minute du palier gratuit)
+# ── Collecte ────────────────────────────────────────
+window_hours: 26             # s'allonge tout seul si une édition a été manquée (72 h maximum)
+max_items_per_source: 10     # pour qu'une source bavarde ne noie pas les autres
+taille_lot_tri: 110          # articles notés par appel d'IA
+max_articles_retenus: 170    # meilleurs articles gardés après la première note
 
-window_hours: 26               # articles publiés depuis combien d'heures
-max_items_per_source: 12       # pour éviter qu'une source noie les autres
+# ── Ce qui est publié ───────────────────────────────
+max_fiches: 16
+max_breves: 40
+impact_min_fiche: 4          # 4 = avancée réelle, 5 = change la donne
+impact_min_breve: 3
+impact_min_monde: 5          # géopolitique : seulement les vrais tournants
+jours_memoire: 10            # un sujet traité ne revient pas avant, sauf vraie nouveauté
+jours_memoire_monde: 30      # idem pour la géopolitique
 
-# On ne garde que les nouveautés à fort impact, classées tous thèmes confondus.
-# Les quotas sont des PLAFONDS par thème, jamais des cases à remplir.
-max_fiches: 12
-quotas:
-  modeles: 3
-  outils: 2
-  local: 2
-  agents: 2
-  dev: 2
-  image_video: 2
-  musique: 1
-  business: 2
-  finance: 1
-  usages: 1
-  recherche: 1
-  industrie: 1
+# Plafonds de fiches par domaine (jamais des cases à remplir)
+quotas: {ia: 3, quantique: 2, puces: 2, robots: 2, sante: 3, bio: 2, corps: 2, physique: 2, maths: 1,
+         espace: 1, energie: 2, terre: 1, passe: 1, regulation: 2, invest: 2, monde: 1}
+max_breves_par_domaine: 5
+max_breves_monde: 2
 
-# Impact minimal (1 à 5) pour avoir une fiche. 4 = nouveauté utilisable, 5 = change la donne.
-importance_min:
-  defaut: 4
-# Impact à partir duquel la fiche est longue (700-1000 mots) ; en dessous : 300-500 mots
-fiche_longue_impact_min: 5
-# Longueur selon la matière réelle (mots de texte d'article récupérés) :
-# moins que ça = fiche moyenne au lieu de longue
-matiere_min_fiche_longue: 600
-# moins que ça = fiche courte marquée « à confirmer » (on n'écrit pas 800 mots sur un titre)
-matiere_min_fiche: 200
+# ── Longueur des fiches selon la matière récupérée (en mots) ──
+matiere_min_fiche_longue: 500
+matiere_min_fiche: 180
+max_articles_per_fiche: 6
+max_words_per_article: 1400
 
-# Brèves : les nouveautés notables (impact 3) en une ligne, en fin de veille
-max_breves: 15
-breves_impact_min: 3
+# ── Filtre promo ────────────────────────────────────
+# Un titre qui contient un de ces morceaux est écarté avant même l'IA.
+titres_exclus:
+  - "sponsored"
+  - "partner content"
+  - "advertorial"
+  - "paid post"
+  - "webinar"
+  - "whitepaper"
+  - "white paper"
+  - "promo code"
+  - "coupon"
+  - "best deals"
+  - "under $"
+  - "stock to buy"
+  - "stocks to buy"
+  - "best stock"
+  - "millionaire"
+  - "author correction"
+  - "publisher correction"
+  - "erratum"
+  - "horoscope"
+  - "podcast"
+liens_exclus: ["/sponsored", "/partner-content", "/brandvoice", "/advertorial", "/sponsor/", "/deals/", "/paid-post"]
 
-# Règle de pluralité des sources : désactivée pour la tech (une annonce officielle suffit,
-# la fiche précise alors ce qui est vérifié ou non)
-multi_source_themes: []
-min_sources: 3
-min_origins: 2
-min_lines: 2
-
-max_articles_per_fiche: 8      # textes complets envoyés à l'IA par nouveauté (fiches longues)
-max_words_per_article: 1200
-
-# Recherche web Google par l'IA : payante sur Gemini, désactivée.
-recherche_web: false
-# À la place : titres d'autres médias sur le même sujet (Google Actualités, gratuit)
-couverture_complementaire: 10
-
-# Sites jamais utilisés (ex. fermes à contenu)
-medias_exclus: []
-
-# Couverture complémentaire : seuls ces médias peuvent être cités en renfort (nom tel qu'affiché
-# par Google Actualités). Les autres (blogs à référencement, fermes à contenu) sont ignorés.
-couverture_medias_fiables: [Reuters, Bloomberg, Financial Times, The Wall Street Journal, The New York Times,
-  The Verge, Ars Technica, TechCrunch, WIRED, Wired, VentureBeat, The Information, MIT Technology Review,
-  The Register, ZDNET, Engadget, Tom's Hardware, Tom's Guide, 9to5Mac, 9to5Google, MacRumors, Axios, Semafor,
-  CNBC, Business Insider, Fortune, Forbes, The Decoder, IEEE Spectrum, Nature, Science, New Scientist,
-  Hugging Face, GitHub, Simon Willison, Les Numériques, Numerama, Frandroid, Next, 01net, Le Monde Informatique,
-  Siècle Digital, BFM, Korben, Les Echos, Journal du Geek, Music Business Worldwide, Music Ally, Billboard,
-  Search Engine Land, Search Engine Journal, Modern Retail, Digiday, Adweek, Marketing Brew, Finextra,
-  American Banker, The Block, CoinDesk]
-
-# Sert à choisir et noter les nouveautés. Écris-le comme tu veux.
-# (Ce fichier est public : n'y mets rien de personnel.)
+# ── Ce que tu veux lire (écris-le comme tu veux) ────
 profil_lecteur: |
-  Créateur de vidéos francophone sur l'IA, pour un public de passionnés tech et de professionnels
-  ou entrepreneurs. Couvre aussi l'IA appliquée : e-commerce, publicité et growth, design et branding,
-  musique (génération, voix), image et vidéo, création de SaaS (IDE, app builders, no-code), finance. Veut être en avance sur les nouveaux modèles (fermés et ouverts), les outils
-  utilisables au quotidien, l'IA locale (Ollama, LM Studio, llama.cpp, MLX, quantisation, matériel
-  grand public), les agents et l'automatisation (MCP, n8n, assistants de code), la création
-  (image, vidéo, voix), et les usages qui font gagner du temps ou de l'argent.
-  Veut surtout savoir comment s'en servir concrètement, pas seulement que ça existe.
-  Pas intéressé par : levées de fonds sans produit, polémiques, prédictions vagues, hype sans démo.
-
-email_subject_prefix: "Veille IA"
+  Lecteur francophone curieux et exigeant, sans réseaux sociaux : cette veille est son principal
+  moyen de savoir où va le monde. Il veut ce qui peut vraiment changer les choses, tous domaines
+  confondus : IA, informatique quantique, puces, robotique, médecine, biologie, longévité, sport,
+  nutrition, sommeil, cerveau, physique, matériaux, maths, espace, énergie, climat, archéologie.
+  Il aime les sujets de niche quand ils sont importants, et apprendre quelque chose à chaque lecture.
+  Il suit aussi les signaux utiles à un investisseur de long terme (secteurs qui basculent, étapes
+  réglementaires, entreprises qui signent ou qui échouent).
+  La régulation et la politique l'intéressent peu en soi : seulement les décisions qui changent
+  quelque chose de concret.
+  La géopolitique quotidienne (frappes, déclarations, sommets) est du bruit pour lui : uniquement
+  les vrais tournants, une seule fois, avec le contexte historique.
+  Un traitement qui franchit une étape clinique vaut plus qu'une journée de bombardements.

@@ -1,179 +1,211 @@
-"""Construit le site du digest (GitHub Pages) à partir des fichiers digests/AAAA-MM-JJ.md.
+"""Construit le site de lecture à partir de digests/AAAA-MM-JJ.json.
 
-- index.html          : le digest le plus récent
-- jours/AAAA-MM-JJ.html : un digest par jour
-- archives.html       : la liste de tous les digests
+- index.html            : l'édition la plus récente
+- jours/AAAA-MM-JJ.html : une page par jour (les pages d'avant la version 2 sont gardées telles quelles)
+- archives.html         : la liste de toutes les éditions
 """
 import html
+import json
 import re
 from pathlib import Path
 
 import markdown
 
+from digest import MOIS, STADES, THEMES, TYPES, date_fr
+
 ROOT = Path(__file__).parent
 DIGESTS = ROOT / "digests"
 JOURS = ROOT / "jours"
+JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+# Une teinte par domaine, utilisée partout pour le repérer d'un coup d'œil.
+TEINTES = {"ia": 262, "quantique": 292, "puces": 232, "robots": 205, "sante": 352, "bio": 150, "corps": 18,
+           "physique": 190, "maths": 322, "espace": 245, "energie": 42, "terre": 120, "passe": 30,
+           "regulation": 215, "invest": 168, "monde": 0}
 
 CSS = """
-:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#6b6f76;--line:#e6e2da;--accent:#2a5d84;--card:#fff;--chip:#eef3f7}
-@media (prefers-color-scheme:dark){:root{--bg:#121315;--fg:#e8e6e1;--muted:#9a9ea5;--line:#2a2c30;--accent:#8ab8e0;--card:#1a1b1e;--chip:#22262c}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
-.wrap{max-width:720px;margin:0 auto;padding:20px 18px 80px}
-header.top{font-family:-apple-system,system-ui,sans-serif;margin-bottom:22px}
-header.top .kicker{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-header.top h1{font-size:30px;line-height:1.2;margin:4px 0 6px}
-header.top .meta{color:var(--muted);font-size:14px}
-nav.toc{font-family:-apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 28px}
-nav.toc h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
-nav.toc h2:first-child{margin-top:0}
-nav.toc a{display:block;color:var(--fg);text-decoration:none;padding:6px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
-nav.toc h2+a{border-top:0}
-nav.toc .len{color:var(--muted);font-size:12px;white-space:nowrap}
-section.theme>h2{font-family:-apple-system,system-ui,sans-serif;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:40px 0 0;padding-top:10px;border-top:2px solid var(--accent)}
-article{padding:18px 0 26px;border-bottom:1px solid var(--line)}
-article h3{font-family:-apple-system,system-ui,sans-serif;font-size:23px;line-height:1.25;margin:6px 0 8px}
-.angle{font-family:-apple-system,system-ui,sans-serif;display:inline-block;background:var(--chip);color:var(--muted);font-size:12.5px;padding:3px 9px;border-radius:999px;margin-bottom:10px}
-article p{margin:0 0 14px}
-article strong{font-family:-apple-system,system-ui,sans-serif;font-size:.92em}
-article ul{padding-left:20px;margin:0 0 14px}article li{margin-bottom:8px}
-details{font-family:-apple-system,system-ui,sans-serif;font-size:14px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-details summary{cursor:pointer;color:var(--muted)}
-details ol,details ul{padding-left:20px;margin:8px 0}details li{margin-bottom:6px;line-height:1.4}
-a{color:var(--accent)}
-.back{font-family:-apple-system,system-ui,sans-serif;font-size:13px;display:inline-block;margin-top:10px;color:var(--muted);text-decoration:none}
-footer{font-family:-apple-system,system-ui,sans-serif;color:var(--muted);font-size:13px;margin-top:36px}
-footer a{color:var(--muted)}
-.box{font-family:-apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 4px;margin:0 0 22px}
-.box h2{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
-.box ul{list-style:none;padding:0;margin:0}.box li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
-.box li:first-child{border-top:0}.box a{color:var(--fg)}.box li a[href^="#"]{text-decoration:none}
-.box.top{border-left:4px solid var(--accent)}
-.days a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);font-family:-apple-system,system-ui,sans-serif}
-.days .n{color:var(--muted);font-size:13px}
+:root{--bg:#f4f5f7;--card:#fff;--fg:#15181d;--soft:#454c57;--muted:#626a77;--line:#dfe2e8;--l:36%;--tint:95%}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#171a1f;--fg:#eceef1;--soft:#c0c6cf;--muted:#949dab;--line:#282d35;--l:72%;--tint:17%}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 4px}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.022em;margin:0 0 6px;font-weight:760}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.vue{font-size:18px;line-height:1.58;margin:18px 0 6px}
+section{scroll-margin-top:60px}
+h2{font-size:21px;letter-spacing:-.012em;margin:38px 0 10px;line-height:1.25}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:14px -16px 10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none;font:600 14px/1 inherit;font-family:inherit;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px}
+.bar button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.c{--h:220;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;scroll-margin-top:72px}
+.c>summary{list-style:none;cursor:pointer;padding:15px 16px 14px}
+.c>summary::-webkit-details-marker{display:none}
+.dom{color:hsl(var(--h) 55% var(--l));font-size:13px;font-weight:650}
+.c h3{font-size:19px;line-height:1.28;letter-spacing:-.01em;margin:4px 0 6px}
+.why{color:var(--soft);font-size:16px;line-height:1.48;margin:0 0 9px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.facts b{color:hsl(var(--h) 55% var(--l));font-weight:650}
+.lu>summary h3{color:var(--muted);font-weight:600}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line);overflow-wrap:break-word}
+.body p{margin:14px 0}.body ul,.body ol{padding-left:21px;margin:14px 0}.body li{margin:6px 0}
+.etapes{display:flex;gap:4px;margin:16px 0 6px}.etapes i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.etapes i.on{background:hsl(var(--h) 55% var(--l))}
+.cap{font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.src{background:hsl(var(--h) 30% var(--tint));border-radius:10px;padding:11px 14px;font-size:14.5px;line-height:1.45;margin-top:18px}
+.src ol{margin:6px 0 0;padding-left:20px}.src li{margin:7px 0}.src span{color:var(--muted)}
+.close{display:block;width:100%;min-height:44px;margin-top:12px;font:600 15px/1 inherit;font-family:inherit;color:var(--soft);background:none;border:1px solid var(--line);border-radius:10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 16px;margin:0;list-style:none}
+.list li{padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.48}.list li:first-child{border-top:0}
+.list strong{display:block;line-height:1.35;margin-bottom:2px}
+.list .s{color:var(--muted);font-size:14px}.list .dom{display:block;margin-bottom:2px}
+.list a{text-decoration-color:var(--muted);text-underline-offset:3px}
+.days a{display:flex;justify-content:space-between;gap:12px;padding:5px 0;text-decoration:none}.days span{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:38px}footer details{margin-top:10px}
+footer summary{min-height:32px;cursor:pointer}
+:focus-visible{outline:3px solid hsl(215 80% 55%);outline-offset:2px}
+[hidden]{display:none!important}
 """
 
-MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
-        "septembre", "octobre", "novembre", "décembre"]
+JS = """
+(function(){
+  var K='veille-lus',lus={};
+  try{lus=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  var cards=[].slice.call(document.querySelectorAll('details.c'));
+  cards.forEach(function(d){
+    if(lus[d.id])d.classList.add('lu');
+    d.addEventListener('toggle',function(){
+      if(!d.open)return;
+      lus[d.id]=Date.now();
+      var k=Object.keys(lus);if(k.length>600)k.sort(function(a,b){return lus[a]-lus[b]}).slice(0,200).forEach(function(x){delete lus[x]});
+      try{localStorage.setItem(K,JSON.stringify(lus))}catch(e){}
+    });
+    var b=d.querySelector('.close');
+    if(b)b.addEventListener('click',function(){d.open=false;d.classList.add('lu');d.scrollIntoView({block:'start'})});
+  });
+  var btns=[].slice.call(document.querySelectorAll('.bar button'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var t=b.dataset.t;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.querySelectorAll('[data-d]').forEach(function(e){e.hidden=!!t&&e.dataset.d!==t});
+    document.querySelectorAll('[data-bloc]').forEach(function(s){
+      s.hidden=s.dataset.bloc==='radar'?!!t&&t!=='invest':!s.querySelector('[data-d]:not([hidden])')});
+    var bar=document.querySelector('.bar');
+    if(bar.getBoundingClientRect().top<=0)window.scrollTo(0,bar.offsetTop-8>0?document.getElementById('debut').offsetTop-70:0);
+  })});
+  function ouvrir(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.hidden=false;d.open=true;d.scrollIntoView()}}
+  window.addEventListener('hashchange',ouvrir);if(location.hash)ouvrir();
+})();
+"""
+
+esc = html.escape
 
 
-def date_fr(iso):
-    y, m, d = iso.split("-")
-    return f"{int(d)} {MOIS[int(m) - 1]} {y}"
-
-
-def page(title, body, prefix=""):
+def page(title, body, prefix="", script=""):
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Veille IA">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Veille">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="{prefix}icon.png">
-<title>{html.escape(title)}</title><style>{CSS}</style></head>
-<body><div class="wrap">{body}</div></body></html>
+<link rel="alternate" type="application/rss+xml" title="Veille" href="{prefix}feed.xml">
+<title>{esc(title)}</title><style>{CSS}</style></head>
+<body><div class="wrap">{body}</div>{f'<script>{script}</script>' if script else ''}</body></html>
 """
 
 
-def md(text):
-    return markdown.markdown(text, extensions=["extra"])
+def link(s, text):
+    url = s["lien"] if s["lien"].startswith(("https://", "http://")) else "#"
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(text)}</a>'
 
 
-def parse_digest(text):
-    """Découpe un digest Markdown en thèmes et fiches."""
-    head, _, rest = text.partition("\n## ")
-    intro = re.sub(r"^# .*\n", "", head).strip()
-    themes = []
-    footer = ""
-    for chunk in ("## " + rest).split("\n## ") if rest else []:
-        chunk = chunk.removeprefix("## ")
-        name, _, body = chunk.partition("\n")
-        if "\n---" in body:
-            body, _, tail = body.partition("\n---")
-            footer += tail
-        fiches = []
-        for f in body.split("\n### ")[1:]:
-            title, _, content = f.partition("\n")
-            refs = ""
-            if "<small>" in content:
-                content, _, refs = content.partition("<small>")
-                refs = refs.split("</small>")[0]
-            angle = ""
-            m = re.match(r"\s*\*([^*\n]+sources[^*\n]*)\*\s*\n", content)
-            if m:
-                angle, content = m.group(1), content[m.end():]
-            fiches.append({"title": title.strip(), "angle": angle, "body": content.strip(),
-                           "refs": refs.strip()})
-        raw = body.split("\n### ")[0].strip()
-        themes.append({"name": name.strip(), "fiches": fiches, "raw": raw})
-    if not footer:
-        m = re.search(r"\n(<small>Recherche web.*)$", text, re.S)
-        footer = m.group(1) if m else ""
-    return intro, themes, footer
+def minutes(text):
+    return max(1, round(len(text.split()) / 220))
 
 
-def render_day(iso, text, prefix=""):
-    intro, themes, footer = parse_digest(text)
-    toc, sections, k = [], [], 0
-    anchors, n = {}, 0
-    for th in themes:
-        for f in th["fiches"]:
-            n += 1
-            anchors[f["title"]] = f"f{n}"
-    top_box, end_box = "", ""
-    for th in themes:
-        if th["fiches"] or not th["raw"]:
+def card(f):
+    t, st = f["theme"], f["stade"]
+    facts = [f'<b>{"Impact majeur" if f["impact"] >= 5 else "Avancée solide"}</b>', f"<span>{minutes(f['texte'])} min</span>",
+             f"<span>{len(f['sources'])} source{'s' if len(f['sources']) > 1 else ''}</span>"]
+    if st:
+        facts.append(f"<span>Stade : {STADES[st]}</span>")
+    if f.get("niveau") == "court":
+        facts.append("<span>À confirmer</span>")
+    etapes = (f'<div class="etapes" aria-hidden="true">{"".join('<i class="on"></i>' if i <= st else "<i></i>" for i in STADES)}</div>'
+              f'<p class="cap">Stade {st} sur 6 : {STADES[st]}</p>') if st else ""
+    refs = "".join(f"<li>{link(s, s['nom'])} <span>({esc(TYPES.get(s['type'], s['type']).replace('SOURCE INTÉRESSÉE', 'source intéressée'))})</span>"
+                   f"<br>{esc(s['titre'])}</li>" for s in f["sources"])
+    return (f'<details class="c" id="{f["id"]}" data-d="{t}" style="--h:{TEINTES[t]}"><summary>'
+            f'<span class="dom">{esc(THEMES[t])}</span><h3>{esc(f["title"])}</h3>'
+            f'<p class="why">{esc(f["pourquoi"] or f["resume"])}</p><div class="facts">{"".join(facts)}</div></summary>'
+            f'<div class="body">{etapes}{markdown.markdown(f["texte"], extensions=["sane_lists"])}'
+            f'<div class="src"><strong>Sources</strong><ol>{refs}</ol></div>'
+            f'<button class="close" type="button">Fermer la fiche</button></div></details>')
+
+
+def render(ed, prefix=""):
+    import datetime as dt
+    d = dt.date.fromisoformat(ed["date"])
+    present = [t for t in THEMES if any(x["theme"] == t for x in ed["fiches"] + ed["breves"])]
+    bar = ('<button type="button" data-t="" aria-pressed="true">Tout</button>'
+           + "".join(f'<button type="button" data-t="{t}" aria-pressed="false">{esc(THEMES[t])}</button>' for t in present))
+    by_id = {x["id"]: x for x in ed["fiches"] + ed["breves"]}
+    ids_fiches = {f["id"] for f in ed["fiches"]}
+    radar = ""
+    for r in ed["radar"]:
+        x = by_id.get(r["sujet"])
+        if not x:
             continue
-        raw = th["raw"]
-        for title, aid in anchors.items():
-            raw = raw.replace(f"**{title}**", f"[**{title}**](#{aid})")
-        box = f'<div class="box{" top" if "retenir" in th["name"] else ""}"><h2>{html.escape(th["name"])}</h2>{md(raw)}</div>'
-        if "retenir" in th["name"]:
-            top_box += box
-        else:
-            end_box += box
-    for th in themes:
-        if not th["fiches"]:
-            continue
-        toc.append(f"<h2>{html.escape(th['name'])}</h2>")
-        arts = []
-        for f in th["fiches"]:
-            k += 1
-            aid = f"f{k}"
-            words = len(re.sub(r"<[^>]+>", " ", f["body"]).split())
-            minutes = max(1, round(words / 230))
-            toc.append(f'<a href="#{aid}">{html.escape(f["title"])} <span class="len">· {minutes} min</span></a>')
-            refs = f'<details><summary>Sources</summary>{md(f["refs"])}</details>' if f["refs"] else ""
-            angle = f'<div class="angle">{html.escape(f["angle"])}</div>' if f["angle"] else ""
-            arts.append(f'<article id="{aid}"><h3>{html.escape(f["title"])}</h3>{angle}'
-                        f'{md(f["body"])}{refs}<a class="back" href="#top">↑ Sommaire</a></article>')
-        sections.append(f'<section class="theme"><h2>{html.escape(th["name"])}</h2>{"".join(arts)}</section>')
-    body = (f'<header class="top" id="top"><div class="kicker">Veille IA</div>'
-            f'<h1>{date_fr(iso).capitalize()}</h1><div class="meta">{html.escape(intro)}</div></header>'
-            f'{top_box}<nav class="toc">{"".join(toc)}</nav>{"".join(sections)}{end_box}'
-            f'<footer><p><a href="{prefix}archives.html">Toutes les veilles</a></p>'
-            f'<details><summary>Infos techniques</summary>{md(footer)}</details></footer>')
-    return page(f"Veille IA du {date_fr(iso)}", body, prefix)
+        ref = (f'<a href="#{x["id"]}">Lire la fiche</a>' if x["id"] in ids_fiches
+               else link(x["sources"][0], x["sources"][0]["nom"]))
+        suivre = f' <span class="s">À suivre : {esc(r["a_suivre"])}</span>' if r["a_suivre"] else ""
+        radar += f'<li style="--h:{TEINTES[x["theme"]]}"><span class="dom">{esc(THEMES[x["theme"]])}</span>{esc(r["signal"])}{suivre} {ref}</li>'
+    if radar:
+        radar = (f'<section data-bloc="radar"><h2>Radar investissement</h2><ul class="list">{radar}</ul>'
+                 '<p class="cap" style="margin-top:8px">Des pistes à creuser, pas des conseils d\'achat.</p></section>')
+    breves = "".join(
+        f'<li data-d="{b["theme"]}" style="--h:{TEINTES[b["theme"]]}"><span class="dom">{esc(THEMES[b["theme"]])}</span>'
+        f'<strong>{esc(b["title"])}</strong>{esc(b["resume"])} {link(b["sources"][0], b["sources"][0]["nom"])}</li>'
+        for t in THEMES for b in ed["breves"] if b["theme"] == t)
+    st = ed["stats"]
+    infos = (f"<p>Écrit par : {esc(', '.join(f'{m} ({n})' for m, n in st['modeles'].items()))}.</p>"
+             + (f"<p>Sources en panne depuis 3 jours ou plus : {esc(', '.join(st['pannes']))}.</p>" if st["pannes"] else
+                "<p>Aucune source en panne depuis plus de 3 jours.</p>"))
+    n_min = sum(minutes(f["texte"]) for f in ed["fiches"])
+    body = (f'<header><h1>{JOURS_FR[d.weekday()].capitalize()} {d.day} {MOIS[d.month - 1]}</h1>'
+            f'<p class="meta">{len(ed["fiches"])} fiches ({n_min} min) et {len(ed["breves"])} brèves, '
+            f'tirées de {st["articles"]} articles et {st["sources"]} sources</p></header>'
+            + (f'<p class="vue">{esc(ed["vue"])}</p>' if ed["vue"] else "")
+            + f'<nav class="bar" aria-label="Filtrer par domaine">{bar}</nav>'
+            f'<section id="debut" data-bloc="fiches">{"".join(card(f) for f in ed["fiches"])}</section>{radar}'
+            + (f'<section data-bloc="breves"><h2>En bref</h2><ul class="list">{breves}</ul></section>' if breves else "")
+            + f'<footer><a href="{prefix}archives.html">Éditions précédentes</a>'
+            f'<details><summary>Coulisses de cette édition</summary>{infos}</details></footer>')
+    return page(f"Veille du {date_fr(ed['date'])}", body, prefix, JS)
 
 
 def build_site():
     JOURS.mkdir(exist_ok=True)
-    files = sorted(DIGESTS.glob("????-??-??.md"), reverse=True)
-    if not files:
-        return
+    editions = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in DIGESTS.glob("????-??-??.json")}
+    days = sorted({p.stem for p in DIGESTS.glob("????-??-??.md")} | set(editions), reverse=True)
     rows = []
-    for i, p in enumerate(files):
-        iso, text = p.stem, p.read_text(encoding="utf-8")
-        (JOURS / f"{iso}.html").write_text(render_day(iso, text, prefix="../"), encoding="utf-8")
-        if i == 0:
-            (ROOT / "index.html").write_text(render_day(iso, text), encoding="utf-8")
-        n = len(re.findall(r"^### ", text, re.M))
-        rows.append(f'<a href="jours/{iso}.html">{date_fr(iso).capitalize()} <span class="n">· {n} fiches</span></a>')
-    body = ('<header class="top"><div class="kicker">Veille IA</div><h1>Toutes les veilles</h1>'
-            '<div class="meta"><a href="index.html">← Dernière veille</a></div></header>'
-            f'<div class="days">{"".join(rows)}</div>')
-    (ROOT / "archives.html").write_text(page("Toutes les veilles", body), encoding="utf-8")
+    for iso in days:
+        if iso in editions:
+            ed = editions[iso]
+            (JOURS / f"{iso}.html").write_text(render(ed, prefix="../"), encoding="utf-8")
+            n = len(ed["fiches"])
+        else:
+            n = len(re.findall(r"^### ", (DIGESTS / f"{iso}.md").read_text(encoding="utf-8"), re.M))
+        rows.append(f'<li class="days"><a href="jours/{iso}.html">{date_fr(iso)}<span>{n} fiches</span></a></li>')
+    if editions:
+        (ROOT / "index.html").write_text(render(editions[max(editions)]), encoding="utf-8")
+    body = ('<header><h1>Éditions précédentes</h1><p class="meta"><a href="index.html">Retour à la dernière édition</a></p></header>'
+            f'<ul class="list" style="margin-top:16px">{"".join(rows)}</ul>')
+    (ROOT / "archives.html").write_text(page("Éditions précédentes", body), encoding="utf-8")
 
 
 if __name__ == "__main__":
