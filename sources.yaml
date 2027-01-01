@@ -4,11 +4,12 @@
 #  AJOUTER    : copie une ligne, change le nom, le thème, le type et l'adresse.
 #               "site" suffit : le script trouve le flux tout seul. "feed" = adresse directe du flux.
 #               "query" = recherche d'actualités sur des mots-clés (pour suivre un sujet précis).
+#               "pubmed" = recherche dans les études médicales elles-mêmes, sans attendre qu'un média en parle.
 #  SUPPRIMER  : efface la ligne (ou mets un # devant).
 #  PAUSE      : ajoute  active: false
 #
 #  theme : ia | quantique | puces | robots | sante | bio | corps | physique | maths | espace |
-#          energie | terre | passe | regulation | invest | monde | general
+#          energie | terre | passe | societe | regulation | invest | monde | culture | general
 #          (general = source touche-à-tout, chaque article est classé au cas par cas)
 #  type  : revue       = revue scientifique à comité de lecture
 #          preprint    = papier pas encore relu par d'autres chercheurs
@@ -19,6 +20,7 @@
 #          officiel    = régulateur ou organisme public
 #          entreprise  = parle de ses propres produits (ses chiffres sont des affirmations)
 #          communaute  = forum, votes
+#          stats       = organisme statistique (chiffres de première main)
 #          suivi       = recherche par mots-clés
 # ─────────────────────────────────────────────────────────────
 
@@ -387,3 +389,57 @@ sources:
 - {name: ONU Info, feed: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", theme: monde, type: officiel}
 - {name: MERICS, site: "https://merics.org/en", theme: monde, type: analyste}
 - {name: Sinocism, feed: "https://sinocism.com/feed", theme: monde, type: analyste}
+
+# ═══ ÉTUDES MÉDICALES À LA SOURCE (PubMed : essais et synthèses uniquement) ═══
+- {name: "PubMed : chute de cheveux", pubmed: "(androgenetic alopecia[tiab] OR hair follicle regeneration[tiab] OR hair loss[ti]) AND (clinical trial[pt] OR randomized[tiab] OR meta-analysis[pt])", theme: sante, type: etudes}
+- {name: "PubMed : endurance et VO2max", pubmed: "(VO2max[tiab] OR maximal oxygen uptake[tiab] OR endurance training[ti]) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt])", theme: corps, type: etudes}
+- {name: "PubMed : musculation", pubmed: "(resistance training[ti] OR hypertrophy[ti] OR strength training[ti]) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt])", theme: corps, type: etudes}
+- {name: "PubMed : sommeil", pubmed: "(sleep[ti]) AND (performance[tiab] OR cognition[tiab] OR recovery[tiab]) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt])", theme: corps, type: etudes}
+- {name: "PubMed : récupération et compléments", pubmed: "(creatine[ti] OR caffeine[ti] OR protein supplementation[ti] OR muscle recovery[ti]) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt])", theme: corps, type: etudes}
+- {name: "PubMed : longévité", pubmed: "(senolytic[tiab] OR rapamycin[ti] OR biological age[ti] OR healthspan[tiab]) AND (clinical trial[pt] OR randomized[tiab])", theme: bio, type: etudes}
+
+# ═══ PRÉPUBLICATIONS CIBLÉES (arXiv : pas encore relues) ═══
+- {name: "arXiv : qubits logiques", feed: "https://export.arxiv.org/api/query?search_query=cat:quant-ph+AND+abs:%22logical+qubit%22&sortBy=submittedDate&sortOrder=descending&max_results=10", theme: quantique, type: preprint, max: 4}
+- {name: "arXiv : supraconducteurs", feed: "https://export.arxiv.org/api/query?search_query=cat:cond-mat.supr-con+AND+abs:%22room+temperature%22&sortBy=submittedDate&sortOrder=descending&max_results=10", theme: physique, type: preprint, max: 3}
+
+# ═══ SOCIÉTÉ, DÉMOGRAPHIE, CHIFFRES DE PREMIÈRE MAIN ═══
+- {name: Eurostat, feed: "https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_state=maximized&p_p_mode=view&p_p_resource_id=atom&_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_EURNEW", theme: societe, type: stats}
+- {name: Insee, feed: "https://www.insee.fr/fr/flux/1", theme: societe, type: stats}
+- {name: OCDE, site: "https://www.oecd.org/en/about/newsroom.html", theme: societe, type: stats}
+- {name: Banque mondiale (blogs), site: "https://blogs.worldbank.org", theme: societe, type: stats}
+- {name: Pew Research Center, feed: "https://www.pewresearch.org/feed/", theme: societe, type: stats}
+- {name: N-IUSSP (démographie), feed: "https://www.niussp.org/feed/", theme: societe, type: niche}
+- {name: OMPI (brevets), feed: "https://www.wipo.int/pressroom/en/rss.xml", theme: invest, type: stats}
+
+# ═══ IDÉES ET SCIENCES HUMAINES ═══
+- {name: Aeon, feed: "https://aeon.co/feed.rss", theme: passe, type: analyste}
+- {name: Language Log, feed: "https://languagelog.ldc.upenn.edu/nll/?feed=rss2", theme: passe, type: analyste}
+
+# ═══ COMPLÉMENTS : PREUVES, GÉOPOLITIQUE DE FOND, RECYCLAGE ═══
+- {name: Cochrane (synthèses de preuves), feed: "https://www.cochrane.org/news/rss.xml", theme: sante, type: revue}
+- {name: JAMA Dermatology, site: "https://jamanetwork.com/journals/jamadermatology", theme: sante, type: revue}
+- {name: Fraunhofer, site: "https://www.fraunhofer.de/en/press.html", theme: physique, type: institution}
+- {name: SIPRI, feed: "https://www.sipri.org/rss/combined.xml", theme: monde, type: analyste}
+- {name: CSIS, feed: "https://www.csis.org/rss.xml", theme: monde, type: analyste}
+- {name: Chatham House, feed: "https://www.chathamhouse.org/path/whatsnew.xml", theme: monde, type: analyste}
+- {name: ECFR, feed: "https://ecfr.eu/feed/", theme: monde, type: analyste}
+- {name: The Interpreter (Lowy), feed: "https://www.lowyinstitute.org/the-interpreter/rss.xml", theme: monde, type: analyste}
+- {name: Recyclage du plastique (suivi), query: "chemical recycling plastic plant capacity", theme: terre, type: suivi}
+
+# ═══ CÔTÉ LÉGER : MODE, MUSIQUE, DESIGN (rubrique à part, jamais mélangée au reste) ═══
+- {name: Hypebeast, feed: "https://hypebeast.com/feed", theme: culture, type: media}
+- {name: Highsnobiety, site: "https://www.highsnobiety.com", theme: culture, type: media}
+- {name: Sneaker News, feed: "https://sneakernews.com/feed/", theme: culture, type: media}
+- {name: Nice Kicks, feed: "https://www.nicekicks.com/feed/", theme: culture, type: media}
+- {name: Vogue, feed: "https://www.vogue.com/feed/rss", theme: culture, type: media}
+- {name: Pitchfork (albums), feed: "https://pitchfork.com/feed/feed-album-reviews/rss", theme: culture, type: media}
+- {name: Pitchfork (actualités), feed: "https://pitchfork.com/feed/feed-news/rss", theme: culture, type: media}
+- {name: Stereogum, feed: "https://www.stereogum.com/feed/", theme: culture, type: media}
+- {name: Bandcamp Daily, site: "https://daily.bandcamp.com", theme: culture, type: media}
+- {name: The Quietus, feed: "https://thequietus.com/feed/", theme: culture, type: media}
+- {name: DJ Mag, feed: "https://djmag.com/rss.xml", theme: culture, type: media}
+- {name: Mixmag, feed: "https://mixmag.net/rss.xml", theme: culture, type: media}
+- {name: Resident Advisor, site: "https://ra.co", theme: culture, type: media}
+- {name: Abcdr du Son, feed: "https://www.abcdrduson.com/feed/", theme: culture, type: media}
+- {name: Dezeen, feed: "https://www.dezeen.com/feed/", theme: culture, type: media}
+- {name: Colossal, feed: "https://www.thisiscolossal.com/feed/", theme: culture, type: media}

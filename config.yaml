@@ -35,9 +35,32 @@ jours_memoire_monde: 30      # idem pour la géopolitique
 
 # Plafonds de fiches par domaine (jamais des cases à remplir)
 quotas: {ia: 3, quantique: 2, puces: 2, robots: 2, sante: 3, bio: 2, corps: 2, physique: 2, maths: 1,
-         espace: 1, energie: 2, terre: 1, passe: 1, regulation: 2, invest: 2, monde: 1}
+         espace: 1, energie: 2, terre: 1, passe: 1, societe: 1, regulation: 2, invest: 2, monde: 1}
 max_breves_par_domaine: 5
 max_breves_monde: 2
+
+max_fiches_par_source: 2     # aucun média ne monopolise l'édition
+hors_radar: true             # une fiche réservée au meilleur sujet d'un domaine peu vu cette semaine
+max_culture: 8               # mode, musique, design : une ligne chacun, 0 pour couper la rubrique
+
+# ── Dossiers suivis dans la durée ───────────────────
+# Chaque sujet lié à un dossier y est ajouté avec sa date. La fiche suivante sur le même dossier
+# sait donc ce qui a déjà été annoncé, et dit si ça confirme ou contredit.
+dossiers:
+  quantique: "Ordinateur quantique : correction d'erreurs, machines, clients, cryptographie"
+  ia: "IA : capacités réelles, coûts, effets sur le travail"
+  puces: "Semi-conducteurs : fabrication, capacités, restrictions d'exportation"
+  batteries: "Batteries et stockage : densité, coût, production"
+  nucleaire: "Nucléaire et fusion : réacteurs, rendements, chantiers"
+  materiaux: "Nouveaux matériaux, supraconducteurs, recyclage du plastique"
+  robots: "Robots humanoïdes et industriels : déploiements réels"
+  genes: "Thérapies géniques, CRISPR et médecine régénérative"
+  longevite: "Longévité et vieillissement chez l'humain"
+  cheveux: "Traitements contre la chute des cheveux"
+  cerveau: "Interfaces cerveau-machine et maladies du cerveau"
+  obesite: "Obésité, métabolisme et nouveaux médicaments"
+  espace: "Économie spatiale : lanceurs, satellites, Lune"
+  maths: "Preuves mathématiques et IA"
 
 # ── Longueur des fiches selon la matière récupérée (en mots) ──
 matiere_min_fiche_longue: 500

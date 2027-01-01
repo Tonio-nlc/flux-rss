@@ -2,6 +2,8 @@
 
 - index.html            : l'édition la plus récente
 - jours/AAAA-MM-JJ.html : une page par jour (les pages d'avant la version 2 sont gardées telles quelles)
+- dossiers.html         : l'historique de chaque dossier suivi
+- sources.html          : quelles sources servent vraiment, mois par mois
 - archives.html         : la liste de toutes les éditions
 """
 import html
@@ -11,7 +13,7 @@ from pathlib import Path
 
 import markdown
 
-from digest import MOIS, STADES, THEMES, TYPES, date_fr
+from digest import AUDIT_FILE, DOSSIERS_FILE, MOIS, PREUVES, STADES, THEMES, TYPES, date_fr, load_yaml, read_json
 
 ROOT = Path(__file__).parent
 DIGESTS = ROOT / "digests"
@@ -20,7 +22,7 @@ JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanc
 
 # Une teinte par domaine, utilisée partout pour le repérer d'un coup d'œil.
 TEINTES = {"ia": 262, "quantique": 292, "puces": 232, "robots": 205, "sante": 352, "bio": 150, "corps": 18,
-           "physique": 190, "maths": 322, "espace": 245, "energie": 42, "terre": 120, "passe": 30,
+           "physique": 190, "maths": 322, "espace": 245, "energie": 42, "terre": 120, "passe": 30, "societe": 200,
            "regulation": 215, "invest": 168, "monde": 0}
 
 CSS = """
@@ -62,6 +64,12 @@ h2{font-size:21px;letter-spacing:-.012em;margin:38px 0 10px;line-height:1.25}
 .list strong{display:block;line-height:1.35;margin-bottom:2px}
 .list .s{color:var(--muted);font-size:14px}.list .dom{display:block;margin-bottom:2px}
 .list a{text-decoration-color:var(--muted);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin:10px 0 0;font-size:15px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:3px;text-decoration-color:var(--muted)}
+.sem p{margin:4px 0 6px}.sem li a{font-size:14px;color:var(--soft);display:block;padding:5px 0}
+.fil{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}.fil li{position:relative;padding:0 0 18px;font-size:16px;line-height:1.48}
+.fil li::before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:hsl(215 55% var(--l))}
+.fil strong{display:block;line-height:1.35}.fil .s{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--muted);font-weight:600;border:0}
 .days a{display:flex;justify-content:space-between;gap:12px;padding:5px 0;text-decoration:none}.days span{color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:14px;margin-top:38px}footer details{margin-top:10px}
 footer summary{min-height:32px;cursor:pointer}
@@ -91,7 +99,7 @@ JS = """
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     document.querySelectorAll('[data-d]').forEach(function(e){e.hidden=!!t&&e.dataset.d!==t});
     document.querySelectorAll('[data-bloc]').forEach(function(s){
-      s.hidden=s.dataset.bloc==='radar'?!!t&&t!=='invest':!s.querySelector('[data-d]:not([hidden])')});
+      s.hidden=s.dataset.bloc==='leger'?!!t:s.dataset.bloc==='radar'?!!t&&t!=='invest':!s.querySelector('[data-d]:not([hidden])')});
     var bar=document.querySelector('.bar');
     if(bar.getBoundingClientRect().top<=0)window.scrollTo(0,bar.offsetTop-8>0?document.getElementById('debut').offsetTop-70:0);
   })});
@@ -133,6 +141,10 @@ def card(f):
              f"<span>{len(f['sources'])} source{'s' if len(f['sources']) > 1 else ''}</span>"]
     if st:
         facts.append(f"<span>Stade : {STADES[st]}</span>")
+    if f.get("preuve"):
+        facts.append(f"<span>{PREUVES[f['preuve']].capitalize()}</span>")
+    if f.get("hors_radar"):
+        facts.append("<span>Hors radar</span>")
     if f.get("niveau") == "court":
         facts.append("<span>À confirmer</span>")
     etapes = (f'<div class="etapes" aria-hidden="true">{"".join('<i class="on"></i>' if i <= st else "<i></i>" for i in STADES)}</div>'
@@ -171,6 +183,19 @@ def render(ed, prefix=""):
         f'<li data-d="{b["theme"]}" style="--h:{TEINTES[b["theme"]]}"><span class="dom">{esc(THEMES[b["theme"]])}</span>'
         f'<strong>{esc(b["title"])}</strong>{esc(b["resume"])} {link(b["sources"][0], b["sources"][0]["nom"])}</li>'
         for t in THEMES for b in ed["breves"] if b["theme"] == t)
+    culture = "".join(f'<li><span class="s">{esc(c["genre"])}</span><strong>{esc(c["title"])}</strong>{esc(c["resume"])} '
+                      f'{link(c["source"], c["source"]["nom"])}</li>' for c in ed.get("culture") or [])
+    if culture:
+        culture = f'<section data-bloc="leger"><h2>Côté léger : mode, musique, design</h2><ul class="list">{culture}</ul></section>'
+    sem = ed.get("semaine")
+    if sem:
+        lis = "".join(f'<li><strong>{esc(t["titre"])}</strong><p>{esc(t["texte"])}</p>'
+                      + "".join(f'<a href="{prefix}jours/{x["date"]}.html#{x["id"]}">{esc(x["title"])}</a>' for x in t["sujets"])
+                      + "</li>" for t in sem["tendances"])
+        for titre, cle in (("Ce qui contredit les idées reçues", "contredit"), ("La question de la semaine", "question")):
+            if sem[cle]:
+                lis += f"<li><strong>{titre}</strong>{esc(sem[cle])}</li>"
+        sem = f'<section class="sem" data-bloc="leger"><h2>Le bilan de la semaine</h2><ul class="list">{lis}</ul></section>'
     st = ed["stats"]
     infos = (f"<p>Écrit par : {esc(', '.join(f'{m} ({n})' for m, n in st['modeles'].items()))}.</p>"
              + (f"<p>Sources en panne depuis 3 jours ou plus : {esc(', '.join(st['pannes']))}.</p>" if st["pannes"] else
@@ -178,14 +203,55 @@ def render(ed, prefix=""):
     n_min = sum(minutes(f["texte"]) for f in ed["fiches"])
     body = (f'<header><h1>{JOURS_FR[d.weekday()].capitalize()} {d.day} {MOIS[d.month - 1]}</h1>'
             f'<p class="meta">{len(ed["fiches"])} fiches ({n_min} min) et {len(ed["breves"])} brèves, '
-            f'tirées de {st["articles"]} articles et {st["sources"]} sources</p></header>'
+            f'tirées de {st["articles"]} articles et {st["sources"]} sources</p>'
+            f'</header>'
             + (f'<p class="vue">{esc(ed["vue"])}</p>' if ed["vue"] else "")
+            + (sem or "")
             + f'<nav class="bar" aria-label="Filtrer par domaine">{bar}</nav>'
             f'<section id="debut" data-bloc="fiches">{"".join(card(f) for f in ed["fiches"])}</section>{radar}'
             + (f'<section data-bloc="breves"><h2>En bref</h2><ul class="list">{breves}</ul></section>' if breves else "")
-            + f'<footer><a href="{prefix}archives.html">Éditions précédentes</a>'
+            + culture
+            + f'<footer><nav class="nav"><a href="{prefix}dossiers.html">Dossiers suivis</a>'
+            f'<a href="{prefix}archives.html">Éditions précédentes</a><a href="{prefix}sources.html">Bilan des sources</a></nav>'
             f'<details><summary>Coulisses de cette édition</summary>{infos}</details></footer>')
     return page(f"Veille du {date_fr(ed['date'])}", body, prefix, JS)
+
+
+def page_dossiers():
+    noms, data, blocs, vides = load_yaml("config.yaml").get("dossiers", {}), read_json(DOSSIERS_FILE, {}), "", []
+    for k, nom in sorted(noms.items(), key=lambda kv: data[kv[0]][0]["date"] if data.get(kv[0]) else "", reverse=True):
+        es = data.get(k) or []
+        titre, _, detail = nom.partition(" : ")
+        if not es:
+            vides.append(titre)
+            continue
+        fil = ""
+        for e in es:
+            bits = [date_fr(e["date"])] + ([f"stade : {STADES[e['stade']]}"] if e["stade"] else []) + ([PREUVES[e["preuve"]]] if e["preuve"] else [])
+            ref = (f'<a href="jours/{e["date"]}.html#{e["id"]}">Lire la fiche</a>' if e["fiche"] else link(e, e["nom"]))
+            fil += f'<li><span class="s">{esc(", ".join(bits))}</span><strong>{esc(e["title"])}</strong>{esc(e["resume"])} {ref}</li>'
+        blocs += (f'<details class="c" id="{k}"><summary><h3>{esc(titre)}</h3><p class="why">{esc(detail.capitalize())}</p>'
+                  f'<div class="facts"><span>{len(es)} étape{"s" if len(es) > 1 else ""}</span><span>Dernière : {date_fr(es[0]["date"])}</span></div>'
+                  f'</summary><div class="body"><ul class="fil" style="margin-top:18px">{fil}</ul></div></details>')
+    reste = f'<p class="cap" style="margin-top:16px">Rien encore sur : {esc(", ".join(vides))}.</p>' if vides else ""
+    body = ('<header><h1>Dossiers suivis</h1><p class="meta">Ce que la veille a publié sur chaque sujet de fond, du plus récent au plus ancien.</p>'
+            f'<nav class="nav"><a href="index.html">Retour à la dernière édition</a></nav></header>{blocs}{reste}')
+    (ROOT / "dossiers.html").write_text(page("Dossiers suivis", body), encoding="utf-8")
+
+
+def page_sources():
+    audit, body = read_json(AUDIT_FILE, {}), ""
+    for mois in sorted(audit, reverse=True)[:2]:
+        m = audit[mois]
+        utiles = sorted((n for n in m if m[n][2]), key=lambda n: (-m[n][2], -m[n][1]))[:40]
+        bruit = sorted((n for n in m if m[n][0] >= 20 and not m[n][1]), key=lambda n: -m[n][0])
+        rows = "".join(f"<tr><td>{esc(n)}</td><td>{m[n][0]}</td><td>{m[n][1]}</td><td>{m[n][2]}</td></tr>" for n in utiles)
+        y, mm = mois.split("-")
+        body += (f'<h2>{MOIS[int(mm) - 1].capitalize()} {y}</h2><div class="list"><table><tr><th>Source</th><th>Lus</th><th>Retenus</th><th>Publiés</th></tr>{rows}</table></div>'
+                 + (f'<p class="cap" style="margin-top:12px">Beaucoup d\'articles lus mais aucun retenu, à retirer peut-être : {esc(", ".join(bruit))}.</p>' if bruit else ""))
+    body = ('<header><h1>Bilan des sources</h1><p class="meta">Celles qui apportent vraiment quelque chose, et celles qui font du bruit.</p>'
+            f'<nav class="nav"><a href="index.html">Retour à la dernière édition</a></nav></header>{body}')
+    (ROOT / "sources.html").write_text(page("Bilan des sources", body), encoding="utf-8")
 
 
 def build_site():
@@ -203,7 +269,9 @@ def build_site():
         rows.append(f'<li class="days"><a href="jours/{iso}.html">{date_fr(iso)}<span>{n} fiches</span></a></li>')
     if editions:
         (ROOT / "index.html").write_text(render(editions[max(editions)]), encoding="utf-8")
-    body = ('<header><h1>Éditions précédentes</h1><p class="meta"><a href="index.html">Retour à la dernière édition</a></p></header>'
+    page_dossiers()
+    page_sources()
+    body = ('<header><h1>Éditions précédentes</h1><nav class="nav"><a href="index.html">Retour à la dernière édition</a></nav></header>'
             f'<ul class="list" style="margin-top:16px">{"".join(rows)}</ul>')
     (ROOT / "archives.html").write_text(page("Éditions précédentes", body), encoding="utf-8")
 
