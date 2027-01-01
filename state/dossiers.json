@@ -1,0 +1,167 @@
+{
+ "quantique": [
+  {
+   "date": "2027-01-01",
+   "id": "s13fcd55c",
+   "fiche": true,
+   "lien": "https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/",
+   "nom": "techaeris.com",
+   "title": "La NSA et le NIST accélèrent l'abandon du chiffrement standard face aux progrès de l'IA et du quantique",
+   "resume": "Les agences de sécurité américaines ont classé quatre familles d'algorithmes comme vulnérables et fixé une échéance ferme à 2027 pour remplacer la norme P-256.",
+   "impact": 4,
+   "stade": 5,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-01",
+   "id": "sb9026b91",
+   "fiche": true,
+   "lien": "https://interestingengineering.com/science/google-reverse-quantum-scrambling-49-qubits",
+   "nom": "Interesting Engineering",
+   "title": "Google inverse le brouillage quantique sur 49 qubits pour mesurer des champs magnétiques",
+   "resume": "Des chercheurs de Google Quantum AI ont réussi à remonter le temps dynamique d'un système à 49 qubits pour inverser la dispersion d'information et mesurer des variations magnétiques infimes.",
+   "impact": 4,
+   "stade": 2,
+   "preuve": 2
+  },
+  {
+   "date": "2027-01-01",
+   "id": "s49082f15",
+   "fiche": false,
+   "lien": "https://www.foreignpolicyjournal.com/2027/01/01/d-wave-quantums-nyse-qbts-first-gate-model-sale-reshapes-its-commercial-story-amid-sector-momentum/",
+   "nom": "foreignpolicyjournal.com",
+   "title": "D-Wave signe sa première vente commerciale d'un ordinateur quantique à modèle de portes",
+   "resume": "L'entreprise a conclu la première transaction contractuelle pour une machine à portes logiques, actant son extension au-delà du matériel de recuit adiabatique.",
+   "impact": 3,
+   "stade": 4,
+   "preuve": 2
+  }
+ ],
+ "ia": [
+  {
+   "date": "2027-01-01",
+   "id": "s5378e5bf",
+   "fiche": false,
+   "lien": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "nom": "CNBC (tech)",
+   "title": "Entrée en vigueur à New York du RAISE Act imposant un audit strict des incidents d'IA",
+   "resume": "Au 1er janvier, six leaders de l'IA dont OpenAI, Google et Meta deviennent assujettis à des obligations renforcées de signalement des incidents sous peine de sanctions financières.",
+   "impact": 3,
+   "stade": 5,
+   "preuve": 3
+  }
+ ],
+ "puces": [
+  {
+   "date": "2027-01-01",
+   "id": "s4b82c463",
+   "fiche": true,
+   "lien": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
+   "nom": "Tom's Hardware",
+   "title": "Les TPU de Google captent plus de 25 % de la puissance mondiale de calcul pour l'IA",
+   "resume": "Selon une estimation du cabinet Epoch AI, l'infrastructure de processeurs tensoriels (TPU) de Google représentait plus d'un quart de la capacité globale de calcul dédiée à l'IA à la mi-2026.",
+   "impact": 4,
+   "stade": 6,
+   "preuve": 2
+  },
+  {
+   "date": "2027-01-01",
+   "id": "saf17d13e",
+   "fiche": false,
+   "lien": "https://www.tomshardware.com/pc-components/cooling/frore-fanless-airjet-mini-g3-doubles-airflow-with-its-revamped-solid-state-mems-design-laptop-cooling-system-consumes-40-percent-less-power-packs-2-000-pa-of-back-pressure-into-a-2-75mm-slab",
+   "nom": "Tom's Hardware",
+   "title": "Frore présente l'AirJet Mini G3 et double la dissipation thermique de son refroidisseur MEMS",
+   "resume": "La troisième génération de la membrane piézoélectrique AirJet accroît l'évacuation thermique nette de 107 % tout en ne consommant que 20 % d'énergie supplémentaire.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 2
+  }
+ ],
+ "batteries": [
+  {
+   "date": "2027-01-01",
+   "id": "sdf0a75f4",
+   "fiche": true,
+   "lien": "https://www.pv-magazine.com/2027/01/01/energy-shifts-2026-larger-storage-cells-reach-volume-production-as-lithium-prices-swing/",
+   "nom": "pv magazine",
+   "title": "Les cellules de batterie de 500 Ah et plus dépassent 10 % du stockage stationnaire mondial",
+   "resume": "Les livraisons de cellules de stockage à très grande capacité ont franchi le seuil des 10 % au premier semestre 2026, malgré les fluctuations des cours du lithium.",
+   "impact": 4,
+   "stade": 6,
+   "preuve": 2
+  },
+  {
+   "date": "2027-01-01",
+   "id": "sd9eacff9",
+   "fiche": false,
+   "lien": "https://interestingengineering.com/energy/chinese-battery-deal-for-2-million-evs",
+   "nom": "Interesting Engineering",
+   "title": "Leapmotor et Gotion signent un accord de 100 GWh pour des batteries de véhicules électriques standardisées",
+   "resume": "Le constructeur automobile et le fabricant de batteries ont conclu un contrat triennal de 100 gigawattheures destiné à équiper jusqu'à deux millions de véhicules.",
+   "impact": 3,
+   "stade": 4,
+   "preuve": 2
+  }
+ ],
+ "nucleaire": [],
+ "materiaux": [],
+ "robots": [
+  {
+   "date": "2027-01-01",
+   "id": "s35e1f67f",
+   "fiche": false,
+   "lien": "https://www.msn.com/en-xl/news/other/tesla-unveils-optimus-3rd-generation-robot/ar-AA2kHF84",
+   "nom": "msn.com",
+   "title": "Tesla dévoile la troisième génération de son robot humanoïde Optimus",
+   "resume": "Tesla a publié des séquences vidéo démontrant les capacités mécaniques et d'équilibrage de la nouvelle itération de sa plateforme humanoïde.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 1
+  }
+ ],
+ "genes": [],
+ "longevite": [],
+ "cheveux": [],
+ "cerveau": [
+  {
+   "date": "2027-01-01",
+   "id": "sb6c4c879",
+   "fiche": true,
+   "lien": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMDRBeXJIWEliajVFcGRXbG1BbDVJLVM2V0NFTUdvVW9DVEhZMlczZGZHdzdsRHV4ckg0OUljdlFUVW5CLVVid1JISThKcUEyUEV4UnBIc1hzSFdzVncwU01QWWtIczljd1Q3WElWTlBWd3JTSm5NTlZSeUZNb0Y1Q0RnYjhIbE03bFhUX1llVjJ3U0kyNEtBVk02Q1Znczl4ay1BSWlJX2JRcTNVcGV0ZXp3?oc=5",
+   "nom": "The National Law Review",
+   "title": "Paradromics réussit la restitution de la parole en temps réel via son implant cérébral Connexus",
+   "resume": "L'entreprise a décodé directement des signaux neuronaux pour générer de la parole synthétique instantanée grâce à son interface à haute densité d'électrodes.",
+   "impact": 4,
+   "stade": 4,
+   "preuve": 2
+  },
+  {
+   "date": "2027-01-01",
+   "id": "sb391cd9a",
+   "fiche": false,
+   "lien": "https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+   "nom": "ScienceDaily (top science)",
+   "title": "Identification de deux types de cellules cérébrales présentant une expression génétique altérée dans la dépression",
+   "resume": "Une analyse génomique post-mortem a mis en évidence des perturbations d'activité dans deux populations cellulaires spécifiques impliquées dans la réponse au stress et à l'inflammation.",
+   "impact": 3,
+   "stade": 2,
+   "preuve": 2
+  }
+ ],
+ "obesite": [],
+ "espace": [
+  {
+   "date": "2027-01-01",
+   "id": "s07da600a",
+   "fiche": false,
+   "lien": "https://interestingengineering.com/space/voyager-1-science-data-returns",
+   "nom": "Interesting Engineering",
+   "title": "La NASA rétablit les instruments de Voyager 1 après 35 jours de panne grâce à des archives de 1981",
+   "resume": "Les ingénieurs ont résolu une interruption critique des données scientifiques en exhumant des commandes logicielles rédigées il y a plus de quarante ans.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  }
+ ],
+ "maths": []
+}

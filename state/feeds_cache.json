@@ -75,5 +75,17 @@
  "Suno (blog)": "https://suno.com/blog/rss.xml",
  "Shopify (news)": "https://www.shopify.com/news/feed",
  "Figma (blog)": "https://www.figma.com/blog/feed/atom.xml",
- "Creative Bloq": "https://www.creativebloq.com/feeds.xml"
+ "Creative Bloq": "https://www.creativebloq.com/feeds.xml",
+ "Quantinuum": "https://www.quantinuum.com/blog/rss.xml",
+ "IonQ": "https://ionq.com/news/rss.xml",
+ "Aviation Week": "https://aviationweek.com/rss.xml",
+ "Endpoints News": "https://endpoints.news/feed/",
+ "British Journal of Sports Medicine": "https://bjsm.bmj.com/rss.xml",
+ "Sweat Science (Outside)": "https://www.outsideonline.com/health/training-performance/feed/",
+ "ESA": "https://www.esa.int/rss",
+ "Ciel & Espace": "https://www.cieletespace.fr/rss.xml",
+ "OilPrice": "https://oilprice.com/rss.xml",
+ "Antiquity (Cambridge)": "https://www.cambridge.org/core/rss/product/id/C06207AB2CE3EE948718B5F6E30870D7",
+ "Fraunhofer": "https://www.fraunhofer.de/en/rss/press.rss",
+ "Highsnobiety": "https://www.highsnobiety.com/feed"
 }

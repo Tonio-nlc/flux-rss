@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Veille">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="alternate" type="application/rss+xml" title="Veille" href="feed.xml">
+<title>Bilan des sources</title><style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#15181d;--soft:#454c57;--muted:#626a77;--line:#dfe2e8;--l:36%;--tint:95%}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#171a1f;--fg:#eceef1;--soft:#c0c6cf;--muted:#949dab;--line:#282d35;--l:72%;--tint:17%}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 4px}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.022em;margin:0 0 6px;font-weight:760}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.vue{font-size:18px;line-height:1.58;margin:18px 0 6px}
+section{scroll-margin-top:60px}
+h2{font-size:21px;letter-spacing:-.012em;margin:38px 0 10px;line-height:1.25}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:14px -16px 10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none;font:600 14px/1 inherit;font-family:inherit;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px}
+.bar button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.c{--h:220;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;scroll-margin-top:72px}
+.c>summary{list-style:none;cursor:pointer;padding:15px 16px 14px}
+.c>summary::-webkit-details-marker{display:none}
+.dom{color:hsl(var(--h) 55% var(--l));font-size:13px;font-weight:650}
+.c h3{font-size:19px;line-height:1.28;letter-spacing:-.01em;margin:4px 0 6px}
+.why{color:var(--soft);font-size:16px;line-height:1.48;margin:0 0 9px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.facts b{color:hsl(var(--h) 55% var(--l));font-weight:650}
+.lu>summary h3{color:var(--muted);font-weight:600}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line);overflow-wrap:break-word}
+.body p{margin:14px 0}.body ul,.body ol{padding-left:21px;margin:14px 0}.body li{margin:6px 0}
+.etapes{display:flex;gap:4px;margin:16px 0 6px}.etapes i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.etapes i.on{background:hsl(var(--h) 55% var(--l))}
+.cap{font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.src{background:hsl(var(--h) 30% var(--tint));border-radius:10px;padding:11px 14px;font-size:14.5px;line-height:1.45;margin-top:18px}
+.src ol{margin:6px 0 0;padding-left:20px}.src li{margin:7px 0}.src span{color:var(--muted)}
+.close{display:block;width:100%;min-height:44px;margin-top:12px;font:600 15px/1 inherit;font-family:inherit;color:var(--soft);background:none;border:1px solid var(--line);border-radius:10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 16px;margin:0;list-style:none}
+.list li{padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.48}.list li:first-child{border-top:0}
+.list strong{display:block;line-height:1.35;margin-bottom:2px}
+.list .s{color:var(--muted);font-size:14px}.list .dom{display:block;margin-bottom:2px}
+.list a{text-decoration-color:var(--muted);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin:10px 0 0;font-size:15px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:3px;text-decoration-color:var(--muted)}
+.sem p{margin:4px 0 6px}.sem li a{font-size:14px;color:var(--soft);display:block;padding:5px 0}
+.fil{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}.fil li{position:relative;padding:0 0 18px;font-size:16px;line-height:1.48}
+.fil li::before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:hsl(215 55% var(--l))}
+.fil strong{display:block;line-height:1.35}.fil .s{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--muted);font-weight:600;border:0}
+.days a{display:flex;justify-content:space-between;gap:12px;padding:5px 0;text-decoration:none}.days span{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;margin-top:38px}footer details{margin-top:10px}
+footer summary{min-height:32px;cursor:pointer}
+:focus-visible{outline:3px solid hsl(215 80% 55%);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head>
+<body><div class="wrap"><header><h1>Bilan des sources</h1><p class="meta">Celles qui apportent vraiment quelque chose, et celles qui font du bruit.</p><nav class="nav"><a href="index.html">Retour à la dernière édition</a></nav></header><h2>Janvier 2027</h2><div class="list"><table><tr><th>Source</th><th>Lus</th><th>Retenus</th><th>Publiés</th></tr><tr><td>Interesting Engineering</td><td>10</td><td>7</td><td>4</td></tr><tr><td>Tom&#x27;s Hardware</td><td>10</td><td>3</td><td>2</td></tr><tr><td>pv magazine</td><td>9</td><td>3</td><td>1</td></tr><tr><td>CNBC (tech)</td><td>3</td><td>2</td><td>1</td></tr><tr><td>ScienceDaily (top science)</td><td>3</td><td>1</td><td>1</td></tr><tr><td>Pour la Science</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Post-quantum (suivi)</td><td>2</td><td>1</td><td>1</td></tr><tr><td>The Register</td><td>8</td><td>1</td><td>1</td></tr><tr><td>Schneier on Security</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Robots humanoïdes (suivi)</td><td>9</td><td>1</td><td>1</td></tr><tr><td>Interfaces cerveau-machine (suivi)</td><td>4</td><td>1</td><td>1</td></tr><tr><td>Actions quantiques (suivi)</td><td>10</td><td>1</td><td>1</td></tr></table></div></div></body></html>
