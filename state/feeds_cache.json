@@ -87,5 +87,8 @@
  "OilPrice": "https://oilprice.com/rss.xml",
  "Antiquity (Cambridge)": "https://www.cambridge.org/core/rss/product/id/C06207AB2CE3EE948718B5F6E30870D7",
  "Fraunhofer": "https://www.fraunhofer.de/en/rss/press.rss",
- "Highsnobiety": "https://www.highsnobiety.com/feed"
+ "Highsnobiety": "https://www.highsnobiety.com/feed",
+ "Fierce Biotech": "https://www.fiercebiotech.com/rss.xml",
+ "Fierce Pharma": "https://www.fiercepharma.com/rss.xml",
+ "New Atlas (maison et vie)": "https://newatlas.com/lifestyle/index.rss"
 }

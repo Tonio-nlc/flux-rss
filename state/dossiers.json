@@ -1,6 +1,42 @@
 {
  "quantique": [
   {
+   "date": "2027-01-02",
+   "id": "sf47eff0c",
+   "fiche": false,
+   "lien": "https://247wallst.com/investing/2026/12/31/rigetti-just-delivered-indias-largest-operational-quantum-computer-heres-the-8-4-million-question-before-investing/",
+   "nom": "247wallst.com",
+   "title": "Rigetti livre et installe un processeur quantique de 108 qubits en Inde",
+   "resume": "Rigetti Computing a validé la recette finale de son système Cepheus de 108 qubits auprès du Centre for Development of Advanced Computing en Inde.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s06c143e5",
+   "fiche": false,
+   "lien": "https://thequantuminsider.com/2026/12/30/european-commission-awards-e25-million-contract-to-test-quantum-key-distribution-in-space/",
+   "nom": "The Quantum Insider",
+   "title": "La Commission européenne alloue 25 millions d'euros pour tester la cryptographie quantique dans l'espace",
+   "resume": "Un consortium emmené par Thales Alenia Space a reçu un financement de 25 millions d'euros pour valider la distribution de clés quantiques (QKD) depuis l'orbite basse.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s8013a84a",
+   "fiche": false,
+   "lien": "https://quantumcomputingreport.com/canton-network-and-zcash-activate-post-quantum-digital-signatures-on-mainnet/",
+   "nom": "Quantum Computing Report",
+   "title": "Canton Network et Zcash déploient les signatures post-quantiques sur leurs réseaux principaux",
+   "resume": "Les réseaux Canton et Zcash ont activé les algorithmes de signature ML-DSA-65 directement sur leur mainnet afin de prémunir les transactions contre les attaques cryptanalytiques.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
    "date": "2027-01-01",
    "id": "s13fcd55c",
    "fiche": true,
@@ -39,6 +75,42 @@
  ],
  "ia": [
   {
+   "date": "2027-01-02",
+   "id": "s2152e42d",
+   "fiche": true,
+   "lien": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "nom": "CNBC (tech)",
+   "title": "Sécurité de l'IA : New York impose aux géants de la tech de signaler leurs incidents majeurs",
+   "resume": "Entrée en vigueur le 1er janvier, la loi RAISE de l'État de New York impose à OpenAI, Anthropic, Google et Meta des audits et des déclarations obligatoires en cas de défaillance critique.",
+   "impact": 4,
+   "stade": 5,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s2110ae4e",
+   "fiche": false,
+   "lien": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+   "nom": "The Decoder",
+   "title": "L'application de bureau d'OpenAI transmettait du code local malgré la désactivation de la télémétrie",
+   "resume": "L'application ChatGPT pour poste de travail envoyait des portions de code et des fichiers locaux en clair vers des serveurs d'analyse même lorsque l'option de télémétrie était coupée.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s237473e2",
+   "fiche": false,
+   "lien": "https://river.ai/river-1-base",
+   "nom": "Hacker News (200+ points)",
+   "title": "Publication du modèle ouvert River-1-Base fort de 2 660 milliards de paramètres",
+   "resume": "Un modèle linguistique de base comprenant 2,66 billions de paramètres a été mis en ligne sous licence ouverte, mobilisant une vaste attention de la communauté open-source.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 1
+  },
+  {
    "date": "2027-01-01",
    "id": "s5378e5bf",
    "fiche": false,
@@ -52,6 +124,30 @@
   }
  ],
  "puces": [
+  {
+   "date": "2027-01-02",
+   "id": "sa029b2ff",
+   "fiche": true,
+   "lien": "https://financefeeds.com/nvidia-stock-chip-export-law-what-changes-friday/",
+   "nom": "financefeeds.com",
+   "title": "États-Unis : l'encadrement des exportations de puces IA vers la Chine devient une loi",
+   "resume": "La loi sur le contrôle des exportations de semi-conducteurs a pris effet sans veto présidentiel, interdisant sans licence les puces IA de pointe destinées au marché chinois.",
+   "impact": 4,
+   "stade": 5,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s4e78bd6c",
+   "fiche": false,
+   "lien": "https://www.tomshardware.com/pc-components/cooling/frore-fanless-airjet-mini-g3-doubles-airflow-with-its-revamped-solid-state-mems-design-laptop-cooling-system-consumes-40-percent-less-power-packs-2-000-pa-of-back-pressure-into-a-2-75mm-slab",
+   "nom": "Tom's Hardware",
+   "title": "Frore Systems double le flux d'air de son refroidissement MEMS à l'état solide AirJet Mini G3",
+   "resume": "La troisième génération du composant piézoélectrique AirJet Mini améliore la dissipation thermique nette de 107 % avec une hausse de consommation électrique limitée à 20 %.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 2
+  },
   {
    "date": "2027-01-01",
    "id": "s4b82c463",
@@ -79,6 +175,30 @@
  ],
  "batteries": [
   {
+   "date": "2027-01-02",
+   "id": "s03fbb0c9",
+   "fiche": true,
+   "lien": "https://interestingengineering.com/energy/chinese-battery-deal-for-2-million-evs",
+   "nom": "interestingengineering.com",
+   "title": "Leapmotor commande 100 GWh de batteries à Gotion pour équiper 2 millions de véhicules",
+   "resume": "Le constructeur automobile chinois Leapmotor a signé un accord de trois ans portant sur 100 gigawattheures de cellules standardisées auprès de Gotion High-Tech.",
+   "impact": 4,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s8b3cc4fd",
+   "fiche": false,
+   "lien": "https://electrek.co/2026/12/30/byd-to-put-300-of-its-5-minute-ev-flash-chargers-across-spain-by-2028/",
+   "nom": "Electrek",
+   "title": "BYD prévoit d'implanter 300 stations de recharge ultra-rapide 1 500 kW en Espagne d'ici 2028",
+   "resume": "Le constructeur chinois BYD a officialisé le déploiement d'un réseau pilote de 300 bornes 'Flash Charging' en Espagne capables de délivrer des recharges complètes en un temps record.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 2
+  },
+  {
    "date": "2027-01-01",
    "id": "sdf0a75f4",
    "fiche": true,
@@ -103,9 +223,83 @@
    "preuve": 2
   }
  ],
- "nucleaire": [],
- "materiaux": [],
+ "nucleaire": [
+  {
+   "date": "2027-01-02",
+   "id": "s9b90dff8",
+   "fiche": true,
+   "lien": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+   "nom": "MIT News (recherche)",
+   "title": "Fusion nucléaire : l'IA simule les défauts des aimants pour booster leur courant",
+   "resume": "Des chercheurs du MIT ont mis au point une approche guidée par l'IA pour modéliser les défauts structuraux des supraconducteurs et optimiser la densité de courant sous fort champ magnétique.",
+   "impact": 4,
+   "stade": 2,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "sfe517d71",
+   "fiche": false,
+   "lien": "https://newatlas.com/military/first-submarine-reactor-dismantling/",
+   "nom": "New Atlas",
+   "title": "Le Royaume-Uni découpe et recycle pour la première fois le compartiment réacteur d'un sous-marin nucléaire",
+   "resume": "La Royal Navy a achevé la découpe du compartiment réacteur du sous-marin désarmé HMS Swiftsure, isolant les métaux recyclables au lieu de sceller la cuve entière.",
+   "impact": 3,
+   "stade": 4,
+   "preuve": 2
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s17945cc5",
+   "fiche": false,
+   "lien": "https://interestingengineering.com/energy/nova-1-achieves-first-plasma",
+   "nom": "interestingengineering.com",
+   "title": "La startup chinoise NovaFusionX annonce un premier plasma sur son prototype de fusion Nova-1",
+   "resume": "NovaFusionX a produit un premier plasma sur son réacteur d'essai à Shanghai, sans toutefois publier de mesures de température ni démontrer la viabilité de son approvisionnement en hélium-3.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 1
+  }
+ ],
+ "materiaux": [
+  {
+   "date": "2027-01-02",
+   "id": "sb1904f5f",
+   "fiche": false,
+   "lien": "https://www.pv-magazine.com/2026/12/30/energy-shifts-2026-perovskite-silicon-tandems-hit-35-5-efficiency/",
+   "nom": "pv-magazine.com",
+   "title": "Les cellules tandem silicium-pérovskite atteignent 35,5 % de rendement de conversion",
+   "resume": "Le bilan technique 2026 indique que les meilleures cellules photovoltaïques combinant pérovskite et silicium ont atteint 35,5 % de rendement sur cellule de test.",
+   "impact": 3,
+   "stade": 2,
+   "preuve": 2
+  }
+ ],
  "robots": [
+  {
+   "date": "2027-01-02",
+   "id": "s281901d3",
+   "fiche": false,
+   "lien": "https://www.eu-startups.com/2026/12/physical-ai-startup-rerun-reportedly-raises-e33-million-as-valuation-nearly-triples/",
+   "nom": "EU-Startups",
+   "title": "La startup suédoise Rerun lève 33 millions d'euros pour développer son infrastructure d'IA physique",
+   "resume": "Spécialisée dans la visualisation et le traitement de données pour la robotique, la jeune pousse Rerun a presque triplé sa valorisation à 151 millions d'euros après un tour de table de 33 millions d'euros.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s7994ae3a",
+   "fiche": false,
+   "lien": "https://finance.biggo.com/news/c04f1051-6e39-4eb2-bd3e-4f2a9969bea3",
+   "nom": "finance.biggo.com",
+   "title": "Deux robots humanoïdes de Xiaomi plient 3 294 bacs en 20 heures d'affilée en usine",
+   "resume": "Xiaomi a fait opérer deux humanoïdes équipés du modèle Xiaomi-Robotics-2 pendant 20 heures consécutives, atteignant une cadence moyenne d'un bac pliable toutes les 22 secondes.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 2
+  },
   {
    "date": "2027-01-01",
    "id": "s35e1f67f",
@@ -119,10 +313,60 @@
    "preuve": 1
   }
  ],
- "genes": [],
- "longevite": [],
+ "genes": [
+  {
+   "date": "2027-01-02",
+   "id": "s2b71401a",
+   "fiche": true,
+   "lien": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16MkRaREg4X25wUDNxRzhZMHh2ei1oZEtOdTBpTVpaOTNWdUs0dU1Sd1UyX3ZZQ1F5ZFRmanplckt5MlJla0JMV1VzZGpxVFRKM085T0dOenMyU3l4MlE?oc=5",
+   "nom": "朝日新聞",
+   "title": "Greffe de patch cardiaque à cellules iPS : du labo à la clinique",
+   "resume": "Une première transplantation de feuillets de cardiomyocytes issus de cellules iPS a été réalisée avec succès chez l'humain dans le cadre d'un protocole clinique hospitalier au Japon.",
+   "impact": 4,
+   "stade": 4,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "sfe73b4cc",
+   "fiche": false,
+   "lien": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZGZDOHJHNWhNUXlnd2N4X0h1Q0V6ZkxmdnRDVHZZSTlMWHczcGJMTllUc0VmSUhXLUVqQ0FUNV9TUDJ1RkRNb25TRGg5NGJPdTBFM3VhcVRBVHJac2dvTFhkNVRKcjNCSXlHX0ZLZE85NGlVbE80SnJnWXh5Z1YtRWd6dHlYM0pqaVhTRWN3YWJ4bzNYTUpvRDREaWxZTXF3X2FPNllsSmtDQQ?oc=5",
+   "nom": "Medscape",
+   "title": "Un traitement unique montre un ralentissement significatif de la maladie de Huntington",
+   "resume": "Les résultats d'un essai pivot indiquent qu'une injection unique ciblant l'expression du gène muté ralentit durablement le déclin moteur et cognitif des patients atteints de Huntington.",
+   "impact": 4,
+   "stade": 4,
+   "preuve": 2
+  }
+ ],
+ "longevite": [
+  {
+   "date": "2027-01-02",
+   "id": "s930e2941",
+   "fiche": false,
+   "lien": "https://www.sciencedaily.com/releases/2026/12/261221080228.htm",
+   "nom": "ScienceDaily (top science)",
+   "title": "Des molécules d'ADN rares permettent d'identifier spécifiquement les cellules sénescentes",
+   "resume": "Des biologistes ont identifié des sondes d'ADN capables de marquer sans ambiguïté les cellules en arrêt prolifératif lié au vieillissement sur des tissus murins.",
+   "impact": 3,
+   "stade": 3,
+   "preuve": 2
+  }
+ ],
  "cheveux": [],
  "cerveau": [
+  {
+   "date": "2027-01-02",
+   "id": "sba05d8a2",
+   "fiche": false,
+   "lien": "https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+   "nom": "ScienceDaily (top science)",
+   "title": "Deux types cellulaires cérébraux précis identifiés avec une expression génique altérée dans la dépression",
+   "resume": "Une analyse génomique post-mortem a identifié deux types distincts de cellules du cerveau présentant des dérèglements transcriptionnels majeurs chez les personnes dépressives.",
+   "impact": 3,
+   "stade": 2,
+   "preuve": 2
+  },
   {
    "date": "2027-01-01",
    "id": "sb6c4c879",
@@ -150,6 +394,42 @@
  ],
  "obesite": [],
  "espace": [
+  {
+   "date": "2027-01-02",
+   "id": "sc2e8c767",
+   "fiche": false,
+   "lien": "https://interestingengineering.com/space/nasa-venus-balloon-self-refilling",
+   "nom": "Interesting Engineering",
+   "title": "La NASA finance l'étude d'un ballon pour Vénus extrayant son gaz sustentateur de l'atmosphère",
+   "resume": "Le programme NIAC de la NASA a octroyé 750 000 dollars sur deux ans pour développer le concept d'un aérostat autonome capable de se regonfler dans la haute atmosphère de Vénus.",
+   "impact": 3,
+   "stade": 2,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s08c5a490",
+   "fiche": false,
+   "lien": "https://www.universetoday.com/articles/curiosity-hits-5112-sols-breaks-mars-surface-record",
+   "nom": "Universe Today",
+   "title": "Le rover Curiosity franchit le cap des 5 112 sols et bat le record de longévité sur Mars",
+   "resume": "Déployé en août 2012 dans le cratère Gale, le rover Curiosity de la NASA est devenu la mission de surface la plus durable de l'histoire de l'exploration martienne.",
+   "impact": 3,
+   "stade": 6,
+   "preuve": 3
+  },
+  {
+   "date": "2027-01-02",
+   "id": "s4e74f41f",
+   "fiche": false,
+   "lien": "https://www.sciencedaily.com/releases/2026/12/261214215238.htm",
+   "nom": "ScienceDaily (top techno)",
+   "title": "Des vents stellaires massifs résolvent l'énigme des galaxies ultra-brillantes observées par le James Webb",
+   "resume": "Une modélisation astrophysique démontre que de puissants vents déclenchés par les premières étoiles découvrent les galaxies naissantes, augmentant artificiellement leur éclat mesuré par le JWST.",
+   "impact": 3,
+   "stade": 2,
+   "preuve": 2
+  },
   {
    "date": "2027-01-01",
    "id": "s07da600a",
